@@ -1,0 +1,49 @@
+# Push a tag like v2027.1 to build the PDF and the arXiv tarball and attach them to a GitHub release.
+# Posting to arXiv stays manual: arXiv has no upload API.
+name: release-edition
+
+on:
+  push:
+    tags: ["v[0-9][0-9][0-9][0-9].[1-4]"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches latex/edition.tex
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          ed=$(perl -ne 'print $1 if /\\EditionNumber\}\{([^}]*)\}/' latex/edition.tex)
+          if [ "$tag" != "$ed" ]; then
+            echo "::error::tag v$tag but edition.tex says $ed. Run scripts/bump_edition.sh $tag first."
+            exit 1
+          fi
+
+      - name: Build PDF
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main_paper.tex
+          working_directory: latex
+
+      - name: Package arXiv source
+        run: bash scripts/make_arxiv_tarball.sh "arxiv-${GITHUB_REF_NAME}.tar.gz"
+
+      - name: Rename PDF
+        run: cp latex/main_paper.pdf "slm-living-survey-${GITHUB_REF_NAME}.pdf"
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Edition ${{ github.ref_name }}"
+          body: |
+            PDF and arXiv source for edition ${{ github.ref_name }}.
+            To finish: upload arxiv-${{ github.ref_name }}.tar.gz as a replacement for arXiv:2501.05465,
+            using the title, abstract line and Comments in RELEASE_CHECKLIST.md.
+          files: |
+            slm-living-survey-${{ github.ref_name }}.pdf
+            arxiv-${{ github.ref_name }}.tar.gz

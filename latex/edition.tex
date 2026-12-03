@@ -1,0 +1,25 @@
+% edition.tex -- the ONLY place the edition is set.
+% \input{edition} in the preamble of main.tex, before \begin{document}.
+% Each quarter, change these four lines (or run scripts/bump_edition.sh).
+
+\newcommand{\EditionSeason}{Winter 2027}   % Winter=Q1, Spring=Q2, Summer=Q3, Fall=Q4
+\newcommand{\EditionNumber}{2027.1}        % YYYY.Q, sorts correctly
+\newcommand{\ArxivVersion}{v3}             % the arXiv version this edition will become
+\newcommand{\Supersedes}{v2 (2026 edition)}
+
+% Stable "always latest" pointer. Fill in once and leave alone.
+\newcommand{\LatestURL}{https://github.com/w601sxs/slm-living-survey}
+
+% --- derived text, used in the abstract, footer and title page ---
+\newcommand{\EditionLine}{%
+  This is the \EditionSeason{} edition (\EditionNumber, arXiv \ArxivVersion).
+  The latest edition and changelog are at \url{\LatestURL}.}
+
+\newcommand{\EditionFooter}{%
+  Edition \EditionNumber{} (\EditionSeason) \textperiodcentered{}
+  arXiv:2501.05465\ArxivVersion{} \textperiodcentered{}
+  supersedes \Supersedes}
+
+% Page-1 footer without touching the document class:
+%   \thanks{\EditionFooter} on the title, or
+%   \usepackage{fancyhdr} ... \fancypagestyle{plain}{\fancyfoot[C]{\footnotesize\EditionFooter}}

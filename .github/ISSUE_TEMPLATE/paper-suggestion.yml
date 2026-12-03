@@ -1,0 +1,30 @@
+name: Paper suggestion
+description: Suggest a small-language-model paper for the next edition
+title: "[paper] "
+labels: ["paper-suggestion"]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: arXiv ID, DOI or URL
+    validations:
+      required: true
+  - type: input
+    id: params
+    attributes:
+      label: Model size (billions of parameters)
+      placeholder: "e.g. 3.8"
+  - type: dropdown
+    id: category
+    attributes:
+      label: Where it fits
+      options:
+        - Task-agnostic SLM
+        - Task-specific SLM
+        - Technique (distillation, pruning, quantization, data, etc.)
+        - Benchmark or evaluation
+        - Other
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs in the survey (one or two sentences)

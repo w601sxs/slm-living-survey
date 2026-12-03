@@ -1,0 +1,334 @@
+\section{Types of SLMs}
+
+
+\subsection{Task Agnostic SLMs}
+In the NLP field, researchers have explored training small, task-specific models with excellent performance in specific tasks but limited general language abilities. This contrasts with larger models, which develop broader, task-agnostic skills, including some reasoning and understanding. The extent to which small models can achieve this remains uncertain. For instance, the TinyStories model (10M parameters\footnote{https://arxiv.org/abs/2305.07759}) successfully generated coherent English stories using a synthetic dataset created by larger models (GPT 3.5 and GPT 4). However, as indicated in the preliminary Table \ref{tab:1} of Appendix \ref{app:1} exploring SLMs responses show that several billion parameters at minimum are required to generate good responses. Presently, models with several billion parameters are considered effective in task-agnostic settings, but more standardized, comprehensive benchmarks across SLMs are needed to fairly evaluate them. The next few sections will explore some successful SLMs that rival their larger counterparts; architectural parameters of these models are shown in Table \ref{tab:2} for comparison. 
+
+
+
+\begin{table}[h!]
+\centering
+\label{tab:2}
+\caption{Comparison of task agnostic SLM Model Parameters where available}
+
+\hspace{-0.85in}
+\begin{tabular}{|l|p{1cm}p{1cm}p{1cm}p{1cm}p{1cm}p{1cm}p{1cm}p{1cm}p{1cm}|}
+\hline
+\textbf{Model Name} & \textbf{dim} & \textbf{layers} & \textbf{head dim} & \textbf{hidden dim} & \textbf{heads} & \textbf{kv heads} & \textbf{window} & \textbf{context len} & \textbf{vocab size} \\ 
+\hline
+Llama2 7B & 4096 & 32 & - & 11008 & 32 & - & - & 4096 & 32000 \\
+TinyLlama 1.1B & 2048 & 22 & - & 5632 & 16 & - & - & 2048 & 32000 \\
+Mistral 7B & 4096 & 32 & 128 & 14336 & 32 & 8 & 4096 & 8192 & 32000 \\
+Phi 3B Mini & 3072 & 32 & 32 & - & - & 8 & - & 8192 & 32000 \\
+Phi-1.5B & - & 24 & 64 & - & 32 & - & - & 2048 & - \\
+Phi-1 & - & 24 & 64 & 2048 & 32 & - & - & 2048 & - \\
+Chuxin 1.8B & - & 24 & - & 5632 & 32 & - & - & 1000000 & 102400 \\
+Phi-1-Small & - & 20 & 64 & 1024 & 16 & - & - & 2048 & - \\
+Gemini Nano 1\&2 & - & - & - & - & - & - & - & - & - \\
+Gemma 2B & 2048 & 18 & 256 & 32K & 8 & 1 & - & 8192 & 256128 \\
+Stable LM 1.6B & - & - & 24 & 2048 & 32 & - & - & 4096 & 100352 \\
+\hline
+\end{tabular}
+
+\end{table}
+
+\subsubsection{\textbf{Qwen:}} 
+
+Qwen series (Alibaba Group) trained on 3 trillion tokens demonstrated that smaller models (1.8B-14B parameters) can achieve comparable or superior performance through optimized design. Qwen architecture implements enhanced tokenization with byte pair encoding (BPE) and approximately 152K vocabulary, untied embedding, RoPE (Rotary Positional Embedding) with FP32 precision for the inverse frequency matrix, and strategic bias in the QKV attention layer. The model employs pre-normalization with RMSNorm and SwiGLU activation functions, with feed-forward network dimension reduced to 8/3 of hidden size. QWEN-14B outperforms previous 13B SOTA models in general language tasks, while CODE-QWEN demonstrates superior code generation performance. MATH-QWEN-7B-CHAT surpasses Minerva-8B, approaching Minerva-62B and GPT-3.5 capabilities. Flash Attention and AdamW optimizer with tuned hyperparameters further enhance efficiency.
+
+Qwen2\footnote{https://arxiv.org/abs/2407.10671} expanded across 0.5B-72B parameters with Grouped Query Attention (GQA) and Dual Chunk Attention (DCA) with YARN. Benchmark results: Qwen2-1.5B achieved 17.24\% on MMLU pro versus previous 9.80\%, while Qwen2-0.5B demonstrated 37.9\% on MMLU, 29.9\% on HumanEval, and 40.1\% on GSM8K. In coding, Qwen2-7B achieved 79.9\% on HumanEval and 67.2\% on MBPP. Qwen2-57B-A14B matched 30B dense models while activating only 14B parameters. Both models implement Flash Attention and optimized AdamW, but Qwen2 introduces fine-grained experts in MoE architecture and enhanced multilingual capabilities. Long-context capabilities through Needle in a Haystack showed smaller models effectively process up to 32K tokens, with larger variants handling 128K tokens.
+
+Qwen3 dense models achieve performance parity: Qwen3-1.7B/4B/8B/14B match Qwen2.5-3B/7B/14B/32B respectively, while Qwen3-4B rivals Qwen2.5-72B-Instruct (as per Qwen3 technical report). This results from training on 36 trillion tokens (double Qwen2.5's 18 trillion) across 119 languages, with enhanced STEM, coding, and reasoning data. Models incorporate hybrid thinking modes, switching between rapid response and step-by-step reasoning. This was implemented through four-stage post-training: long chain-of-thought cold start, reasoning-based reinforcement learning, thinking mode fusion with instruction-tuning data, and general RL across 20+ domain tasks.
+
+
+\begin{figure}[h!]
+\includegraphics[width=\linewidth, trim=0 0 0 1cm, clip]{model_timeline_option3.png}
+\vspace{-0.7cm}
+\caption{SLM model launch timeline}
+\vspace{-0.1cm}
+\label{fig:eqsize}
+\end{figure}
+
+\subsubsection{\textbf{Llama family:}}
+The Llama2 paper included 7B, 13B, 34B and 70B variants; all pretrained, then converted to chat models through several months of SFT and aligned using RLHF on Meta's Research Super Cluster with NVIDA A100 GPUs.\footnote{https://arxiv.org/abs/2307.09288} Llama3 \footnote{https://arxiv.org/abs/2404.14047v3}, a low-bit quantized model trained on 15T tokens shows reduced memory and computational requirements with impressive performance. The study emphasizes high-quality datasets' importance, showcasing robustness for various quantization methods, even in ultra-low bit-width scenarios. Llama 2 architecture has been used to build state-of-the-art SLMs like Phi 3 models (Section \ref{sec:phi}) and Chuxin 1.8B; Chuxin has 1M context length, trained with 2.3 Trillion tokens. After 2 epochs, Chuxin's results are competitive with Gemma and Qwen on ARC, BoolQ, Hellaswag, SciQ, PiQA and Winogrande (from Qwen, chuxin and gemma technical reports).
+
+The Llama3 herd \footnote{https://arxiv.org/abs/2407.21783} (2024) comprises models with \textbf{8B}, 70B and 405B parameters and 128,000 token context window. These models are trained on 15 Trillion tokens (vs. 1.8T for Llama2), enhancing coding, reasoning, and tool usage capabilities. Llama 8B beats Gemma 9B and Mistral 7B on benchmarks including MMLU, IFEval, HumanEval, GSM8K, MATH, BFCL, Nexus and MGSM. Being multi-modal, Llama 3 integrates image, video, and speech processing through a compositional approach, achieving competitive recognition results. Models are publicly available with Llama Guard 3 for safety.
+
+Llama 3.2 series includes 1B and 3B parameter models supporting 128,000 token context length. These models are optimized for on-device applications (summarization, instruction following, content rewriting) on mobile and edge devices. They are compatible with Qualcomm and MediaTek hardware, fine-tuned for Arm processors. Despite smaller size, the 1B and 3B models demonstrate state-of-the-art performance within their class. Quantized versions provide reduced memory footprints and faster on-device inference without compromising accuracy. Llama 3.2 models are available on llama.com and Hugging Face, supported by AMD, AWS, Databricks, Dell, Google Cloud, Groq, IBM, Intel, Microsoft Azure, NVIDIA, Oracle Cloud, and Snowflake.
+
+TinyLlama, a 1.1B parameter model using Llama architecture, trained on 1 trillion tokens for 3 epochs using Slimpajama and StarCoder datasets \cite{Li2023StarCoderMT}. TinyLlama incorporates Rotary Positional Embedding (RoPE) for positional information\cite{su2023roformer}, similar to PaLM, Llama, and Qwen \cite{chowdhery2023palm,touvron2023llama}. RMSNorm is applied for input normalization \cite{zhang2019root}. The model adopts SwiGLU, combining Swish and Gated Linear Unit, similar to Llama2.\cite{misra2019mish} TinyLlama employs grouped-query attention (GQA), dividing key-value heads into groups. Speed optimizations include Fully Sharded Data Parallel (FSDP) for efficient multi-GPU training and Flash Attention for improved attention mechanisms. This enables 24,000 tokens per second per A100-40G GPU and fits 1.1B model within 40GB GPU RAM. Compared to Pythia-1.0B and MPT-1.3B, TinyLlama shows superior training speed, requiring significantly fewer GPU hours \footnote{https://arxiv.org/abs/2401.02385}. TinyLLaVA \footnote{https://arxiv.org/abs/2402.14289} explores small-scale Large Multimodal Models (LMMs) with various vision encoders and connection modules. TinyLLaVA-3.1B outperforms existing 7B models like LLaVA-1.5 and Qwen-VL.
+
+Except for WinonGrande \cite{Sakaguchi2019AnAW}, TinyLlama outperforms models on HellaSwag, OpenBookQA, ARC, BoolQ and PIQA \cite{Zellers2019HellaSwagCA,Mihaylov2018CanAS, Bisk2019PIQARA}. TinyLlama approaches or beats Llama2's performance for BoolQ, MMLU and PIQA while lagging on other benchmarks \cite{Hendrycks2020MeasuringMM,Zheng2023CodeGeeXAP}.
+
+
+\begin{table}
+\caption{Benchmark Results}
+\label{tab:benchmark}
+\small
+\begin{threeparttable}
+\begin{adjustbox}{width=\textwidth}
+\begin{tabular}{|l|l|l|l|l|l|l|l|l|l|}
+\toprule
+Size & Type & Model & Average & IFEVal & BBH & MATH & GPQA & MUSR & MMLU-Pro \\
+\midrule
+0.5B & Base & Qwen1.5-0.5B & 5.35 & 17.06 & 5.04 & 1.74 & 0.56 & 4.30 & 3.41 \\
+0.5B & Instruct & Qwen1.5-0.5B-Chat & 5.68 & 18.07 & 4.32 & 0.68 & 2.57 & 6.06 & 2.36 \\
+0.5B & Base & Qwen2-0.5B & 7.22 & 18.73 & 7.92 & 2.64 & 1.45 & 4.60 & 8.00 \\
+0.5B & Instruct & Qwen2-0.5B-Instruct & 6.59 & 22.47 & 5.88 & 2.87 & 0.00 & 2.41 & 5.90 \\
+0.5B & Base & Qwen2.5-0.5B & 6.55 & 16.27 & 6.95 & 3.93 & 0.00 & 2.08 & 10.06 \\
+0.5B & Instruct & Qwen2.5-0.5B-Instruct & 10.11 & 31.53 & 8.17 & 10.35 & 1.23 & 1.37 & 8.00 \\
+0.6B & Base & Qwen3-0.6B\tnote{$\dagger$} & -- & -- & 41.47 & 32.44 & 26.77 & -- & 24.74 \\
+
+1.3B & Base & phi-1 & 5.57 & 20.68 & 4.27 & 0.98 & 2.01 & 3.70 & 1.80 \\
+1.5B & Base & DeepSeek-R1-Distill-Qwen-1.5B & 10.35 & 34.63 & 4.73 & 16.92 & 0.78 & 2.97 & 2.08 \\
+1.5B & Base & Qwen2-1.5B & 10.45 & 21.13 & 11.78 & 7.02 & 1.90 & 3.59 & 17.24 \\
+1.5B & Instruct & Qwen2-1.5B-Instruct & 14.14 & 33.71 & 13.70 & 7.18 & 1.57 & 12.03 & 16.68 \\
+1.5B & Base & Qwen2.5-1.5B & 13.85 & 26.74 & 16.66 & 9.14 & 4.70 & 5.27 & 20.61 \\
+1.5B & Instruct & Qwen2.5-1.5B-Instruct & 18.43 & 44.76 & 19.81 & 22.05 & 0.78 & 3.19 & 19.99 \\
+1.7B & Base & Qwen3-1.7B\tnote{$\dagger$} & -- & -- & 54.47 & 43.50 & 28.28 & -- & 36.76 \\
+
+1.8B & Base & Qwen1.5-1.8B & 9.27 & 21.54 & 9.76 & 3.17 & 7.38 & 3.96 & 9.80 \\
+1.8B & Instruct & Qwen1.5-1.8B-Chat & 9.26 & 20.19 & 5.91 & 1.96 & 6.38 & 12.18 & 8.93 \\
+1B & Base & Llama-3.2-1B & 4.20 & 14.78 & 4.37 & 1.21 & 0.00 & 2.56 & 2.26 \\
+1B & Instruct & Llama-3.2-1B-Instruct & 14.44 & 56.98 & 8.74 & 7.02 & 3.36 & 2.97 & 7.58 \\
+2.7B & Base & phi-2 & 15.53 & 27.39 & 28.04 & 2.95 & 2.91 & 13.84 & 18.09 \\
+2B & Base & codegemma-1.1-2b & 7.13 & 22.94 & 7.55 & 1.28 & 2.01 & 5.93 & 3.09 \\
+2B & Instruct & gemma-1.1-2b-it & 8.05 & 30.67 & 5.86 & 1.81 & 2.57 & 2.02 & 5.37 \\
+2B & Base & gemma-2-2b & 10.13 & 19.93 & 11.76 & 2.87 & 1.68 & 11.43 & 13.11 \\
+2B & Instruct & gemma-2-2b-it & 17.05 & 56.68 & 17.98 & 0.08 & 3.24 & 7.08 & 17.22 \\
+2B & Instruct & gemma-2b-it & 7.49 & 26.90 & 5.21 & 2.04 & 3.80 & 3.03 & 3.92 \\
+3.8B & Instruct & Phi-3-mini-128k-instruct & 26.34 & 59.76 & 37.10 & 14.05 & 9.06 & 7.71 & 30.38 \\
+3.8B & Instruct & Phi-3-mini-4k-instruct & 25.97 & 56.13 & 39.27 & 11.63 & 9.28 & 7.64 & 31.85 \\
+3.8B & Instruct & Phi-3.5-mini-instruct & 28.18 & 57.75 & 36.75 & 19.64 & 11.97 & 10.10 & 32.91 \\
+3.8B & Instruct & Phi-4-mini-instruct & 29.41 & 73.78 & 38.74 & 16.99 & 7.94 & 6.45 & 32.58 \\
+3B & Base & Llama-3.2-3B & 8.70 & 13.37 & 14.23 & 1.89 & 2.35 & 3.81 & 16.53 \\
+3B & Instruct & Llama-3.2-3B-Instruct & 24.20 & 73.93 & 24.06 & 17.67 & 3.80 & 1.37 & 24.39 \\
+3B & Base & Qwen2.5-3B & 18.10 & 26.90 & 24.30 & 14.80 & 6.38 & 11.76 & 24.48 \\
+3B & Instruct & Qwen2.5-3B-Instruct & 27.16 & 64.75 & 25.80 & 36.78 & 3.02 & 7.57 & 25.05 \\
+4B & Base & Qwen1.5-4B & 11.77 & 24.45 & 16.25 & 5.29 & 3.58 & 4.82 & 16.22 \\
+4B & Instruct & Qwen1.5-4B-Chat & 12.63 & 31.57 & 16.30 & 2.79 & 2.24 & 7.36 & 15.51 \\
+4B & Base & Qwen3-4B\tnote{$\dagger$} & -- & -- & 72.59 & 54.10 & 36.87 & -- & 50.58 \\
+7B & Base & Llama-2-7b-hf & 8.81 & 25.19 & 10.35 & 1.74 & 2.24 & 3.76 & 9.57 \\
+7B & Instruct & Llama-2-7b-chat-hf & 9.61 & 39.86 & 4.46 & 1.96 & 0.45 & 3.28 & 7.64 \\
+7B & Instruct & Phi-3-small-128k-instruct & 31.97 & 63.68 & 45.63 & 20.26 & 8.95 & 14.50 & 38.78 \\
+7B & Instruct & Phi-3-small-8k-instruct & 32.34 & 64.97 & 46.21 & 18.87 & 8.28 & 16.77 & 38.96 \\
+7B & Base & Orca-2-7b & 14.40 & 21.83 & 22.43 & 1.96 & 1.45 & 24.09 & 14.65 \\
+7B & Instruct & gemma-1.1-7b-it & 17.69 & 50.39 & 15.93 & 4.91 & 5.82 & 11.51 & 17.60 \\
+7B & Base & gemma-7b & 15.44 & 26.59 & 21.12 & 7.40 & 4.92 & 10.98 & 21.64 \\
+7B & Instruct & gemma-7b-it & 13.07 & 38.68 & 11.94 & 2.95 & 4.59 & 12.53 & 7.72 \\
+7B & Base & DeepSeek-R1-Distill-Qwen-7B & 14.99 & 40.38 & 7.88 & 19.56 & 3.91 & 3.55 & 14.68 \\
+7B & Base & Qwen1.5-7B & 16.02 & 26.84 & 23.08 & 9.29 & 6.49 & 9.16 & 21.29 \\
+7B & Instruct & Qwen1.5-7B-Chat & 17.62 & 43.71 & 22.38 & 6.27 & 7.05 & 4.64 & 21.68 \\
+7B & Base & Qwen2-7B & 23.93 & 31.49 & 34.71 & 20.39 & 7.27 & 14.32 & 35.37 \\
+7B & Instruct & Qwen2-7B-Instruct & 27.94 & 56.79 & 37.81 & 27.64 & 6.38 & 7.37 & 31.64 \\
+7B & Instruct & Mistral-7B-Instruct-v0.1 & 12.77 & 44.87 & 7.65 & 2.27 & 0.00 & 6.13 & 15.72 \\
+7B & Instruct & Mistral-7B-Instruct-v0.2 & 18.51 & 54.96 & 22.91 & 3.02 & 3.47 & 7.61 & 19.08 \\
+7B & Instruct & Mistral-7B-Instruct-v0.3 & 19.23 & 54.65 & 25.57 & 3.85 & 3.91 & 4.30 & 23.06 \\
+7B & Base & Mistral-7B-v0.1 & 14.58 & 23.86 & 22.02 & 2.95 & 5.59 & 10.68 & 22.36 \\
+7B & Base & Mistral-7B-v0.3 & 14.23 & 22.66 & 24.04 & 3.02 & 5.59 & 8.36 & 21.70 \\
+8B & Base & Meta-Llama-3-8B & 13.63 & 14.55 & 24.50 & 4.53 & 7.38 & 6.24 & 24.55 \\
+8B & Instruct & Meta-Llama-3-8B-Instruct & 23.91 & 74.08 & 28.24 & 8.69 & 1.23 & 1.60 & 29.60 \\
+8B & Base & Llama-3.1-8B & 14.42 & 12.46 & 25.30 & 6.57 & 8.05 & 8.72 & 25.42 \\
+8B & Instruct & Llama-3.1-8B-Instruct & 23.76 & 49.22 & 29.38 & 15.56 & 8.72 & 8.61 & 31.09 \\
+8B & Instruct & Ministral-8B-Instruct-2410 & 24.19 & 58.96 & 25.82 & 19.56 & 4.59 & 10.72 & 25.46 \\
+8B & Base & Qwen3-8B\tnote{$\dagger$} & -- & -- & 78.40 & 60.80 & 44.44 & -- & 56.73 \\
+9B & Base & gemma-2-9b & 21.21 & 20.40 & 34.10 & 13.44 & 10.51 & 14.30 & 34.48 \\
+9B & Instruct & gemma-2-9b-it & 32.07 & 74.36 & 42.14 & 19.49 & 14.77 & 9.74 & 31.95 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\begin{tablenotes}
+\small
+\item[$\dagger$] Qwen3 base models evaluated using metrics reported in the Qwen3 technical report~\cite{qwen32025}; IFEval, MUSR, and Average were not reported and are marked `--'.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsubsection{\textbf{Mistral:}}
+Mistral 7B demonstrates superior performance over the previous 13B model (Llama 2) in multiple tasks, and the 34B model (LLaMa 34B) in mathematics and code generation. Incorporating grouped-query attention (GQA) and sliding window attention (SWA) with a rolling buffer cache, Mistral 7B outperforms Llama in reasoning, comprehension and other tasks as evident in benchmarks on datasets such as MMLU, HellaSwag, WinoG, PIQA, Arc-e, Arc-c, NQ, TriviaQA, HumanEval, MBPP, MATH, and GSM8K \cite{Zellers2019HellaSwagCA,Mihaylov2018CanAS, Bisk2019PIQARA,Hendrycks2020MeasuringMM,Zheng2023CodeGeeXAP}. Depending on the task, Mistral's effective size can reach up to 38B. Derivatives of the Mistral 7B have also shown great promise. Zephyr 7B used Direct Preference Optimization (DPO) with the Ultrachat and Ultra-feedback datasets to create a model that outperforms Mistral in MT-bench and Alpaca eval \cite{tunstall2023zephyr,Rafailov2023DirectPO,Ding2023EnhancingCL,Cui2023UltraFeedbackBL}. A sparse mixture of experts derivative of Mistral ($8\times7$B parameters) was shown to outperform Llama2-70B and GPT-3.5 at several tasks \footnote{https://arxiv.org/abs/2401.04088}. At the time of this writing, 8 out of the 10 top performing models on the Open LLM leaderboard on Huggingface were Mixtral derivates (the other two were Llama derivatives). At the time of this writing, Eagle 7B, a model trained on the RWKV architecture outperformed all 7B models including Mistral 7B on cross-lingual benchmarks \cite{peng2023rwkv}.
+
+Latest variants of Mistral's small language models, Ministral 3B and 8B incorporate large proportions of multilingual and code data while featuring a interleaved sliding-window attention pattern that differs from traditional sequential attention mechanisms. This sliding-window approach enables linear compute cost scaling and exploits stacked transformer layers to access information beyond the immediate window size through hierarchical attention patterns. Performance benchmarks demonstrate Ministral 3B achieving 60.9 on MMLU compared to Gemma 2 2B (52.4) and Llama 3.2 3B (56.2), while Ministral 8B scored 65.0 versus Llama 3.1 8B's 64.7. Notably, Ministral 3B outperforms the larger Mistral 7B on most benchmarks despite having fewer parameters, demonstrating significant efficiency improvements in knowledge, reasoning, and function-calling capabilities.
+
+\subsubsection{\textbf{Phi:}}
+\label{sec:phi}
+The Phi series of models developed by Microsoft started with the Phi-1 focusing on code generation \cite{gunasekar2023textbooks}. The dataset used to train the Phi-1 models, totaling about 7B tokens, is composed of: a filtered code-language dataset, primarily from The Stack and StackOverflow, refined using a language model-based classifier (approximately 6B tokens); a synthetic textbook dataset comprising under 1 billion tokens of Python textbooks generated by GPT-3.5 (as per GPT4 technical report); and a smaller set of synthetic exercises, including around 180 million tokens of Python exercises and solutions. The authors showed that the quality of training data is of significant value compared to the total quantity in billions of tokens. Specifically Phi-1, a 1.3B parameter model trained with 7B tokens, outperformed much larger models such as the Codex-12B (trained with 100B tokens), CodeGen-Mono-16.1B (577B tokens),  PaLM-Coder-540B (780B tokens), and GPT3.5 175B (dataset size unknown) \cite{Chen2021EvaluatingLL,Nijkamp2022CodeGenAO,chowdhery2023palm}. 
+
+The authors extended their work to include common sense reasoning and language understanding with Phi-1.5, an approximately 1.3B parameter model with a dataset that extended the previous Phi-1's data with another 20B tokens of synthetically generated "textbook quality" data. The phi-1.5 model achieved results comparable to larger Llama2 (7B), Falcon (7B) and Vicuna (13B) on benchmarks tested such as WinoGrande, ARC-Easy, ARC-Challenge, BoolQ and SIQA. Continuing this work, the authors augmented their training corpus with select web data, prioritizing educational value and content quality. They scaled up from the 1.3 billion parameter model, Phi-1.5, to the 2.7 billion parameter Phi-2, embedding Phi-1.5's knowledge into Phi-2. This scaling strategy accelerated training and enhanced Phi-2's benchmark performance to a level close to the Llama-2 70B when tested across common sense reasoning, language understanding, math and coding tasks. Phi-3 is a family of small models from 2.8B to 14B parameters. The Phi3-mini, a 3.8 billion parameter language model, competes with larger models like Mixtral 8x7B and GPT-3.5, achieving 69\% on MMLU and 8.38 on MT-bench (as per phi-3 technical report). Phi-3's training dataset is an enhanced version of the one used for phi-2, comprising filtered web data and synthetic data, ensuring robustness, safety, and chat format alignment. Phi-4 (as per phi-4 technical report) outperforms its predecessor phi-3 (14B) across all evaluated benchmarks, achieving notable improvements in MMLU (84.8 vs. 77.9), GPQA (56.1 vs. 31.2), and MATH (80.4 vs. 44.6). When compared to Qwen 2.5 (14B instruct), phi-4 delivers higher scores on critical reasoning tasks such as MMLU, GPQA, and MATH, showcasing its superior ability to handle complex reasoning challenges. Additionally, phi-4 surpasses GPT-40-mini in mathematical reasoning (MATH) and general benchmarks like MGSM, further solidifying its competitive edge within the small model category.
+
+\subsubsection{\textbf{Orca:}}
+In the Orca model series, authors found that using synthetic data from LLMs, like the Phi models, improved benchmark performance but didn't enhance reasoning skills, as the models primarily learned the style and answers of LLMs (microsoft research technical report). In contrast to the Phi line of models, Orca models were trained using explanation tuning where system instructions complement user inputs, guiding the system to generate well-reasoned responses. These instructions used methods like chain-of-thought and simplification strategies to use this data to enable smaller models to emulate GPT-4's thinking process using pairs of system and user instructions with inputs and outputs. Utilizing the FLAN-v2 data, the study sampled 5 million user queries for ChatGPT responses and further selected 1 million from these for GPT-4 responses to ensure a large and diverse dataset \cite{Longpre2023TheFC}. For both tasks testing reasoning abilities (AGIeval and BigBench), Orca (13B) retained up to $88\%$ performance of ChatGPT, outperforming other models like the Vicuna 13B \cite{Srivastava2022BeyondTI,Zhong2023AGIEvalAH}. Moreover, Orca reaches parity with ChatGPT on the BBH benchmark and shows competitive performance (4 pts gap with optimized system message) in professional and academic examinations like the SAT, LSAT, GRE, and GMAT, both in zero-shot settings without CoT; while trailing behind GPT-4.
+
+In the authors' derivative work with Orca 2, the model is trained with 
+various reasoning techniques (step-by-step, recall then generate, recall-reason-generate, direct
+answer, etc.) with the aim of determining the best solution strategy for each task. The Orca 2 dataset extends Orca 1 dataset with ~817K new training instances. The training starts with the Llama2-7B or 13B model, and progressively trains with the Flan, Orca 1 and Orca 2 datasets. Benchmarks for testing reasoning abilities, math, knowledge understanding, safety and truthfulness showed that the Orca 2 model outperformed models several times its size including the WizardLM (70B) and Llama2 chat (70B) \cite{Mitra2023Orca2T}.
+
+\subsubsection{\textbf{Gemini:}}
+
+The Gemini series of multimodal models developed at Google are trained jointly on image, audio, video, and text data to create a lineup of models with strong generalist abilities across different modalities. Gemini models can process textual input combined with a variety of audio and visual inputs, including natural images, charts, screenshots, PDFs, and videos, capable of generating both text and image outputs. The multimodal and multilingual dataset used for training includes data from web documents, books, code, as well as image, audio, and video data resulting in the Gemini family of four models with varying sizes: Gemini Ultra, Gemini Pro, Nano-1, and Nano-2, with a particular emphasis on the smaller models, Nano-1 and Nano-2. Our focus here are the smaller Nano-1 and Nano-2 variants. Nano-1 and Nano-2 are relatively compact, with 1.8 billion and 3.25 billion parameters, respectively. Despite their smaller size, these models exhibit exceptional performance in tasks related to factuality and retrieval, as well as considerable capabilities in reasoning, STEM, coding, and multimodal and multilingual tasks such as BoolQ, Natural Questions, Big Bench, and MMLU \footnote{https://arxiv.org/abs/2312.11805}. The Nano models achieve their proficiency by distilling knowledge from the larger Gemini models. They are 4-bit quantized for efficient deployment, offering the ability to be deployed on mobile and edge devices. Beyond text understanding tasks that have been covered by other models in this section, the Gemini Nano-1 model also surpasses both USM and Whisper in various datasets, with the exception of FLEURS \cite{Radford2022RobustSR,Conneau2022FLEURSFL}.
+
+Gemma 2B and Gemma 7B are open SLMs from Google built from the research and technology used to create Gemini models. Gemma models have been trained on primarily English data from web documents, mathematics, and code. The 2B model was trained on 3 trillion tokens, while the 7B model was trained on 6T tokens. Gemma, which outperforms similarly sized open models on 11 out of 18 common text-based tasks also mentione above for Gemini models.\footnote{https://arxiv.org/abs/2403.08295}
+
+Gemma 2 introduced significant architectural enhancements with a hybrid attention mechanism that interleaves local sliding window attention (4096 tokens) on odd layers with global attention (8192 tokens) on even layers. The models utilize Grouped-Query Attention \cite{ainslie2023gqa} with groups = 2, showing increased inference speed while maintaining downstream performance, combined with post-norm and pre-norm RMSNorm for training stability. Logit soft-capping prevents excessive logit growth by scaling to fixed ranges (50.0 for attention layers, 30.0 for final layers). Knowledge distillation was employed for the 2B and 9B variants, training smaller models to mimic larger teacher models rather than using standard next-token prediction. Performance benchmarks (MMLU, GSM8K, ARC-C, etc.) demonstrate Gemma 2-9B outperforming Llama 3 8B while maintaining computational efficiency suitable for single GPU deployment.
+
+
+
+\subsubsection{\textbf{SmolLM2}}
+SmolLM2 represents Hugging Face's latest contribution to efficient small language models, available in three sizes: 135M, 360M, and 1.7B parameters\cite{benallal2025smollm2}. SmolLM2 models are trained on 11 trillion tokens using a multi-stage process that strategically combines web text with specialized data. This approaches utilizes AdamW optimizer with a Warmup Stable Decay (WSD) learning rate schedule for training efficiency and uses tokenizer with a vocabulary size of 49,152 tokens. The key innovation in SmolLM2's development is the multi-stage training methodology where dataset mixing rates are manually refined between stages based on performance observations, with the final stage focusing on high-quality mathematical and code data. The researchers created three new specialized datasets to address limitations in existing public resources: FineMath (up to 54B tokens of high-quality mathematical content), Stack-Edu (educational filtering of code from StarCoder2Data), and SmolTalk (instruction-tuning dataset combining existing and new synthetic data). 
+Evaluation results show that SmolLM2 base model, outperforms Qwen2.5 base model on multiple benchmarks (example: HellaSwag, ARC, etc.). SmolLM2 also delivers strong performance on held-out benchmarks not monitored during training, such as MMLU-Pro and Natural Questions. Notably, the model outperforms Qwen2.5-1.5B by nearly 6 percentage points on MMLU-Pro, further validating its generalization capabilities. On math and coding benchmarks, SmolLM2 base model demonstrates competitive performance. While it lags behind Qwen2.5-1.5B, SmolLM2 outperforms Llama3.2-1B on GSM8K, MATH and HumanEval. The post-trained SmolLM2-Instruct model demonstrates strong performance across multiple benchmarks following supervised fine-tuning on the SmolTalk dataset and alignment via DPO \cite{Rafailov2023DirectPO} with UltraFeedback \cite{Cui2023UltraFeedbackBL}. The model achieves 56.7\% on IFEval, outperforming both Llama3.2-1B (53.5\%) and Qwen2.5-1.5B (47.4\%) in instruction-following tasks. On mathematical reasoning benchmarks, SmolLM2-Instruct shows competitive results with 48.8\% on GSM8K (5-shot) and 21.0\% on MATH (4-shot), surpassing Llama3.2-1B but falling behind Qwen2.5-1.5B on GSM8K (63.3\%). These results position SmolLM2-Instruct as a balanced performer across diverse tasks, exhibiting particular strengths in instruction-following while showing areas for improvement in certain mathematical and specialized coding tasks
+
+\subsubsection{\textbf{IBM Granite}}
+IBM Granite 3.2 dense models (2B, 8B) trained on up to 12 trillion tokens and MoE variants (ex: 3B-A800M) trained on 10 trillion tokens utilize Grouped Query Attention, RoPE, SwiGLU activation, and RMSNorm architectures (as per IBM Granite 3 technical report). The models achieve competitive performance against larger counterparts through inference scaling techniques applied to chain-of-thought reasoning, enabling toggleable reasoning modes that can be activated task-specifically. IBM reports that Granite 3.2-8B demonstrates performance rivaling GPT-4o-0513 and Claude 3.5-Sonnet on MATH500 and AIME2024 benchmarks while maintaining significantly lower computational requirements. The reasoning capabilities were developed through a combination of inference scaling and supervised fine-tuning on diverse instruction-following datasets, allowing the models to generate intermediate reasoning steps before producing final answers
+
+\subsubsection{\textbf{DeepSeek R1}}
+DeepSeek R1 \footnote{https://arxiv.org/abs/2501.12948} applies large-scale reinforcement learning directly to base models without supervised fine-tuning as a preliminary step. The original DeepSeek R1 utilizes a mixture-of-experts architecture with 671 billion total parameters but only 37 billion activated per token, built upon the DeepSeek-V3-Base foundation. To make these reasoning capabilities accessible, DeepSeek released a comprehensive suite of distilled models ranging from 1.5B to 70B parameters, created by fine-tuning existing architectures including Qwen 2.5 and Llama 3 series on reasoning data generated by the full DeepSeek R1 model. The distillation process involved supervised fine-tuning on 800k samples of reasoning chains generated by DeepSeek R1, enabling smaller models to capture complex reasoning patterns. Performance results demonstrate that DeepSeek-R1-Distill-Qwen-1.5B outperforms GPT-4o and Claude-3.5-Sonnet on math benchmarks with 28.9\% on AIME and 83.9\% on MATH. These distilled models show that sophisticated reasoning capabilities developed through reinforcement learning in large models can be effectively transferred to smaller, more practical architectures suitable for deployment on consumer hardware while preserving much of the original reasoning performance.
+
+\begin{figure}[h!]
+\includegraphics[width=\linewidth, trim=0 0 0 3cm, clip]{model_performance_radar_new.png}
+\vspace{-0.7cm}
+\caption{Performance comparison by model size and benchmark dataset}
+\vspace{-0.1cm}
+\label{fig:radar}
+\end{figure}
+
+
+
+\subsubsection{\textbf{Hybrid State Space Models and Efficient Architectures:}} Recent innovations in neural architectures have focused on addressing three critical challenges: reducing memory footprint, improving computational efficiency, and maintaining or enhancing model performance. State space models have emerged as a promising alternative to attention mechanisms, offering linear computational complexity and efficient parameter usage\cite{gu2023mamba}. However, the integration of SSMs into practical architectures presents its own set of challenges, particularly in maintaining the strong performance characteristics of attention-based models while achieving better efficiency.
+
+In this section, we examine recent architectural innovations that represent significant departures from pure transformer models. We focus on four representative architectures that showcase different approaches to combining SSMs with other mechanisms: parallel fusion (Hymba)\cite{dong2024hymba}, sequential fusion with shared parameters (Zamba)\footnote{https://arxiv.org/abs/2405.16712}, interleaved fusion with mixture-of-experts (Jamba)\cite{lieber2024jambahybridtransformermambalanguage}, and pure selective SSMs (Mamba)\cite{gu2023mamba}.
+
+Hymba\cite{dong2024hymba} introduces a hybrid architecture combining transformer attention with state space models (SSMs) in parallel within each layer. It uses meta-tokens and cross-layer KV cache sharing to improve efficiency.
+Zamba\cite{glorioso2024zambacompact7bssm} uses a Mamba backbone (SSM-based) with a single shared global attention module repeated every few layers. The shared attention reduces parameters while maintaining performance.
+Jamba\cite{lieber2024jambahybridtransformermambalanguage} interleaves transformer and Mamba layers with mixture-of-experts (MoE) to increase model capacity while keeping active parameters manageable.
+Mamba\cite{gu2023mamba} introduces selective SSMs that allow input-dependent parameter updates, combined with hardware-optimized parallel scan algorithms. It uses a simplified architecture without attention or MLPs.
+
+The key innovation of each approach is unique where Hymba focuses on efficient parallel fusion, Zamba on shared attention, Jamba on MoE integration, and Mamba on selective SSMs with hardware optimization. Each makes different trade-offs between model capacity, efficiency and architectural complexity and the comparisons among these models are provided in Table \ref{table:model_comparison}.
+
+\subsection{Task Specific SLMs}
+\label{sec:tsslm}
+Recent techniques seek to teach SLMs to employ different solution strategies for different tasks, potentially different from the one used by the larger model. For example, Orca \footnote{https://arxiv.org/abs/2311.11045} learns various reasoning techniques (step-by-step, recall then generate, recall-reason-generate, direct answer, etc.) that determine the most effective solution strategy for each task. Various prompting techniques like step-by-step Chain-of-Thought (CoT) has proved to be effective in task specific LMs, when combined with knowledge distillation \cite{shridhar2023distilling, schick2021its, Magister2022TeachingSL}. We discuss some of the task specific SLMs in this section. 
+
+\subsubsection{\textbf{Mathematical Reasoning:}} 
+
+Specializing SLMs for math reasoning tasks with multi-step CoT has proven effective \cite{fu2023specializing}. Techniques such as Equation-of-Thought Distillation (EoTD), Mix Thoughts Distillation (MTD) \footnote{https://arxiv.org/abs/2401.11864}, and CogTree \cite{yan2023complex} enhance reasoning capabilities. WizardMath 7B surpasses most 7B-40B open-source models, while WizardMath 13B exceeds Llama 2 70B on GSM8k \cite{luo2023wizardmath}.
+
+\subsubsection{\textbf{Code Generation:}}
+
+WizardCoder \cite{luo2023wizardcoder},  a Code Evol-Instruct fine-tuned Code model, achieves superior performance compared to Anthropic's Claude and Google's Bard and surpasses other open-source code LLMs on four benchmarks HumanEval, HumanEval+, MBPP, and DS-1000. Code Llama \footnote{https://arxiv.org/abs/2308.12950}  is a family of Llama 2 where Code Llama Python 7B outperforms Llama 2 70B
+on HumanEval and MBPP. Stable Code 3B is a 3B parameter code completion model that achieves on par performance on Multi-PL as compared to Code Llama 7b, as per Stability AI technical report. 
+
+\subsubsection{\textbf{Code Decompilation:}}
+
+SLaDe \cite{armengolestapé2024slade}, 200M parameter transformer based model trained to decompile assembly level code to C code using novel code tokenization and dropout free regularization. Large-scale evaluations on over 4000 executable programs from ExeBench, AnghaBench, neural network decompiler BTC and state of art industrial strength decompiler Ghidra and LLM ChatGPT show SLaDe significantly outperform despite many order magnitude fewer weights producing 1.17x to 3.83x more correct code, and a higher edit similarity than Ghidra, ChatGPT and BTC.
+
+\subsubsection{\textbf{Machine Translation:}}
+
+ALMA-13B-R \cite{xu2024contrastive} is a 13B translation model which stands out as the first moderate-size LLM-based translation model that surpasses GPT-4 and WMT competition winners in neural machine translation task. ALMA family of SLMs are based on LLaMA-2 and the performance is significantly better than all prior work and even superior to the NLLB-54B model and GPT3.5-text-davinci-003, with only 7B or 13B parameters \cite{xu2024paradigm}. ALMA-13B-R is a new variation that originated from ALMA where it uses  Contrastive Preference Optimization that trains models to avoid generating adequate but not perfect translations. This has further improved the performance against GPT4 on WMT’21, WMT’22 and WMT’23 datasets. In another study, small-sized pre-trained language model outperformed the extra-large language models in clinical domain fine-tuning \cite{han2023neural}. The models achieved top-level performances in the ClinSpEn-2022 shared task on English-Spanish clinical domain data.
+
+\subsubsection{\textbf{Function Calling:}}
+
+Function calling represents a rapidly emerging SLM specialization for interacting with external APIs and executing programmatic functions, valuable for automation and software development.
+
+The Octopus series pioneered on-device function calling without cloud-based processing. Octopus v1 \cite{chen2025octopus} introduced task-oriented models specifically designed for API function calling, achieving 99.524\% accuracy and outperforming GPT-4 (98.571\%). The model employs conditional masking techniques to ensure outputs conform to required API formats, addressing a critical challenge in function calling accuracy. Octopus v2\footnote {https://arxiv.org/abs/2404.01744} advanced this by incorporating functional tokens directly into the tokenizer, combining function selection and parameter generation into a unified process. This architectural innovation achieved inference times of 0.36-0.38s compared to GPT-4 (1.02s) and Llama-7B-RAG (13.46s), demonstrating significant efficiency improvements.
+
+TinyAgent \cite{erdogan2024tinyagent} presents an end-to-end framework employing the LLMCompiler framework with systematically curated datasets to fine-tune models ranging from 1.1B to 7B parameters. TinyAgent achieved function calling success rates of 80.06\% (1.1B) and 84.95\% (7B), outperforming GPT-4-Turbo's 79.08\%. The framework enables edge deployment with enhanced privacy, reduced latency, and lower operational costs, demonstrating that SLMs can achieve competitive performance while maintaining deployment advantages.
+
+The Granite Function Calling Model \cite{abdelaziz2024granite} introduces a multi-task learning approach that decomposes function calling into granular sub-tasks including function identification, argument parsing, and return value handling. This decomposition enables SLMs to develop robust understanding of the complete function calling process. Granite-20B achieved 8\% better F1 score than competing models on function name detection, with 7\% improvement on LCS and 11\% on Exact Match scores \cite{abdelaziz2024granite}.
+
+ToolACE \cite{liu2025toolace} enhances capabilities through advanced data generation pipelines. Function calling SLMs face challenges including performance variations across benchmarks and handling multi-step reasoning chains. Recent work \footnote{https://arxiv.org/abs/2501.10132} explores multi-step and constrained scenarios, with RAG integration showing promise for enhancing accuracy. Future directions include robust multi-step handling, improved reliability across diverse API types, and multilingual capabilities.
+
+\subsubsection{\textbf{Multi-modal Task:}}
+Multi-modal small language models (SLMs) have emerged as specialized architectures that efficiently process and generate content across different modalities while maintaining computational efficiency.
+
+MiniGPT-4 represents a breakthrough in efficient vision-language understanding, developed by researchers at King Abdullah University of Science and Technology \cite{minigpt4}. The model demonstrates that smaller architectures can achieve strong vision-language capabilities by leveraging pre-trained vision encoders combined with large language models through a single projection layer. The approach focuses on aligning visual features with language representations using approximately 5 million aligned image-text pairs, requiring only the training of a lightweight projection layer while keeping both the vision encoder and language model frozen. MiniGPT-4 outperformed BLIP-2 particularly in creative tasks, successfully handling 80\% of recipe, advertisement, and poem generation tasks.
+
+LLaVA (Large Language and Vision Assistant) and its improved version LLaVA-1.5 have established new benchmarks for efficient multi-modal reasoning \cite{llava}. Developed by researchers from the University of Wisconsin-Madison and Microsoft, LLaVA demonstrates that models in the 7B-13B parameter range can achieve competitive performance on vision-language benchmarks through visual instruction tuning. The architecture efficiently combines a vision encoder (CLIP ViT-L/14) with language models (Vicuna) through learnable projection layers, enabling effective multi-modal understanding with careful architectural design. LLaVA-1.5-13B achieves 90.92\% accuracy on ScienceQA, 85.1\% relative score compared to text-only GPT-4 on LLaVA-Bench, and 81.7\% on complex reasoning tasks.
+
+InstructBLIP advances instruction-following vision-language models by extending the BLIP-2 architecture with instruction-aware components \cite{instructblip}. Developed by researchers from Salesforce, Hong Kong University of Science and Technology, and Nanyang Technological University, InstructBLIP introduces an instruction-aware Query Transformer (Q-Former) that takes instruction text tokens as additional input, enabling the extraction of task-relevant image features and allowing 7B-13B models to compete effectively with larger proprietary models.
+
+MoE-LLaVA\footnote{https://arxiv.org/abs/2401.15947} employs mixture-of-experts architecture to handle diverse multi-modal tasks efficiently. MoE-LLaVA-1.8B×4 with only 2.2B activated parameters surpasses LLaVA-1.5-13B by 1.0-1.5\% on object hallucination benchmarks, demonstrating that sparse activation patterns can enable smaller models to achieve competitive performance.
+
+VideoChat \cite{videochat} extends multi-modal capabilities to video understanding, showing that 7B models can achieve competitive performance on video question answering tasks through integrating video foundation models with large language models via learnable neural interfaces.
+\begin{table}[h]
+\centering
+\caption{Performance comparison of multi-modal small language models on key benchmarks}
+\label{tab:mslm_performance}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Model} & \textbf{Parameters} & \textbf{ScienceQA} & \textbf{LLaVA-Bench} & \textbf{POPE} & \textbf{Complex Reasoning} \\
+\hline
+MiniGPT-4 & 7B & - & 2.22 (GT captions)$^*$ & - & 80\% (creative tasks) \\
+LLaVA-1.5-7B & 7B & - & - & - & - \\
+LLaVA-1.5-13B & 13B & 90.92\% & 85.1\%$^{**}$ & 86.6\% & 81.7\% \\
+InstructBLIP-13B & 13B & - & - & - & Superior ClipM/EM \\
+MoE-LLaVA-1.8B×4 & 2.2B (activated) & - & - & 87.4\% & - \\
+\hline
+\end{tabular}
+\begin{tablenotes}
+\small
+\item $^*$ Average ground truth captions compared to BLIP-2's 1.96
+\item $^{**}$ Relative score compared to text-only GPT-4
+\end{tablenotes}
+\end{table}
+
+The success of these multi-modal SLMs demonstrates that domain-specific architectural innovations, efficient training strategies, and careful model design can significantly enhance performance-to-parameter ratios. However, challenges remain in handling complex reasoning across modalities and maintaining consistent performance across diverse multi-modal tasks.
+
+\subsubsection{\textbf{Other Task Specific SLMs:}}
+FLAME \cite{joshi2023flame}, a 60M parameter T5-based model for Excel formulas, outperforms larger models (Codex-Davinci 175B, Codex-Cushman 12B) in 6 of 10 settings using two orders of magnitude less training data. Prometheus \cite{kim2023prometheus,lee2024prometheus} demonstrates growing interest in SLMs as alignment judges. Competitions like BabyLM \cite{conll-2023-babylm} are driving further task-specific SLM development.
+
+While the focus of this paper is SLMs, we also note that similar advancements are seen in other modalities like text-to-image generation. For example, Segmind Stable Diffusion 1B (SSD-1B) is a distilled version of the Stable Diffusion XL(SD XL) which offers $60\%$ speedup while closely mimicking the output of the base model(SDXL). Techniques used in Segmind, such as architectural compression and feature distillation are also relevant to SLMs. Other useful techniques transferable to SLMs include speeding up image generation through the use of modules like SpeedupNet and LCM-LoRA which fuses the acceleration capabilities of Latent Consistency Models with LoRA \cite{chai2023speedupnet}.
+
+
+\subsection{Domain Specific SLMs}
+
+While task agnostic SLMs offers a broad range of knowledge and reasoning capabilities, industry vertical-based SLMs excel in higher accuracy in specific contexts and efficient for industry-specific tasks. We discuss some of the vertical specific SLMs in this section.
+
+
+
+
+\subsubsection{\textbf{Medical Domain:}} 
+
+{BioGPT}\footnote{https://arxiv.org/abs/2305.07804} is a medical SLM fine-tuned on PubMedQA dataset\cite{jin2019pubmedqa}, using generative data augmentation, outperforming few-shot GPT-4. It effectively used Low-Rank Adaptation (LoRA) for domain-specific adaptation. Other medical SLM papers also focus on data augmentation using LLMs.\cite{zhou2021datlmedqa,pappas2022data}.
+
+Meerkat-7B is an open 7B-parameter medical SLM (built on Mistral-7B) for clinical knowledge and multi-step reasoning. It was fine-tuned on a ~460k-example dataset, including high-quality chain-of-thought solutions to medical questions. Specifically, this involved extracting reasoning paths for USMLE-style questions and synthesizing Q\&A pairs from 18 medical textbooks \cite{lee2025meerkat}. This instruction tuning imparted strong problem-solving skills. Meerkat-7B achieved state-of-the-art results among 7B models, averaging 64.5\% accuracy on expert test sets and surpassing MediTron-7B and BioMistral-7B. Notably, it scored 77.1 on MedQA USMLE, exceeding the 60\% passing threshold and outperforming GPT-3.5 \cite{lee2025meerkat}. These results show a small, domain-specific model with enriched reasoning can rival larger models.
+
+RiskAgent is an 8B-parameter autonomous medical AI copilot developed by researchers at the University of Oxford and University College London. Based on LLaMA-3-8B, it operates as a multi-agent system (Decider, Executor, Reviewer) that is explicitly trained to collaborate with an external library of 387 evidence-based clinical decision tools, such as risk calculators and scoring systems. Rather than internalizing all medical knowledge, RiskAgent learns to select and execute the appropriate tool for a given problem. On the novel MedRisk benchmark, RiskAgent-8B achieves 76.33\% accuracy, more than doubling the performance of GPT-4o and showcasing particular strength in rare disease scenarios. This approach produces highly accurate and trustworthy results with traceable information sources, making it a robust and resource-efficient solution for clinical applications.
+
+ClinicalGPT-R1 \footnote {https://arxiv.org/abs/2504.09421v2} is a reasoning-enhanced language model designed for bilingual (Chinese and English) disease diagnosis. It was trained on a dataset of 20,000 real-world clinical records, for which the diagnostic reasoning paths were synthesized by state-of-the-art LLMs. The model was then developed using a two-stage process of supervised fine-tuning (SFT) and reinforcement learning (RL) to enhance its clinical reasoning capabilities. Its performance was evaluated on MedBench-Hard, a challenging, custom-curated dataset, highlighting a key trend of leveraging powerful LLMs as data synthesizers to train smaller, more specialized models
+
+\subsubsection{\textbf{Finance Domain:}}
+
+FinGPT \cite{yang2023fingpt}, an open-source language model for the finance, provides researchers and practitioners with accessible and transparent resources to develop FinLLMs. FinGPTs potential applications include robo-advising, algorithmic trading, and low-code development, which can be seen as stepping stones for users. SLMs have been explored for task-specific training (like FinBERT) but pretraining and instruction fine-tuning have only been explored for large models over the 65B range (InvestLM, BloombergGPT\footnote{https://arxiv.org/abs/2303.17564}  \cite{liu2021finbert}. The decision process to select LLMs over SLMs for this domain was briefly explained in \cite{li2023large}.
+
+FinBloom 7B \footnote{https://arxiv.org/abs/2502.18471} a BLOOM-based financial SLM, combines domain-adaptive pretraining (26M financial documents) with instruction tuning (50k FinContext dataset). It achieves state-of-the-art performance on FinBench, a suite of 35 financial NLP tasks. FinBloom’s grounding mechanism retrieves real-time financial news or SEC filings, allowing it to outperform models like FinGPT in dynamic market scenarios. This distinguishes FinBloom for applications requiring up-to-date interpretation. However, its reliance on static grounding and English-only training are limitations. Future directions include live tool augmentation and multilingual tuning. The open-source model has use cases from regulatory Q\&A to market intelligence.
+
+\subsubsection{\textbf{Legal Domain:}} 
+
+Lawyer LLaMA is one of the earliest attempts of building LLMs in Chinese legal domain. Authors propose injecting domain knowledge during the continual training stage and designing proper supervised fine-tuning tasks to help the model tackle practical issues (as per Lawyer LLaMa technical report). ChatLaw is another Chinese legal domain expert model which is LoRA fine-tuned version of Ziya-LLaMA-13B \cite{zheng2023judging} on 937k Chinese National Law examples that outperforms both GPT-4 and Lawyer LLaMA. 
+
+LexLM-7B \footnote{https://arxiv.org/html/2407.21065v1} is a domain-specialized 7B-parameter model trained on 1.5 billion tokens of U.S. legal data, including statutes, case law, and contract templates. Fine-tuned with instruction-based supervision on legal entailment and question answering tasks, LexLM-7B achieves 73.2\% on LegalBench QA, outperforming LegalBERT and CaseLaw-BERT by 6–9 points on tasks such as ContractNLI and EntailmentBank-Legal. Its architecture enables clause-level reasoning and legal lookup with structured text inputs, making it suitable for applications in compliance automation, legal research, and contract review.
+Despite these capabilities, LexLM’s adaptation reveals limitations in tracking legal precedents, handling multi-jurisdictional variance, and reasoning over case timelines, which often exceed the model’s context length. Moreover, it lacks grounding in real-world legal workflows and is not integrated with citation graphs or legal retrieval tools. Future research could explore graph-based legal memory, temporal reasoning across evolving legislation, and alignment with legal otologies (e.g., EuroVoc, LexML). With appropriate audit and interpret ability mechanisms, LexLM-7B could serve as the foundation for next-generation legal AI systems that balance efficiency and regulatory accountability.
+
+\subsubsection{\textbf{Telecom Domain:}}
+
+TelcoLM \footnote{https://arxiv.org/abs/2412.15891} developed by Orange France, is a 7B-parameter SLM adapted from LLaMA-2 through instruction tuning on 800 million telecom-specific tokens and 80,000 curated prompts. Without additional domain-adaptive pretraining, the model achieves performance on par with GPT-3.5 across TelcoBench, a benchmark covering diagnostics, SLA configuration, and customer support dialog. TelcoLM demonstrates that carefully designed instruction sets targeting troubleshooting, hardware queries, and service flow issues can allow smaller models to compete with general-purpose LLMs. The training pipeline focuses on single-step instruction tuning (IAPT), highlighting the value of curated domain supervision over large-scale token count. While TelcoLM performs strongly within its adaptation domain, the model shows limited cross-domain generalization when exposed to inputs that diverge even slightly from its fine-tuned domain, highlighting a key limitation of narrow adaptation. This underscores the challenge of maintaining robustness when telecom models encounter edge cases, hybrid services, or multidisciplinary queries. Future work may explore multi-domain alignment, live network log ingestion, and modular adapters for multilingual support. TelcoLM’s architecture is well-suited for on-device diagnostics, tier-1 customer support, and interactive service resolution within fixed telecom settings.
+
+
+\subsubsection{\textbf{Mining Domain:}}
+
+MiningGPT is a 7B-parameter instruction-following model specialized for the mining industry, created by fine-tuning a base Mistral-7B Instruct model on mining-specific data based on a research done around a domain-specific large language model for the mining industry. To build its training corpus, the developers assembled a dataset called MiningPile (~120 million tokens) by filtering large open datasets (e.g. the C4 web corpus and technical papers on arXiv) using ~600 mining-related keywords, then augmenting with domain-specific documents such as mining engineering theses and reports. They used a 100B+ general LLM (Google’s Gemini, in this case) to generate question–answer pairs from the MiningPile texts, producing a synthetic instruction dataset focused on mining operations, terminology, and technical Q\&A. MiningGPT was then fine-tuned (using QLoRA for efficiency) on these domain-specific QAs, resulting in a model that demonstrated a 14\% higher mining-domain knowledge score than the original 7B baseline model. In practice, MiningGPT shows markedly improved understanding of mining jargon, equipment, and processes, outperforming general models on tasks like interpreting drill reports or troubleshooting mining machinery issues \footnote{https://arxiv.org/abs/2412.01189}. As an open research model, it exemplifies the gains achievable through targeted domain adaptation in heavy industry, enabling more accurate and context-aware responses in the mining engineering domain.
+
+\subsubsection{\textbf{Scientific Reasoning Domain:}}
+
+SciPhi-2 is a 5.6B parameter model based on Microsoft’s Phi-2, is designed for high-precision scientific reasoning across physics, chemistry, mathematics, and computer science. It leverages instruction tuning on curated scientific documents, ArXiv abstracts, and symbolic problem sets to achieve 89.1\% on ARC Challenge and 84.6\% on MMLU-STEM, outperforming models nearly twice its size. SciPhi-2 integrates equation-aware decoding and symbolic grounding techniques, enabling accurate performance on logic puzzles, proof verification, and multi-step math word problems. Its architecture reflects an emerging class of compact, domain-focused LLMs with enhanced reliability in scientific inference tasks.
+
+However, SciPhi-2 remains limited in handling multi-modal scientific inputs such as graphs, tables, and plots. The model also under performs on tasks requiring unit conversion, dimensional analysis, or temporal causality—areas common in experimental science. Further research is needed to augment these models with tool-calling abilities (e.g., Wolfram, calculators), multi-hop document linking, and interactive theorem proving capabilities. As scientific workflows become increasingly data-rich and cross-disciplinary, models like SciPhi-2 may evolve into assistant agents for hypothesis generation, technical summarization, and STEM education support, while still demanding improved interpret ability and reproducibility for peer-reviewed environments.
+
+
+\begin{figure}[h!]
+
+\includegraphics[width=\linewidth, trim=1cm 1cm 0 1cm, clip]{DomainSLMBenchmark-heatmap.png}
+\vspace{-0.7cm}
+\caption{Benchmark Accuracy for domain specific SLMs}
+\vspace{-0.1cm}
+\label{fig:heatmap}
+\end{figure}

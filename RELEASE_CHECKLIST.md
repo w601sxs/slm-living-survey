@@ -1,0 +1,36 @@
+# Quarterly release checklist
+
+| Edition | Paper cutoff | Post to arXiv by |
+|---|---|---|
+| Winter (YYYY.1) | ~17 Mar | 31 Mar |
+| Spring (YYYY.2) | ~16 Jun | 30 Jun |
+| Summer (YYYY.3) | ~16 Sep | 30 Sep |
+| Fall (YYYY.4) | ~5 Dec | ~20 Dec (arXiv is slower over the holidays) |
+
+## All quarter
+- [ ] Add new papers to `papers/papers.csv` as they appear, and triage `paper-suggestion` issues.
+
+## Cutoff week (two weeks before posting)
+- [ ] Freeze the list: only papers dated before the cutoff go into this edition.
+- [ ] Assign sections and tables to co-authors.
+
+## Writing (about 10 days)
+- [ ] Fold new papers into the text and tables; update the paper count in the abstract.
+- [ ] Add new references to `latex/bib.tex` as `\bibitem` entries (there is no .bib file or BibTeX step).
+- [ ] `scripts/bump_edition.sh YYYY.Q`
+- [ ] Add a row to `latex/changelog.tex` and to the Editions table in `README.md`; update the README badge.
+- [ ] Build locally (`cd latex && tectonic main_paper.tex`, or pdflatex) and check page 1 shows the new edition in the date line and footnote.
+
+## Release day
+- [ ] `git tag vYYYY.Q && git push --tags`. CI builds the PDF and `arxiv-vYYYY.Q.tar.gz` and creates a GitHub release.
+- [ ] On arXiv: **Replace** 2501.05465 (don't submit a new paper). Upload the tarball and keep the title unchanged:
+  `Small Language Models (SLMs) Can Still Pack a Punch: A Living Survey`
+- [ ] Update the first sentence of the abstract:
+  `This is the <Season YYYY> edition (YYYY.Q, arXiv vN) of a survey updated quarterly; the latest edition and changelog are at https://github.com/w601sxs/slm-living-survey.`
+- [ ] Comments field:
+  `vN: <Season YYYY> edition (YYYY.Q). Adds [N] papers published <months>; [main change]. Supersedes vN-1. Updated quarterly; cite arXiv:2501.05465 for the latest edition or arXiv:2501.05465vN for a specific one. [P] pages, [F] figures.`
+- [ ] If authors were added, update `CITATION.cff` and the README BibTeX.
+
+## Afterwards
+- [ ] Once arXiv announces it (the next business day), post the link to the release.
+- [ ] Two to six weeks later, check that Google Scholar shows the current title, and merge any duplicate rows on your profile.

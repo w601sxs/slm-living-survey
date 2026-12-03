@@ -1,0 +1,1099 @@
+\PassOptionsToPackage{table,xcdraw}{xcolor} % tikz loads xcolor first; avoids an option clash
+\documentclass{article}
+\AtBeginDocument{%
+  \providecommand\BibTeX{{Bib\TeX}}}
+
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[margin=1in]{geometry}
+\usepackage{adjustbox}
+\usepackage{threeparttable}
+
+\pdfoutput=1
+\usepackage{times}
+\usepackage{latexsym}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usepackage{forest}
+% Define styles that require the edges library (for arxiv compatibility)
+\forestset{
+  forked edges/.style={for tree={edge path={\noexpand\path[\forestoption{edge}](!u.parent anchor)--+(5pt,0)|-.child anchor)\forestoption{edge label};}},},
+  folder/.style={grow'=0},
+  fork sep/.style={s sep=#1},
+}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+\input{edition} % edition label: change it there, not here
+
+%colors
+\definecolor{child-blue}{RGB}{40, 116, 166}
+\definecolor{grandchild-blue}{RGB}{52, 152, 21}
+\definecolor{greatgrandchild-blue}{RGB}{133, 193, 233}
+\definecolor{leaf-blue}{RGB}{214, 234, 248}
+\definecolor{child-green}{RGB}{20, 143, 119}
+\definecolor{child-yellow}{RGB}{183, 149, 11}
+\definecolor{child-brown}{RGB}{211, 84, 0}
+\definecolor{child-purple}{RGB}{136, 78, 160}
+\definecolor{EntitiesColor}{HTML}{6A8ACF}
+\definecolor{EventsColor}{HTML}{D67C7C}
+\definecolor{hidden-draw}{HTML}{FFFFFF}
+
+
+% For custom changes in the taxonomy diagram
+\forestset{
+    root style/.style={draw, thick, rounded corners, fill=gray!30},
+    child style/.style={draw, thick,rounded corners, fill=blue!20},
+    grandchild style/.style={draw, thick, rounded corners, fill=green!20},
+    greatgrandchild style/.style={draw, thick, rounded corners, fill=yellow!20},
+    leaf style/.style={draw, thick, rounded corners, fill=red!20},
+    conceptsleaf style/.style={draw=child-purple, thick, rounded corners, fill=child-purple!15},
+    %end style/.style={draw, fill=white!20}
+}
+
+\tikzset{
+  my-box/.style={
+    rectangle,
+    draw=hidden-draw,
+    rounded corners,
+    text opacity=1,
+    minimum height=1.5em,
+    minimum width=40em,
+    inner sep=2pt,
+    align=center,
+    % fill opacity=.5,
+    line width=0.8pt,
+  },
+  leaf/.style={
+    my-box,
+    minimum height=1.5em,
+    % fill=hidden-pink!80,
+    text=black,
+    align=center,
+    font=\normalsize,
+    inner xsep=2pt,
+    inner ysep=4pt,
+    line width=0.8pt,
+  }
+}
+
+
+\begin{document}
+
+\title{Small Language Models (SLMs) Can Still Pack a Punch: A Living Survey\thanks{\EditionFooter}}
+\date{\EditionSeason{} edition (\EditionNumber)}
+
+\author{Akanksha Gupta, Bijo Thomas, Harshita Asnani, \\
+Phanindra Reddy Madduru, Samia Feroze, \\
+Shreyas Subramanian, Vikram Elango, Mecit Gungor\\
+\texttt{\{akankshg, bijothom, asnaharn, maddurup, samfero, subshrey, evikram, mecit\}@amazon.com}}
+
+\maketitle
+
+
+
+
+\begin{abstract}
+\EditionLine{} As foundation AI models continue to increase in size, an important question arises - is massive scale the only path forward? This survey of about 160 papers presents a family of Small Language Models (SLMs) in the 1 to 9 billion parameter range that demonstrate smaller models can perform as well, or even outperform large models. We explore task agnostic, general purpose SLMs, task-specific SLMs and techniques to create SLMs that can guide the community to build models while balancing performance, efficiency, scalability and cost. Furthermore we define and characterize SLMs' effective sizes, representing increased capability with respect to LLMs.
+\end{abstract}
+
+
+\section{Introduction}
+\label{introduction}
+
+Large Language Models (LLMs) refer to Transformer-based language models (from \cite{vaswani}) with billions of parameters, which exhibit surprising abilities not present in smaller models. LLMs have had far reaching impact on academic research related to Language modeling as well as industry adoption. Several papers and surveys cover traditional LLMs - for example \cite{survey1} by Zhao \emph{et~al.} provides a comprehensive review of recent advances in LLMs.  The paper discusses key techniques for developing LLMs, including scaling laws, emergent abilities, distributed training algorithms, eliciting abilities through prompting, and aligning models to human values. The review also covers recent progress in pre-training, adaptation, utilization, and capability evaluation of LLMs. Other recent surveys on LLMs such as \cite{survey2} also cover similar topics, but additionally explores practical applications, productivity tools, prompting techniques, limitations and future challenges. Surveys such as \cite{survey2, survey3, survey4} all generally cover models that have more than 10B parameters, referred to as Large or Foundational models with a cursory mention of smaller models for language modeling.  Independently, there has been a growing interest in smaller language models. To the best of our knowledge, this paper presents a unique view on SLMs released recently which perform as well, or sometimes outperform larger counterparts. In summary, the main contributions are as follows:
+
+\begin{itemize}
+\itemsep0em 
+\item We present an in-depth analysis of recent advancements in SLMs, highlighting specific SLMs with  their design, architecture, and the innovative techniques that enable them to achieve performance comparable to, or in some cases, surpassing that of larger models.
+
+\item We categorize various SLMs based on their size, application domains, performance and training techniques, providing a comprehensive overview of the current SLM landscape and illustrating how these models can be effectively utilized in resource-constrained environments. Figure 1 provides a mind map of different ways to categorize SLMs.
+
+\item We surface performance comparisons of SLMs with traditional LLMs and highlight the capacity and effective model sizes with respect to this performance. 
+
+\end{itemize}
+
+Since there is no \textit{standard} definition for SLMs that has surfaced so far, we make the following two clarifications: 1. A universally agreed upon line distinguishing SLMs vs LLMs cannot be drawn. As such we cover several SLMs that are in the few billion range, but see clusters of models in the 1B, 7B and 13B parameters; and 2. while thousands of narrow models have been created in the NLP and vision space, they differ from SLMs where a basic level of reasoning and language understanding is required to achieve good performance at multiple, or a single task. 
+
+We note that state-of-the-art techniques allow 8 bit Adam training for 7B parameter models on a single consumer grade NVIDIA RTX 4090 GPUs with 24 GB of memory \cite{galore}. Additionally, 7B models like llama and Mistral are widely provided as an option commercially by LLM API providers like Amazon and Microsoft. As such our definition of SLMs includes general purpose language models with less than 8B parameters. In cases where the authors of papers with models up to 13B parameters, we include these as exceptions.
+
+In the sections that follow, we begin with describing different types of 
+SLMs, including task-agnostic, task-specific models and follow up with 
+approaches to create SLMs. Section~\ref{sec:methodology} describes our 
+survey methodology and the treatment of reported results.
+%%A high level organization chart of sections is provided in Fig. \ref{fig:organization}
+
+\subsection{Survey Methodology}
+\label{sec:methodology}
+
+We identified papers through Google Scholar, Semantic Scholar, and 
+arXiv (cs.CL, cs.LG, cs.AI) using queries related to small language 
+models, model compression, knowledge distillation, and on-device 
+inference. We also performed citation tracking from widely adopted 
+models and monitored the Hugging Face Open LLM Leaderboard for newly 
+released models in the target parameter range. The majority of papers 
+we cover were published between 2023 and 2025. We report benchmark 
+results as published in the original papers or as listed on the Open 
+LLM Leaderboard; we have not independently replicated any reported 
+results, and evaluation conditions may vary across studies.
+
+\begin{figure}[h!]
+
+\hspace{-1cm}
+\fbox{\includegraphics[width=1.15\textwidth, trim={0.1cm 0.1cm 0.1cm 0.1cm},clip]{slms-survey-rebutal.jpg}}
+\caption{Mind map of topics covered in the paper}
+\label{fig:organization}
+\end{figure}
+
+
+
+\input{typesofslms.tex}
+
+\input{approachestotrainslms.tex}
+
+
+\subsection{SLMs as Draft models}
+Draft models have emerged as a critical component in the evolution of language model inference, particularly in the context of speculative decoding. These models serve as lightweight alternatives to larger language models, designed to accelerate the inference process while maintaining acceptable levels of output quality. In the realm of small language models (SLMs), draft models represent a particularly compelling approach, as they leverage the efficiency advantages of reduced parameter counts while still contributing to sophisticated language generation tasks.\cite{draftm} 
+
+The fundamental principle behind draft models lies in their ability to generate preliminary sequences of tokens that can be subsequently verified by larger models. This two-stage process, comprising drafting and verification phases, allows for significant optimization of computational resources. Draft models typically operate with substantially fewer parameters than their larger counterparts, enabling them to generate token sequences more rapidly. This efficiency stems from reduced memory access requirements and simplified architectural designs, making them particularly suitable for resource-constrained environments. For example in Leviathan \emph{et. al.}, we see how inference on a 11B T5 model can be accelerated to 3.4x the baseline with speculative decoding. \cite{leviathan2023fast} 
+
+In the context of small language models, draft models can be categorized into two primary architectural approaches: independent and dependent drafters. Independent draft models function as standalone entities, often implemented as smaller versions of existing model architectures. For instance, a common approach involves utilizing a reduced-scale version from the same model family, such as employing OPT-125M as a draft model for OPT-7B. This approach benefits from architectural similarity and shared pretraining experiences, leading to better alignment in prediction behaviors. Recent innovations in independent draft models include the development of specialized architectures like Chimera, which combines trigram encoders for short-range dependencies with full context encoders for managing longer-range relationships.
+
+Dependent draft models, conversely, integrate directly with the primary model architecture. This integration can take various forms, such as the addition of specialized drafting heads or the implementation of early exit mechanisms. Notable examples include the Medusa architecture, which incorporates multiple decoding heads to generate subsequent tokens in parallel, and Hydra, which extends this concept by enabling each head to consider previously speculated tokens within the continuation. These approaches eliminate the need for separate model maintenance while potentially offering more efficient resource utilization.
+
+The technical implementation of draft models faces several key challenges that current research aims to address. One primary concern is the trade-off between drafting speed and accuracy, often measured through the Effective Decoding Length (EDL). Higher EDL values indicate more successful draft sequences but must be balanced against computational overhead. Another significant challenge lies in maintaining alignment between draft and target models, particularly in independent drafting approaches. Methods such as knowledge distillation and online adaptation have been proposed to enhance this alignment, though perfect synchronization remains an open challenge. 
+
+Recent advancements in draft model techniques have introduced several innovative approaches to improve efficiency and effectiveness. These include the development of dynamic adaptation mechanisms that adjust draft generation based on context and computational resources, the implementation of specialized training objectives to optimize draft quality, and the exploration of hybrid architectures that combine multiple drafting strategies. For instance, S2D (Sorted Speculative Decoding) employs adaptive sub-model selection based on specific tasks, while online speculative decoding continuously adjusts the draft model based on the query distribution. Several other options for speculative decoding have appeared in the recent past, including lookahead decoding, Medusa, and streaming speculative decoding with the same fundamental technical principal. \cite{spec1, spec2, spec3, spec4, spec5, spec6, spec7}
+
+Looking ahead, the field of draft models faces several important challenges that warrant further research attention. These include improving generalization across different tasks, reducing the computational overhead of verification processes, and developing more efficient methods for handling long-context scenarios. Additionally, the integration of draft models with emerging hardware architectures and the optimization of their performance in resource-constrained environments remain active areas of investigation. As language models continue to evolve, the role of draft models in enabling efficient inference while maintaining output quality will likely become increasingly significant, particularly in the context of small language models where resource efficiency is paramount. We refer the readers interested in more details to the following survey papers dedicated to this topic of speculative decoding and draft models\footnote{https://arxiv.org/abs/2411.13157}. \cite{specsurvey}
+
+
+\subsection{SLMs for agentic workflows}
+
+ Agentic AI systems impose unique requirements that distinguish them from traditional conversational AI: precise tool
+  calling for external system integration, structured output generation for downstream processing, efficient reasoning for complex
+  multi-step planning, behavioral alignment for consistent formatting, and cost-effective deployment for scaled
+  operations. Unlike broad-purpose language models, agentic systems decompose complex tasks into specialized,
+  repetitive subtasks that can be handled more efficiently by smaller, focused models. This fundamental shift has positioned Small Language
+  Models (SLMs) as a compelling alternative to Large Language Models (LLMs) for agentic applications, offering superior cost-efficiency,
+  lower latency, and enhanced deployability while meeting the specific functional requirements of agent-based
+  workflows. This paradigm shift has positioned Small Language Models (SLMs) as a compelling alternative to Large Language Models (LLMs) for many agentic applications, offering superior cost-efficiency, lower latency, and enhanced deployability while maintaining adequate task performance. This section examines how SLMs address each of these critical agentic requirements,
+  demonstrating their suitability for powering the next generation of AI agent systems.
+  
+
+
+ The core argument for SLMs in agentic systems rests on three fundamental principles - 1. they are sufficiently powerful to handle the narrow language modeling tasks required by agents, 2. inherently more operationally suitable for repetitive and constrained workflows, and 3. necessarily more economical due to their reduced computational requirements.
+
+Models we have covered earlier are already suited well to agentic AI tasks. For example, the Microsoft Phi series represents a breakthrough in compact model design for agentic applications. Phi-2 (2.7B parameters) achieves commonsense reasoning and code generation performance comparable to 30B parameter models while delivering approximately 15× faster inference speeds~\footnote{https://huggingface.co/microsoft/phi-2}. Phi-3 Small (7B parameters) extends these capabilities, matching language understanding and reasoning performance of models up to 70B parameters from the same generation~\footnote{https://arxiv.org/abs/2404.14219}. These models excel in tool calling and instruction following—critical capabilities for agentic workflows that require precise communication across model-tool interfaces. The NVIDIA Nemotron-H series (2B, 4.8B, and 9B parameters) employs hybrid Mamba-Transformer architectures specifically optimized for agentic tasks, achieving instruction following and code generation accuracy comparable to dense 30B LLMs while requiring an order-of-magnitude fewer inference FLOPs~\footnote{https://www.nvidia.com/en-us/ai-data-science/foundation-models/nemotron/}. The hybrid architecture provides particular advantages in handling sequential decision-making tasks common in agentic systems.
+
+Specialized tool-calling models demonstrate the potential for SLMs to exceed LLM performance in focused domains. Salesforce xLAM-2-8B achieves state-of-the-art tool calling performance despite its modest 8B parameter size, surpassing frontier models like GPT-4o and Claude 3.5 in specialized benchmarks~\cite{zhang2024xlam}. NVIDIA Hymba-1.5B, utilizing Mamba-attention hybrid architectures, outperforms 13B models in instruction following while providing 3.5× greater token throughput~\cite{dong2024hymba}. The DeepSeek-R1-Distill series (1.5B-8B parameters) represents a new generation of reasoning-focused SLMs trained on outputs from larger reasoning models, with the 7B variant notably outperforming proprietary models like Claude-3.5-Sonnet and GPT-4o on reasoning benchmarks~\footnote{https://arxiv.org/abs/2501.12948}. These examples demonstrate how knowledge distillation and architectural innovations can transfer complex reasoning capabilities to smaller models suitable for agentic deployment.
+
+The economic advantages of SLMs in agentic systems are substantial, providing substantial cost reduction compared to 70-175B LLMs in inference latency, energy consumption, and computational requirements. This efficiency enables real-time agentic responses at scale, particularly crucial for applications requiring rapid tool invocation and decision-making cycles. Fine-tuning agility represents another key advantage, as parameter-efficient techniques like LoRA allow SLM behaviors to be added, fixed, or specialized overnight rather than over weeks~\cite{hu2021lora}. The compact nature of SLMs enables edge deployment scenarios using frameworks like ChatRTX, allowing for offline agentic inference with enhanced data privacy and reduced latency. Additionally, SLMs demonstrate more efficient parameter utilization, with a larger proportion of their parameters actively contributing to inference compared to LLMs, which often exhibit sparse activation patterns~\cite{song2024powerinfer}.
+
+Agentic systems require strict adherence to formatting requirements for tool calls and structured outputs, making behavioral alignment a critical consideration. SLMs can be fine-tuned with specific formatting constraints at low cost, ensuring consistent behavioral alignment that is often more challenging to achieve with general-purpose LLMs. This is particularly important because agentic interactions frequently involve parsing by downstream code components that expect specific formats, making hallucinatory formatting mistakes potentially catastrophic. The narrow functionality exposed by agents—essentially heavily instructed gateways to language models—means that a SLM appropriately fine-tuned for selected prompts can suffice while providing the benefits of increased efficiency and greater flexibility.
+
+Modern agentic architectures increasingly employ heterogeneous model compositions, where SLMs handle routine tasks while LLMs are reserved for complex reasoning. This modular approach, supported by frameworks that enable multiple model endpoints, optimizes both cost and performance across diverse agentic workflows. The natural heterogeneity of agentic systems allows for different models to be invoked at different stages, with language models themselves serving as tools that can be called by other language models. Agentic systems also provide natural pathways for gathering high-quality training data through operational logs, which can be systematically collected, filtered, and used to fine-tune specialized SLMs, creating a continuous improvement cycle that reduces dependency on larger models over time~\cite{schick2023toolformer}.
+
+Despite current limitations in open-domain reasoning and complex multi-step planning scenarios, recent advances in inference-time scaling, tool augmentation, and structured reasoning approaches suggest these gaps are rapidly narrowing~\cite{zhou2022least}. The flexibility of SLMs enables rapid iteration and adaptation to evolving user needs, supporting new behaviors, meeting new output formatting requirements, and complying with changing regulatory requirements in different markets. This democratization effect allows more individuals and organizations to participate in developing specialized language models for agentic systems, potentially reducing systemic biases and encouraging innovation through increased competition~\cite{jungherr2023artificial}. As training techniques continue advancing and deployment infrastructure evolves toward more modular, specialized systems that favor SLMs' strengths while mitigating their limitations through careful task decomposition, SLMs are increasingly well-suited for many agentic AI applications, particularly 
+those involving repetitive, well-scoped subtasks where cost efficiency and latency 
+are prioritized. However, complex multi-step planning and open-domain reasoning 
+remain areas where larger models retain significant advantages, and the extent to 
+which SLMs can close these gaps through task decomposition and tool augmentation 
+remains an active area of research.
+
+
+\section{Discussion}
+ 
+As we have seen in the sections above, general-purpose or task-agnostic SLMs are performing at levels that are similar to  LLMs that are over 10 times larger. However papers rarely go into the discussion of why this might be the case, with the exception of one clear insight from the paper discussed in our data strategy section above. 
+ 
+\subsection{Caveats on Benchmark Comparisons}
+\label{sec:caveats}
+ 
+Before interpreting the performance comparisons presented in this section, several important limitations of current evaluation practices should be noted. First, \textbf{benchmark contamination} is a well-documented concern: models trained on web-scale corpora likely encounter benchmark data during pre-training, leading to inflated scores that do not reflect genuine generalization~\cite{sainz2023contamination}. Many of the models surveyed here are trained on datasets derived from Common Crawl and similar web sources that may overlap with benchmarks such as MMLU and GSM8K. Second, \textbf{metric choice can create misleading comparisons} across model scales. Schaeffer~et~al.~\cite{schaeffer2023mirage} showed that apparent emergent abilities can be artifacts of nonlinear metrics (such as exact-match accuracy) rather than genuine capability transitions. Since many benchmarks cited in this survey rely on exact-match or pass/fail metrics, performance gaps between SLMs and LLMs may appear more dramatic or more narrow than underlying capability differences warrant. Third, \textbf{GSM8K results should be interpreted with caution}. Mirzadeh~et~al.~\cite{mirzadeh2024gsmsymbolic} showed that LLM performance on GSM8K drops significantly when only numerical values are changed, and can collapse by up to 65\% when a single irrelevant clause is added, suggesting that strong scores may partially reflect pattern matching rather than robust reasoning. Where we state that a smaller model ``outperforms'' a larger one, this claim is scoped to the specific benchmarks and evaluation settings reported in the cited paper.
+ 
+\subsection{Effective Size Analysis}
+ 
+We analyze the \emph{effective size} of these SLMs based on the performance claims presented in the papers discussed above. To calculate the "effective size" of the various models listed in the table, we utilized available data such as reported model sizes, performance claims, and comparisons with known benchmarks. Details of how we interpret effective size can be found in the appendix. 
+ 
+\begin{figure}[h!]
+ 
+\includegraphics[width=\linewidth]{iclrimage.png}
+\vspace{-0.7cm}
+\caption{Equivalent sizes of SLMs based on performance benchmarks; more details in Table \ref{tab:model-specs}}
+\vspace{-0.1cm}
+\label{fig:eqsize}
+\end{figure}
+ 
+The Palm (540B) serves as a reference point, and we anchor effective size calculations to it as follows~\cite{chowdhery2023palm}. For models like Palm 2 (3.8B, 7B), where it's stated that they outperform Palm, we denote their equivalent size as 540B, implying that despite their smaller parameter count, they achieve comparable or superior performance. Similarly, when comparing models across different architectures, adjustments are made based on performance differentials. For instance, GPT-4, which outperforms Palm 2, is scaled by the maximum performance difference observed (GSM8K), leading to an estimated effective size of around 640B. Furthermore, models like GPT-3.5, ChatGPT, and others mentioned in papers (such as GPT4.5) lack publicly known sizes, hence their effective sizes are inferred based on reported performance relative to known models. By considering these factors and interpolating between known anchor points, we approximate the effective sizes of the models listed in the Table \ref{tab:model-specs}, providing a comparative measure of their capabilities despite variations in reported parameter counts. It's essential to note that while some models' performance claims are provided in papers, their exact sizes remain undisclosed, requiring us to rely on performance benchmarks and comparisons to estimate their effective sizes accurately. While Table \ref{tab:model-specs} provides more details on benchmarks used and claims, here we depict actual model sizes and estimated effective model sizes on a log scale as a rough illustrative comparison. We caveat the observations in figure \ref{fig:eqsize} with the following: 1. when calculating effective size, we use the best case scenario, that is, we capture the best performing benchmark as reported in individual papers; in general, performance across other benchmarks may be lower (or significantly lower) compared to the same base models; 2. Model sizes that are not publicly available are interpolated once again using performance on best reported benchmarks in individual papers.
+ 
+We emphasize that these effective size estimates have significant methodological limitations. A model that outperforms a larger model on a narrow, task-specific benchmark (e.g., FLAME outperforming Codex on formula tasks) does not possess the broad capabilities of that larger model. Furthermore, the factors that enable SLMs to close performance gaps with LLMs---including training data quality, fine-tuning regime, quantization, and architectural innovations, each represent independent variables that are collapsed into a single comparison in Table~\ref{tab:model-specs}. We present these estimates as an intuitive visualization of SLM competitiveness rather than a rigorous quantitative framework.
+ 
+Across several papers, we observe that higher quality data that is either human curated or LLM generated can be used to effectively train better performing SLMs. Quoting the Palm paper "PaLM 2-L, is significantly smaller than the largest PaLM model but uses more training compute" based on scaling laws \cite{chowdhery2023palm}. While some papers and articles claim that SLMs \textit{break} existing scaling laws from Kaplan and Chinchilla, we maintain that the laws need to be revised to capture the actual capabilities of models across parameter size, dataset size and quality. For example , the Chinchilla scaling law could be modified to $L(N, D, Q) = E + AN^\alpha + B(DQ)^\beta
+$ where $Q$ represents the quality of the dataset, introducing a more nuanced view of how data attributes beyond quantity can impact model performance. What remains to be answered is if there is a way to objectively assess quality $Q$, but it is possible to use this as an additional tuneable parameter to satisfy \textit{surprising} SLM performance. This suggestion is not entirely novel, as well have seen the scaling laws being modified to adjust to other cost functions, for example inference throughput \cite{sardana2023beyond}.  
+ 
+From section \ref{sec:tsslm} we see that models that are task-specific still overshadow larger models such as WizardMath models (7B) outperforming Llama 2 70B in mathematical reasoning tasks, or CodeLlama (7B) outperforming Llama 2 70B on coding tasks. The predominant motivation for SLM development remains to be their use in real-world applications where computational resources are limited, such as mobile devices, edge computing, and in regions with limited internet connectivity. For example, SmolLM represents a groundbreaking family of small language models available in three sizes (135M, 360M, and 1.7B parameters), designed for efficient local device operation while maintaining impressive performance. SmolLM-360M outperforms all sub-500M parameter models, and SmolLM-1.7B leads among models under 2B parameters, including strong Python coding capabilities. The models' efficient design allows them to run on devices with limited memory, making them suitable for smartphones and laptops, while instruction-tuned versions demonstrate competitive performance.
+ 
+Inference on alternative hardware and CPUs are still being explored, but are promising. For example, by taking advantage extreme quantization and sparse training, popular models like Llama can be used for inference on CPUs \cite{pmlr-v119-kurtz20a}. While LLM use in training and inference is still widespread, SLMs are continuing to demonstrate outperforming much larger counterparts, and their  price-to-performance during training as well as inference is attractive. 
+ 
+\subsection{Limitations of This Survey and Open Challenges}
+\label{sec:limitations}
+ 
+This survey has several limitations that readers should consider. Although we surveyed approximately 160 papers, our selection was not conducted under a formal systematic review protocol (e.g., PRISMA), and the rapid pace of SLM research means that notable models released after early 2026 may be absent. In particular, the OLMo model family~\cite{olmo2024} from AI2, which emphasizes fully open training data and reproducibility, is not covered. Many performance claims originate from technical reports published by the organizations that developed the models, and we have not independently verified these results. As discussed in Section~\ref{sec:caveats}, benchmark contamination, metric sensitivity, and the fragility of mathematical reasoning scores all affect the reliability of comparisons presented here. Additionally, most benchmarks evaluate English-language performance; the multilingual capabilities of SLMs remain insufficiently evaluated. This survey also does not include a systematic evaluation of frontier LLMs (e.g., GPT-4o, Claude 3.5 Sonnet, Llama 3.1 405B) on the same benchmarks under controlled conditions, so claims that SLMs ``rival'' larger models are based on cross-paper comparisons rather than head-to-head evaluation. Open challenges where SLMs have not yet demonstrated competitive performance include long-context reasoning beyond 32K tokens, complex multi-step planning, and robustness to adversarial inputs. Safety evaluation of SLMs, including hallucination rates, bias, and harmful content generation, also remains underdeveloped.
+ 
+Looking ahead, several promising avenues exist for SLM research. A key area is leveraging SLMs' unique properties and constraints during training, building on successes like knowledge distillation and low-bit quantization to develop customized approaches that can capture reasoning capabilities of larger models in compact SLM architectures. Training separate capabilities, and then merging SLMs also seems promising (see Mergekit here - \url{https://github.com/arcee-ai/mergekit}). Crucially, SLMs must be evaluated across a wide range of benchmarks beyond language tasks, like multimodal understanding, safety considerations, and highly specialized tasks where SOTA LLMs struggle, such as using LLMs as judges. From a practical view, optimizing SLM deployment on specialized hardware like mobile and neuromorphic chips could enable new edge and IoT use cases. Moreover, investigating computationally efficient continual updating of SLMs could allow their use in dynamic environments with evolving data/knowledge, where it is impractical to use LLMs.
+\vspace{-0.1cm}
+
+\begin{table*}[h!]
+\caption{Equivalent model sizes based on performance benchmarks}
+\centering
+\small  % Reducing font size slightly to help fit content
+\begin{tabular}{|p{2cm}|p{1cm}|p{4.8cm}|p{1.7cm}|p{5cm}|}
+\hline
+\textbf{Model} & \textbf{Size (B)} & \textbf{Performance Claim} & \textbf{Equivalent Size (B)} & \textbf{Eval Datasets} \\ \hline
+Llama2 & 7 & Used as a baseline & 7 & Math, MMLU, BBH, AGI Eval, TriviaQA, Natural Questions, Big Bench hard, Human Eval, GSM8k \\ \hline
+Tiny Llama & 1.1 & Performance around other 1.3 B models & 1.3 & HellaSwag, OpenBookQA, ARC, BoolQ, PIQA, MMLU \\ \hline
+Mistral & 7 & Effective Llama size is around 38B & 38 & MMLU, HellaSwag, WinoG, PIQA, Arc-e, Arc-c, NQ, TriviaQA, HumanEval, MBPP, MATH, GSM8K \\ \hline
+Zephyr & 7 & Outperforms Mistral & 38 & MT-bench, Alpaca eval \\ \hline
+Phi-1 & 1.3 & Outperforms Codex-12B, CodeGen-Mono-16.1B, PaLM-Coder-540B, GPT-3.5 175B & 175 & HumanEval, MBPP \\ \hline
+Phi-1.5 & 1.3 & Comparable to Llama2 7B, Falcon 7B, Vicuna 13B & 13 & WinoGrande, ARC-Easy, ARC-Challenge, BoolQ, SIQA \\ \hline
+Phi-2 & 2.7 & Close to Llama2 70B & 70 & Common sense reasoning, language understanding, math, coding \\ \hline
+Orca & 13 & Up to 88\% of ChatGPT & 176 & AGIeval, BigBench, BBH, SAT, LSAT, GRE, GMAT \\ \hline
+Orca 2 & 13 & Outperforms WizardLM 70B, Llama2 chat 70B & 70 & Reasoning, math, knowledge understanding, safety, truthfulness \\ \hline
+Gemini Nano-1 & 1.8 & Surpasses USM, Whisper (except FLEURS) and close to Gemini Pro & 405 & 50 benchmarks across capabilities: Factuality, Long-Context, Math/Science, Reasoning, Multilingual \\ \hline
+Gemini Nano-2 & 3.25 & Strong performance on factuality and reasoning, STEM, coding, multimodal and multilingual tasks & 450 & 50 benchmarks across capabilities including BoolQ, Natural Questions, Big Bench, MMLU \\ \hline
+MoE Mistral & 47 & Outperforms Llama2 70B, GPT-3.5 & 400 & MMLU, Hellaswag, ARC, Winogrande, MBPP, GSM8K, MT Bench \\ \hline
+Eagle 7B & 7 & Outperforms Mistral 7B & 38 & Cross-lingual benchmarks \\ \hline
+WizardMath 7B & 7 & Effective size up to 40B, surpasses most 7B-40B open-source models & 40 & GSM8K, MATH \\ \hline
+WizardMath 13B & 13 & Surpasses Llama2 70B & 70 & GSM8K, MATH \\ \hline
+WizardCoder & 15 & Superior to Anthropic's Claude, Google's Bard & 400 & HumanEval, HumanEval+, MBPP, DS-1000 \\ \hline
+Code Llama & 7 & Outperforms Llama2 70B & 70 & HumanEval, MBPP \\ \hline
+Stable Code 3B & 3 & On par with Code Llama 7B & 7 & Multi-PL \\ \hline
+SLaDe & 0.2 & Outperforms Ghidra, ChatGPT, BTC & 400 & ExeBench, AnghaBench decompilation \\ \hline
+ALMA-13B-R & 13 & Surpasses GPT-4, WMT winners & 640 & Neural machine translation \\ \hline
+FLAME & 0.06 & Outperforms Codex models in 6/10 settings & 175 & Formula repair, auto-completion, syntax \\ \hline
+BioGPT & 0.335 & Outperforms few-shot GPT-4 & 640 & PubMedQA \\ \hline
+ChatLaw & 13 & Outperforms GPT-4, Lawyer LLaMA & 640 & Chinese legal examples \\ \hline
+TinyGSM & 1.3 & Rivals GPT-3.5 teacher model & 400 & GSM8K \\ \hline
+Prometheus & 7 & Performance comparable to GPT3.5 with human evaluation & 400 & Feedback bench, Vivuna bench, MT bench, Flask Eval \\ \hline
+Palm 3.8 & 3.8 & Beats the original Palm 1 on some tasks & 540 & TriviaQA, Natural Questions, Hellaswag, LAMBADA, StoryCloze, etc. \\ \hline
+Palm 7 & 7 & Beats the original Palm 1 & 540 & TriviaQA, Natural Questions, Hellaswag, LAMBADA, StoryCloze, etc. \\ \hline
+\end{tabular}
+\label{tab:model-specs}
+\end{table*}
+
+
+\section{Other Related Work}
+\label{app:2}
+
+While the focus of this survey is SLMs, related methods like Parameter Efficient Fine Tuning (PEFT), adapters, and mixture of experts are gaining traction due to similar benefits; they use fewer resources for training and inference, even with comparable total size to LLMs. PEFT methods add or reparameterize the base model to fine-tune performance. One popular PEFT model is Low-Rank Adaptation (LoRA) \cite{hu2021lora}, where trainable rank decomposition matrices are injected into each Transformer layer, reducing active parameters and memory footprint. S-LoRA \footnote{https://arxiv.org/abs/2311.03285} is a scalable LoRA serving system enabling thousands of LoRA adapters on single/multi-GPUs.
+Other PEFT methods include MultiLoRA \footnote{https://arxiv.org/abs/2311.11501}, SAID \cite{Aghajanyan2020IntrinsicDE},  prompt tuning \cite{Li2021PrefixTuningOC}, LeTS \cite{Fu2021LearntoShareAH}, and adapter architectures like AdapterHub \footnote{https://github.com/a2aproject/A2A}. Hybrid methods combine multiple PEFT approaches, e.g., MAM, Compactor\cite{Davison2021CompacterEL,he2021towards}.
+Weight-Decomposed Low-Rank Adaptation (DoRA) \cite{liu2024dora} closes the gap between full fine-tuning and LoRA by decomposing pre-trained weights into magnitude and direction components. AdaMix \footnote{https://arxiv.org/abs/2205.12410} takes inspiration from mixture of experts models to introduce multiple PEFT modules per Transformer layer, routing inputs stochastically.
+Alternative architectures like Mamba \footnote{https://arxiv.org/abs/2312.00752} use structured state space sequence models without attention or MLP blocks, outperforming transformers on various benchmarks. BitNet b1.58 \footnote{https://arxiv.org/abs/2402.17764} is a 1.58-bit SLM variant with ternary parameter values, offering superior latency, memory efficiency, throughput, and energy savings over FP16 LLMs. OpenELM \footnote{https://arxiv.org/abs/2404.14619} leverages layer-wise scaling and instruction tuning to outperform existing open LLMs while using fewer pre-training tokens. LM-Guided CoT \cite{lee2024small} uses a lightweight LM to guide a larger LM for reasoning tasks, improving performance through reinforcement learning and knowledge distillation.
+
+\section{Conclusion}
+This survey has demonstrated that Small Language Models (SLMs) are increasingly proving their capability to match or exceed the performance of much larger models across various tasks and domains. Through innovative training techniques like knowledge distillation, progressive learning, and explanation tuning, combined with effective data strategies and post-training optimizations, SLMs are achieving remarkable efficiency while maintaining high performance levels.
+
+Several key insights emerge from our analysis. First, the quality of training data appears to be as crucial as, if not more important than, quantity - as evidenced by models like Phi-1 and TinyStories achieving strong results with carefully curated datasets. Second, task-specific SLMs consistently demonstrate the ability to outperform larger general-purpose models in their specialized domains, suggesting a promising direction for practical applications. Third, our illustrative analysis of effective model sizes suggests that some SLMs can approach performance levels associated with 
+significantly larger models on specific benchmarks, though these 
+comparisons are limited by best-case benchmark selection and should 
+not be interpreted as general capability equivalence. This 
+nonetheless suggests the need for revised scaling frameworks that 
+account for factors like data quality.
+
+
+
+
+\clearpage
+\appendix
+\section{Appendix}
+\label{app:1}
+\begin{center}
+    
+
+\begin{table}[h!]
+\centering
+\caption{Comparison of Hybrid State Space Models and Efficient Architectures}
+\centering
+\begin{tabular}{|l|p{2.5cm}p{2.5cm}p{2.5cm}p{2.5cm}|}
+\hline
+\textbf{Aspect} & \textbf{Hymba} & \textbf{Zamba} & \textbf{Jamba} & \textbf{Mamba} \\
+\hline
+Fusion & Parallel fusion of & Sequential with & Interleaved transformer & Pure selective \\
+Approach & attention and SSM & shared global & and Mamba layers & SSM without \\
+& within each layer & attention every N layers & with MoE & attention \\
+\hline
+Efficiency & Meta-tokens and & Parameter sharing & MoE for sparse & Hardware-aware \\
+Optimizations & cross-layer KV & in global & parameter & parallel scan \\
+& cache sharing & attention & activation & algorithm \\
+\hline
+Performance- & Balanced with & Lower memory & Sparse activation & Linear complexity \\
+Memory & meta-tokens and & from shared & via MoE & from pure SSM \\
+Tradeoff & KV sharing & attention & & \\
+\hline
+Model Scale/ & 1.5B & 7B & 7B base with & Up to 3B \\
+Complexity & parameters & parameters & 52B total via MoE & parameters tested \\
+\hline
+\end{tabular}
+\label{table:model_comparison}
+\end{table}
+\end{center}
+\begin{table*}[h!]
+
+\caption{Sample completions from small models with the input ``The diagonals of a rectangle..."}
+
+\vskip 0.15in
+\begin{center}
+\begin{small}
+%\begin{sc}
+\begin{tabular}{|p{1.5cm}|p{2cm}p{8cm}p{3cm}|}
+\hline
+\textbf{Model} & \textbf{Size} & \textbf{Completion} & \textbf{Reference} \\
+\hline
+TinyStories    & 33M  & \textbf{\textit{The diagonals of a rectangle}} and they were so beautiful   &  \footnote{https://arxiv.org/abs/2305.07759}            \\
+distilGPT2     & 88M   & \textbf{\textit{The diagonals of a rectangle}} As a rule, there's no rule to call "corridal" when an extra &      \cite{sanh2019distilbert}              \\
+GPT Neo & 125M &
+  \textbf{\textit{The diagonals of a rectangle}}  are represented by a set of diagonals, each of which is represented by a set of diagonals. & \cite{gao2020pile}
+   \\
+GPT2 &
+  137M &
+  \textbf{\textit{The diagonals of a rectangle}}  of three is the square-joint which you wish to point toward the face of the object. & OpenAI Blog
+   \\
+Bloom &
+  560M &
+  \textbf{\textit{The diagonals of a rectangle}}  are the points of the rectangle that are the intersection of the diagonal with the line segment connecting the points. & BigScience Workshop 2022
+   \\
+TinyLlama      & 1.1B                       & \textbf{\textit{The diagonals of a rectangle}}  are the lines that intersect the rectangle at right angles. &   Tiny LLaMA                 \\
+Phi 1.5      & 1.3B                       & \textbf{\textit{The diagonals of a rectangle}}  are the lines that connect opposite corners. &   Microsoft Research Technical Report                 \\
+GPT Neo        & 1.37B                      & \textbf{\textit{The diagonals of a rectangle}}  or diagonals, are the two opposite sides.                   &       \cite{gao2020pile}             \\
+
+Stable LM      & 1.6B                      & \textbf{\textit{The diagonals of a rectangle}}  are congruent. If the length of the rectangle is 16 cm, what is the perimeter of the rectangle, in centimeters?                &       StableLM technical report             \\
+
+Phi 2      & 2B                       & \textbf{\textit{The diagonals of a rectangle}}  are the line segments that connect opposite corners of the rectangle. &   Microsoft Research Technical Report                 \\
+GPT Neo        & 2.7 B                      & \textbf{\textit{The diagonals of a rectangle}} are drawn in two shades of blue or green.                   &         \cite{gao2020pile}           \\
+Stable LM      & 3B                      & \textbf{\textit{The diagonals of a rectangle}}  are drawn from one corner of the rectangle to the opposite corner, creating a right angle at each endpoint.                &       StableLM technical report            \\
+Mistral        & 7B                         & \textbf{\textit{The diagonals of a rectangle}} are equal.                                                 & \footnote{https://arxiv.org/abs/2310.06825}\\       
+Zephyr        & 7B                         & \textbf{\textit{The diagonals of a rectangle}} are lines that connect opposite vertices of a rectangle, forming two diagonal lines that bisect the rectangle.                                                 & \cite{tunstall2023zephyr}\\   
+
+\hline
+\end{tabular}
+%\end{sc}
+\end{small}
+\end{center}
+\vskip -0.1in
+\label{tab:1}
+\end{table*}
+
+\clearpage
+\label{app:2}
+
+\begin{figure*}[h!]
+    \resizebox{0.75\textwidth}{!}{
+        \begin{forest}
+forked edges,
+for tree={
+  grow=east,
+  folder,
+  reversed=true,
+  edge path={
+    \noexpand\path [draw, \forestoption{edge}]
+    (!u.parent anchor) -- +(5pt,0) |- (.child anchor)\forestoption{edge label};
+  },
+  anchor=base west,
+  parent anchor=east,
+  child anchor=west,
+  base=center,
+  font=\large,
+  rectangle,
+  draw=hidden-draw,
+  rounded corners,
+  align=center,
+  text centered,
+  minimum width=5em,
+  edge+={darkgray, line width=1pt},
+  s sep=3pt,
+  inner xsep=2pt,
+  inner ysep=3pt,
+  line width=0.8pt,
+  fork sep=0.15cm,
+  tier/.option=level,
+},
+where level=1{text width=30em,font=\normalsize, fill=,}{},
+where level=2{text width=15em,font=\normalsize, fill=white,}{},
+where level=3{text width=35em,font=\normalsize, fill=white,}{},
+[
+  {Eval Datasets}, root style
+  [
+    {General Knowledge \& Reasoning}, child style
+    [
+      {MMLU}, grandchild style
+      [
+        {Llama2}, leaf style
+      ]
+      [
+        {Tiny Llama}, leaf style
+      ]
+      [
+        {Mistral}, leaf style
+      ]
+      [
+        {Phi-1.5}, leaf style
+      ]
+      [
+        {Gemini Nano-1}, leaf style
+      ]
+      [
+        {Gemini Nano-2}, leaf style
+      ]
+      [
+        {Palm 3.8}, leaf style
+      ]
+      [
+        {Palm 7}, leaf style
+      ]
+    ]
+    [
+      {Big Bench Hard (BBH)}, grandchild style
+      [
+        {Llama2}, leaf style
+      ]
+      [
+        {Orca}, leaf style
+      ]
+    ]
+    [
+      {Natural Questions}, grandchild style
+      [
+        {Llama2}, leaf style
+      ]
+      [
+        {Mistral}, leaf style
+      ]
+      [
+        {Gemini Nano-1}, leaf style
+      ]
+      [
+        {Gemini Nano-2}, leaf style
+      ]
+      [
+        {Palm 3.8}, leaf style
+      ]
+      [
+        {Palm 7}, leaf style
+      ]
+    ]
+    [
+      {TriviaQA}, grandchild style
+      [
+        {Llama2}, leaf style
+      ]
+      [
+        {Mistral}, leaf style
+      ]
+      [
+        {Palm 3.8}, leaf style
+      ]
+      [
+        {Palm 7}, leaf style
+      ]
+    ]
+    [
+      {PIQA}, grandchild style
+      [
+        {Tiny Llama}, leaf style
+      ]
+    ]
+    [
+      {BoolQ}, grandchild style
+      [
+        {Tiny Llama}, leaf style
+      ]
+      [
+        {Gemini Nano-1}, leaf style
+      ]
+      [
+        {Gemini Nano-2}, leaf style
+      ]
+    ]
+    [
+      {HellaSwag}, grandchild style
+      [
+        {Tiny Llama}, leaf style
+      ]
+      [
+        {Mistral}, leaf style
+      ]
+    ]
+    [
+      {OpenBookQA}, grandchild style
+      [
+        {Tiny Llama}, leaf style
+      ]
+    ]
+    [
+      {ARC}, grandchild style
+      [
+        {Tiny Llama}, leaf style
+      ]
+      [
+        {Phi-1.5}, leaf style
+      ]
+    ]
+  ]
+  [
+    {Math \& STEM}, child style
+    [
+      {MATH}, grandchild style
+      [
+        {Llama2}, leaf style
+      ]
+      [
+        {Mistral}, leaf style
+      ]
+      [
+        {WizardMath 7B}, leaf style
+      ]
+      [
+        {WizardMath 13B}, leaf style
+      ]
+    ]
+    [
+      {GSM8K}, grandchild style
+      [
+        {Llama2}, leaf style
+      ]
+      [
+        {Mistral}, leaf style
+      ]
+      [
+        {Phi-2}, leaf style
+      ]
+      [
+        {WizardMath 7B}, leaf style
+      ]
+      [
+        {WizardMath 13B}, leaf style
+      ]
+      [
+        {TinyGSM}, leaf style
+      ]
+    ]
+    [
+      {SciBench}, grandchild style
+      [
+        {Gemini Nano-1}, leaf style
+      ]
+      [
+        {Gemini Nano-2}, leaf style
+      ]
+    ]
+  ]
+  [
+    {Coding \& Programming}, child style
+    [
+      {HumanEval}, grandchild style
+      [
+        {Llama2}, leaf style
+      ]
+      [
+        {Mistral}, leaf style
+      ]
+      [
+        {Phi-1}, leaf style
+      ]
+      [
+        {Code Llama}, leaf style
+      ]
+      [
+        {WizardCoder}, leaf style
+      ]
+    ]
+    [
+      {MBPP}, grandchild style
+      [
+        {Mistral}, leaf style
+      ]
+      [
+        {Phi-1}, leaf style
+      ]
+      [
+        {Code Llama}, leaf style
+      ]
+    ]
+    [
+      {DS-1000}, grandchild style
+      [
+        {WizardCoder}, leaf style
+      ]
+    ]
+    [
+      {Multi-PL}, grandchild style
+      [
+        {Stable Code 3B}, leaf style
+      ]
+    ]
+  ]
+  [
+    {Language Understanding \& Common Sense}, child style
+    [
+      {WinoGrande}, grandchild style
+      [
+        {Mistral}, leaf style
+      ]
+      [
+        {Phi-1.5}, leaf style
+      ]
+    ]
+    [
+      {ARC-Challenge}, grandchild style
+      [
+        {Phi-1.5}, leaf style
+      ]
+    ]
+    [
+      {ARC-Easy}, grandchild style
+      [
+        {Phi-1.5}, leaf style
+      ]
+    ]
+    [
+      {SIQA}, grandchild style
+      [
+        {Phi-1.5}, leaf style
+      ]
+    ]
+    [
+      {LAMBADA}, grandchild style
+      [
+        {Palm 3.8}, leaf style
+      ]
+      [
+        {Palm 7}, leaf style
+      ]
+    ]
+    [
+      {StoryCloze}, grandchild style
+      [
+        {Palm 3.8}, leaf style
+      ]
+      [
+        {Palm 7}, leaf style
+      ]
+    ]
+  ]
+  [
+    {Legal \& Professional}, child style
+    [
+      {AGI Eval (legal tasks)}, grandchild style
+      [
+        {Llama2}, leaf style
+      ]
+      [
+        {Orca}, leaf style
+      ]
+      [
+        {ChatLaw}, leaf style
+      ]
+    ]
+  ]
+  [
+    {Factuality \& Retrieval}, child style
+    [
+      {BoolQ}, grandchild style
+      [
+        {Tiny Llama}, leaf style
+      ]
+      [
+        {Gemini Nano-1}, leaf style
+      ]
+      [
+        {Gemini Nano-2}, leaf style
+      ]
+    ]
+    [
+      {Natural Questions}, grandchild style
+      [
+        {Llama2}, leaf style
+      ]
+      [
+        {Mistral}, leaf style
+      ]
+      [
+        {Gemini Nano-1}, leaf style
+      ]
+      [
+        {Gemini Nano-2}, leaf style
+      ]
+      [
+        {Palm 3.8}, leaf style
+      ]
+      [
+        {Palm 7}, leaf style
+      ]
+    ]
+    [
+      {TriviaQA}, grandchild style
+      [
+        {Llama2}, leaf style
+      ]
+      [
+        {Mistral}, leaf style
+      ]
+      [
+        {Palm 3.8}, leaf style
+      ]
+      [
+        {Palm 7}, leaf style
+      ]
+    ]
+    [
+      {Big Bench}, grandchild style
+      [
+        {Gemini Nano-1}, leaf style
+      ]
+      [
+        {Gemini Nano-2}, leaf style
+      ]
+    ]
+  ]
+]
+\end{forest}
+}
+    \caption{SLM Eval dataset tree.}
+    \label{fig:keplm_taxonomy}
+\end{figure*}
+
+
+\forestset{
+    root style/.style={draw, thick, rounded corners, fill=gray!30},
+    child style/.style={draw, rounded corners, fill=blue!20},
+    grandchild style/.style={draw, fill=green!20},
+    greatgrandchild style/.style={draw, fill=yellow!20},
+    leaf style/.style={draw, fill=red!20},
+}
+\tikzset{
+  my-box/.style={
+    rectangle, draw=gray!60, rounded corners, minimum height=1.5em,
+    minimum width=40em, inner sep=2pt, align=center, line width=0.8pt,
+  },
+  leaf/.style={
+    my-box, minimum height=1.5em, text=black, align=center,
+    font=\normalsize, inner xsep=2pt, inner ysep=4pt, line width=0.8pt,
+  }
+}
+
+\begin{figure*}[h!]
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{forest}
+forked edges,
+for tree={
+  grow=east,
+  folder,
+  reversed=true,
+  edge path={
+    \noexpand\path [draw, \forestoption{edge}]
+    (!u.parent anchor) -- +(5pt,0) |- (.child anchor)\forestoption{edge label};
+  },
+  anchor=base west,
+  parent anchor=east,
+  child anchor=west,
+  base=center,
+  font=\large,
+  rectangle,
+  draw=gray!40,
+  rounded corners,
+  align=center,
+  text centered,
+  minimum width=5em,
+  edge+={darkgray, line width=1pt},
+  s sep=3pt,
+  inner xsep=2pt,
+  inner ysep=3pt,
+  line width=0.8pt,
+  fork sep=0.15cm,
+  tier/.option=level,
+},
+where level=1{text width=15em,font=\normalsize, fill=gray!15,}{},
+where level=2{text width=15em,font=\normalsize, fill=blue!10,}{},
+where level=3{text width=22em,font=\normalsize, fill=green!10,}{},
+where level=4{text width=55em,font=\small, fill=yellow!10,}{}
+[{SLM Model Performance}, root style
+  [{Size: 0.5B}, child style
+    [{Model Type: Base}, grandchild style
+      [{Qwen1.5-0.5B}, greatgrandchild style
+        [{AVERAGE: 5.35\% | IFEVAL: 17.06\% | BBH: 5.04\% | MATH: 1.74\% | GPQA: 0.56\% | MUSR: 4.30\% | MMLU: 3.41\%}, leaf style]
+      ]
+      [{Qwen2-0.5B}, greatgrandchild style
+        [{AVERAGE: 7.22\% | IFEVAL: 18.73\% | BBH: 7.92\% | MATH: 2.64\% | GPQA: 1.45\% | MUSR: 4.60\% | MMLU: 8.00\%}, leaf style]
+      ]
+      [{Qwen2.5-0.5B}, greatgrandchild style
+        [{AVERAGE: 6.55\% | IFEVAL: 16.27\% | BBH: 6.95\% | MATH: 3.93\% | GPQA: 0.00\% | MUSR: 2.08\% | MMLU: 10.06\%}, leaf style]
+      ]
+    ]
+    [{Model Type: Instruct}, grandchild style
+      [{Qwen1.5-0.5B-Chat}, greatgrandchild style
+        [{AVERAGE: 5.68\% | IFEVAL: 18.07\% | BBH: 4.32\% | MATH: 0.68\% | GPQA: 2.57\% | MUSR: 6.06\% | MMLU: 2.36\%}, leaf style]
+      ]
+      [{Qwen2-0.5B-Instruct}, greatgrandchild style
+        [{AVERAGE: 6.59\% | IFEVAL: 22.47\% | BBH: 5.88\% | MATH: 2.87\% | GPQA: 0.00\% | MUSR: 2.41\% | MMLU: 5.90\%}, leaf style]
+      ]
+      [{Qwen2.5-0.5B-Instruct}, greatgrandchild style
+        [{AVERAGE: 10.11\% | IFEVAL: 31.53\% | BBH: 8.17\% | MATH: 10.35\% | GPQA: 1.23\% | MUSR: 1.37\% | MMLU: 8.00\%}, leaf style]
+      ]
+    ]
+  ]
+  [{Size: 1B}, child style
+    [{Model Type: Base}, grandchild style
+      [{Llama-3.2-1B}, greatgrandchild style
+        [{AVERAGE: 4.20\% | IFEVAL: 14.78\% | BBH: 4.37\% | MATH: 1.21\% | GPQA: 0.00\% | MUSR: 2.56\% | MMLU: 2.26\%}, leaf style]
+      ]
+    ]
+    [{Model Type: Instruct}, grandchild style
+      [{Llama-3.2-1B-Instruct}, greatgrandchild style
+        [{AVERAGE: 14.44\% | IFEVAL: 56.98\% | BBH: 8.74\% | MATH: 7.02\% | GPQA: 3.36\% | MUSR: 2.97\% | MMLU: 7.58\%}, leaf style]
+      ]
+    ]
+  ]
+  [{Size: 1.3B}, child style
+    [{Model Type: Base}, grandchild style
+      [{phi-1}, greatgrandchild style
+        [{AVERAGE: 5.57\% | IFEVAL: 20.68\% | BBH: 4.27\% | MATH: 0.98\% | GPQA: 2.01\% | MUSR: 3.70\% | MMLU: 1.80\%}, leaf style]
+      ]
+      [{phi-1\_5}, greatgrandchild style
+        [{AVERAGE: 7.17\% | IFEVAL: 20.33\% | BBH: 7.47\% | MATH: 1.81\% | GPQA: 2.35\% | MUSR: 3.39\% | MMLU: 7.68\%}, leaf style]
+      ]
+    ]
+  ]
+  [{Size: 1.5B}, child style
+    [{Model Type: Base}, grandchild style
+      [{DeepSeek-R1-Distill-Qwen-1.5B}, greatgrandchild style
+        [{AVERAGE: 10.35\% | IFEVAL: 34.63\% | BBH: 4.73\% | MATH: 16.92\% | GPQA: 0.78\% | MUSR: 2.97\% | MMLU: 2.08\%}, leaf style]
+      ]
+      [{Qwen2-1.5B}, greatgrandchild style
+        [{AVERAGE: 10.45\% | IFEVAL: 21.13\% | BBH: 11.78\% | MATH: 7.02\% | GPQA: 1.90\% | MUSR: 3.59\% | MMLU: 17.24\%}, leaf style]
+      ]
+      [{Qwen2.5-1.5B}, greatgrandchild style
+        [{AVERAGE: 13.85\% | IFEVAL: 26.74\% | BBH: 16.66\% | MATH: 9.14\% | GPQA: 4.70\% | MUSR: 5.27\% | MMLU: 20.61\%}, leaf style]
+      ]
+    ]
+    [{Model Type: Instruct}, grandchild style
+      [{Qwen2-1.5B-Instruct}, greatgrandchild style
+        [{AVERAGE: 14.14\% | IFEVAL: 33.71\% | BBH: 13.70\% | MATH: 7.18\% | GPQA: 1.57\% | MUSR: 12.03\% | MMLU: 16.68\%}, leaf style]
+      ]
+      [{Qwen2.5-1.5B-Instruct}, greatgrandchild style
+        [{AVERAGE: 18.43\% | IFEVAL: 44.76\% | BBH: 19.81\% | MATH: 22.05\% | GPQA: 0.78\% | MUSR: 3.19\% | MMLU: 19.99\%}, leaf style]
+      ]
+    ]
+  ]
+  [{Size: 1.8B}, child style
+    [{Model Type: Base}, grandchild style
+      [{Qwen1.5-1.8B}, greatgrandchild style
+        [{AVERAGE: 9.27\% | IFEVAL: 21.54\% | BBH: 9.76\% | MATH: 3.17\% | GPQA: 7.38\% | MUSR: 3.96\% | MMLU: 9.80\%}, leaf style]
+      ]
+    ]
+    [{Model Type: Instruct}, grandchild style
+      [{Qwen1.5-1.8B-Chat}, greatgrandchild style
+        [{AVERAGE: 9.26\% | IFEVAL: 20.19\% | BBH: 5.91\% | MATH: 1.96\% | GPQA: 6.38\% | MUSR: 12.18\% | MMLU: 8.93\%}, leaf style]
+      ]
+    ]
+  ]
+  [{Size: 2B}, child style
+    [{Model Type: Base}, grandchild style
+      [{codegemma-1.1-2b}, greatgrandchild style
+        [{AVERAGE: 7.13\% | IFEVAL: 22.94\% | BBH: 7.55\% | MATH: 1.28\% | GPQA: 2.01\% | MUSR: 5.93\% | MMLU: 3.09\%}, leaf style]
+      ]
+      [{gemma-2-2b}, greatgrandchild style
+        [{AVERAGE: 10.13\% | IFEVAL: 19.93\% | BBH: 11.76\% | MATH: 2.87\% | GPQA: 1.68\% | MUSR: 11.43\% | MMLU: 13.11\%}, leaf style]
+      ]
+    ]
+    [{Model Type: Instruct}, grandchild style
+      [{gemma-1.1-2b-it}, greatgrandchild style
+        [{AVERAGE: 8.05\% | IFEVAL: 30.67\% | BBH: 5.86\% | MATH: 1.81\% | GPQA: 2.57\% | MUSR: 2.02\% | MMLU: 5.37\%}, leaf style]
+      ]
+      [{gemma-2-2b-it}, greatgrandchild style
+        [{AVERAGE: 17.05\% | IFEVAL: 56.68\% | BBH: 17.98\% | MATH: 0.08\% | GPQA: 3.24\% | MUSR: 7.08\% | MMLU: 17.22\%}, leaf style]
+      ]
+      [{gemma-2b-it}, greatgrandchild style
+        [{AVERAGE: 7.49\% | IFEVAL: 26.90\% | BBH: 5.21\% | MATH: 2.04\% | GPQA: 3.80\% | MUSR: 3.03\% | MMLU: 3.92\%}, leaf style]
+      ]
+    ]
+  ]
+  [{Size: 2.7B}, child style
+    [{Model Type: Base}, grandchild style
+      [{phi-2}, greatgrandchild style
+        [{AVERAGE: 15.53\% | IFEVAL: 27.39\% | BBH: 28.04\% | MATH: 2.95\% | GPQA: 2.91\% | MUSR: 13.84\% | MMLU: 18.09\%}, leaf style]
+      ]
+    ]
+  ]
+  [{Size: 3B}, child style
+    [{Model Type: Base}, grandchild style
+      [{Llama-3.2-3B}, greatgrandchild style
+        [{AVERAGE: 8.70\% | IFEVAL: 13.37\% | BBH: 14.23\% | MATH: 1.89\% | GPQA: 2.35\% | MUSR: 3.81\% | MMLU: 16.53\%}, leaf style]
+      ]
+      [{Qwen2.5-3B}, greatgrandchild style
+        [{AVERAGE: 18.10\% | IFEVAL: 26.90\% | BBH: 24.30\% | MATH: 14.80\% | GPQA: 6.38\% | MUSR: 11.76\% | MMLU: 24.48\%}, leaf style]
+      ]
+    ]
+    [{Model Type: Instruct}, grandchild style
+      [{Llama-3.2-3B-Instruct}, greatgrandchild style
+        [{AVERAGE: 24.20\% | IFEVAL: 73.93\% | BBH: 24.06\% | MATH: 17.67\% | GPQA: 3.80\% | MUSR: 1.37\% | MMLU: 24.39\%}, leaf style]
+      ]
+      [{Qwen2.5-3B-Instruct}, greatgrandchild style
+        [{AVERAGE: 27.16\% | IFEVAL: 64.75\% | BBH: 25.80\% | MATH: 36.78\% | GPQA: 3.02\% | MUSR: 7.57\% | MMLU: 25.05\%}, leaf style]
+      ]
+    ]
+  ]
+  [{Size: 3.8B}, child style
+    [{Model Type: Instruct}, grandchild style
+      [{Phi-3-mini-128k-instruct}, greatgrandchild style
+        [{AVERAGE: 26.34\% | IFEVAL: 59.76\% | BBH: 37.10\% | MATH: 14.05\% | GPQA: 9.06\% | MUSR: 7.71\% | MMLU: 30.38\%}, leaf style]
+      ]
+      [{Phi-3-mini-4k-instruct}, greatgrandchild style
+        [{AVERAGE: 25.97\% | IFEVAL: 56.13\% | BBH: 39.27\% | MATH: 11.63\% | GPQA: 9.28\% | MUSR: 7.64\% | MMLU: 31.85\%}, leaf style]
+      ]
+      [{Phi-3.5-mini-instruct}, greatgrandchild style
+        [{AVERAGE: 28.18\% | IFEVAL: 57.75\% | BBH: 36.75\% | MATH: 19.64\% | GPQA: 11.97\% | MUSR: 10.10\% | MMLU: 32.91\%}, leaf style]
+      ]
+      [{Phi-4-mini-instruct}, greatgrandchild style
+        [{AVERAGE: 29.41\% | IFEVAL: 73.78\% | BBH: 38.74\% | MATH: 16.99\% | GPQA: 7.94\% | MUSR: 6.45\% | MMLU: 32.58\%}, leaf style]
+      ]
+    ]
+  ]
+  [{Size: 4B}, child style
+    [{Model Type: Base}, grandchild style
+      [{Qwen1.5-4B}, greatgrandchild style
+        [{AVERAGE: 11.77\% | IFEVAL: 24.45\% | BBH: 16.25\% | MATH: 5.29\% | GPQA: 3.58\% | MUSR: 4.82\% | MMLU: 16.22\%}, leaf style]
+      ]
+    ]
+    [{Model Type: Instruct}, grandchild style
+      [{Qwen1.5-4B-Chat}, greatgrandchild style
+        [{AVERAGE: 12.63\% | IFEVAL: 31.57\% | BBH: 16.30\% | MATH: 2.79\% | GPQA: 2.24\% | MUSR: 7.36\% | MMLU: 15.51\%}, leaf style]
+      ]
+    ]
+  ]
+  [{Size: 7B}, child style
+    [{Model Type: Base}, grandchild style
+      [{DeepSeek-R1-Distill-Qwen-7B}, greatgrandchild style
+        [{AVERAGE: 14.99\% | IFEVAL: 40.38\% | BBH: 7.88\% | MATH: 19.56\% | GPQA: 3.91\% | MUSR: 3.55\% | MMLU: 14.68\%}, leaf style]
+      ]
+      [{Llama-2-7b-hf}, greatgrandchild style
+        [{AVERAGE: 8.81\% | IFEVAL: 25.19\% | BBH: 10.35\% | MATH: 1.74\% | GPQA: 2.24\% | MUSR: 3.76\% | MMLU: 9.57\%}, leaf style]
+      ]
+      [{Mistral-v0.1-7B}, greatgrandchild style
+        [{AVERAGE: 14.58\% | IFEVAL: 23.86\% | BBH: 22.02\% | MATH: 2.95\% | GPQA: 5.59\% | MUSR: 10.68\% | MMLU: 22.36\%}, leaf style]
+      ]
+      [{Mistral-v0.3-7B}, greatgrandchild style
+        [{AVERAGE: 14.23\% | IFEVAL: 22.66\% | BBH: 24.04\% | MATH: 3.02\% | GPQA: 5.59\% | MUSR: 8.36\% | MMLU: 21.70\%}, leaf style]
+      ]
+      [{Orca-2-7b}, greatgrandchild style
+        [{AVERAGE: 14.40\% | IFEVAL: 21.83\% | BBH: 22.43\% | MATH: 1.96\% | GPQA: 1.45\% | MUSR: 24.09\% | MMLU: 14.65\%}, leaf style]
+      ]
+      [{Qwen1.5-7B}, greatgrandchild style
+        [{AVERAGE: 16.02\% | IFEVAL: 26.84\% | BBH: 23.08\% | MATH: 9.29\% | GPQA: 6.49\% | MUSR: 9.16\% | MMLU: 21.29\%}, leaf style]
+      ]
+      [{Qwen2-7B}, greatgrandchild style
+        [{AVERAGE: 23.93\% | IFEVAL: 31.49\% | BBH: 34.71\% | MATH: 20.39\% | GPQA: 7.27\% | MUSR: 14.32\% | MMLU: 35.37\%}, leaf style]
+      ]
+      [{gemma-7b}, greatgrandchild style
+        [{AVERAGE: 15.44\% | IFEVAL: 26.59\% | BBH: 21.12\% | MATH: 7.40\% | GPQA: 4.92\% | MUSR: 10.98\% | MMLU: 21.64\%}, leaf style]
+      ]
+    ]
+    [{Model Type: Instruct}, grandchild style
+      [{Llama-2-7b-chat-hf}, greatgrandchild style
+        [{AVERAGE: 9.61\% | IFEVAL: 39.86\% | BBH: 4.46\% | MATH: 1.96\% | GPQA: 0.45\% | MUSR: 3.28\% | MMLU: 7.64\%}, leaf style]
+      ]
+      [{Mistral-v0.1-7B-Instruct}, greatgrandchild style
+        [{AVERAGE: 12.77\% | IFEVAL: 44.87\% | BBH: 7.65\% | MATH: 2.27\% | GPQA: 0.00\% | MUSR: 6.13\% | MMLU: 15.72\%}, leaf style]
+      ]
+      [{Mistral-v0.2-7B-Instruct}, greatgrandchild style
+        [{AVERAGE: 18.51\% | IFEVAL: 54.96\% | BBH: 22.91\% | MATH: 3.02\% | GPQA: 3.47\% | MUSR: 7.61\% | MMLU: 19.08\%}, leaf style]
+      ]
+      [{Mistral-v0.3-7B-Instruct}, greatgrandchild style
+        [{AVERAGE: 19.23\% | IFEVAL: 54.65\% | BBH: 25.57\% | MATH: 3.85\% | GPQA: 3.91\% | MUSR: 4.30\% | MMLU: 23.06\%}, leaf style]
+      ]
+      [{Phi-3-small-128k-instruct}, greatgrandchild style
+        [{AVERAGE: 31.97\% | IFEVAL: 63.68\% | BBH: 45.63\% | MATH: 20.26\% | GPQA: 8.95\% | MUSR: 14.50\% | MMLU: 38.78\%}, leaf style]
+      ]
+      [{Phi-3-small-8k-instruct}, greatgrandchild style
+        [{AVERAGE: 32.34\% | IFEVAL: 64.97\% | BBH: 46.21\% | MATH: 18.87\% | GPQA: 8.28\% | MUSR: 16.77\% | MMLU: 38.96\%}, leaf style]
+      ]
+      [{Qwen1.5-7B-Chat}, greatgrandchild style
+        [{AVERAGE: 17.62\% | IFEVAL: 43.71\% | BBH: 22.38\% | MATH: 6.27\% | GPQA: 7.05\% | MUSR: 4.64\% | MMLU: 21.68\%}, leaf style]
+      ]
+      [{Qwen2-7B-Instruct}, greatgrandchild style
+        [{AVERAGE: 27.94\% | IFEVAL: 56.79\% | BBH: 37.81\% | MATH: 27.64\% | GPQA: 6.38\% | MUSR: 7.37\% | MMLU: 31.64\%}, leaf style]
+      ]
+      [{gemma-1.1-7b-it}, greatgrandchild style
+        [{AVERAGE: 17.69\% | IFEVAL: 50.39\% | BBH: 15.93\% | MATH: 4.91\% | GPQA: 5.82\% | MUSR: 11.51\% | MMLU: 17.60\%}, leaf style]
+      ]
+      [{gemma-7b-it}, greatgrandchild style
+        [{AVERAGE: 13.07\% | IFEVAL: 38.68\% | BBH: 11.94\% | MATH: 2.95\% | GPQA: 4.59\% | MUSR: 12.53\% | MMLU: 7.72\%}, leaf style]
+      ]
+    ]
+  ]
+  [{Size: 8B}, child style
+    [{Model Type: Base}, grandchild style
+      [{Llama-3-8B}, greatgrandchild style
+        [{AVERAGE: 13.63\% | IFEVAL: 14.55\% | BBH: 24.50\% | MATH: 4.53\% | GPQA: 7.38\% | MUSR: 6.24\% | MMLU: 24.55\%}, leaf style]
+      ]
+      [{Llama-3.1-8B}, greatgrandchild style
+        [{AVERAGE: 14.42\% | IFEVAL: 12.46\% | BBH: 25.30\% | MATH: 6.57\% | GPQA: 8.05\% | MUSR: 8.72\% | MMLU: 25.42\%}, leaf style]
+      ]
+    ]
+    [{Model Type: Instruct}, grandchild style
+      [{Llama-3-8B-Instruct}, greatgrandchild style
+        [{AVERAGE: 23.91\% | IFEVAL: 74.08\% | BBH: 28.24\% | MATH: 8.69\% | GPQA: 1.23\% | MUSR: 1.60\% | MMLU: 29.60\%}, leaf style]
+      ]
+      [{Llama-3.1-8B-Instruct}, greatgrandchild style
+        [{AVERAGE: 23.76\% | IFEVAL: 49.22\% | BBH: 29.38\% | MATH: 15.56\% | GPQA: 8.72\% | MUSR: 8.61\% | MMLU: 31.09\%}, leaf style]
+      ]
+      [{Ministral-8B-Instruct-2410}, greatgrandchild style
+        [{AVERAGE: 24.19\% | IFEVAL: 58.96\% | BBH: 25.82\% | MATH: 19.56\% | GPQA: 4.59\% | MUSR: 10.72\% | MMLU: 25.46\%}, leaf style]
+      ]
+    ]
+  ]
+  [{Size: 9B}, child style
+    [{Model Type: Base}, grandchild style
+      [{gemma-2-9b}, greatgrandchild style
+        [{AVERAGE: 21.21\% | IFEVAL: 20.40\% | BBH: 34.10\% | MATH: 13.44\% | GPQA: 10.51\% | MUSR: 14.30\% | MMLU: 34.48\%}, leaf style]
+      ]
+    ]
+    [{Model Type: Instruct}, grandchild style
+      [{gemma-2-9b-it}, greatgrandchild style
+        [{AVERAGE: 32.07\% | IFEVAL: 74.36\% | BBH: 42.14\% | MATH: 19.49\% | GPQA: 14.77\% | MUSR: 9.74\% | MMLU: 31.95\%}, leaf style]
+      ]
+    ]
+  ]
+]
+\end{forest}%
+}
+\end{figure*}
+
+
+\begin{figure}[h!]
+\includegraphics[width=\linewidth, trim=0 0 0 1cm, clip]{best_base_model_by_size_new.png}
+\vspace{-0.7cm}
+\caption{Best base model by size}
+\vspace{-0.1cm}
+\label{fig:basemodel}
+\end{figure}
+
+
+
+
+\input{changelog}
+
+\clearpage
+\input{bib.tex}
+
+\end{document}
+\typeout{get arXiv to do 4 passes: Label(s) may have changed. Rerun}
