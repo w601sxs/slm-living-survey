@@ -1,0 +1,2046 @@
+{
+ "vaswani": {
+  "sec": "Introduction",
+  "sub": "",
+  "year": 2017,
+  "date": null,
+  "new": false
+ },
+ "survey1": {
+  "sec": "Introduction",
+  "sub": "",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "survey2": {
+  "sec": "Introduction",
+  "sub": "",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "survey3": {
+  "sec": "Introduction",
+  "sub": "",
+  "year": 2025,
+  "date": null,
+  "new": false
+ },
+ "survey4": {
+  "sec": "Introduction",
+  "sub": "",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "galore": {
+  "sec": "Introduction",
+  "sub": "",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2305.07759": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2407.10671": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Qwen:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "qwen2026qwen35": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Qwen:}",
+  "year": 2026,
+  "date": "2026-02",
+  "new": true
+ },
+ "arXiv:2404.14047": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Llama family:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "Li2023StarCoderMT": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Llama family:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "su2023roformer": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Llama family:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "chowdhery2023palm": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Llama family:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "touvron2023llama": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Llama family:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "zhang2019root": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Llama family:}",
+  "year": 2019,
+  "date": null,
+  "new": false
+ },
+ "misra2019mish": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Llama family:}",
+  "year": 2020,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2401.02385": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Llama family:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2402.14289": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Llama family:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "Sakaguchi2019AnAW": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Llama family:}",
+  "year": 2020,
+  "date": null,
+  "new": false
+ },
+ "Zellers2019HellaSwagCA": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Llama family:}",
+  "year": 2019,
+  "date": null,
+  "new": false
+ },
+ "Mihaylov2018CanAS": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Llama family:}",
+  "year": 2018,
+  "date": null,
+  "new": false
+ },
+ "Bisk2019PIQARA": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Llama family:}",
+  "year": 2020,
+  "date": null,
+  "new": false
+ },
+ "Hendrycks2020MeasuringMM": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Llama family:}",
+  "year": 2021,
+  "date": null,
+  "new": false
+ },
+ "Zheng2023CodeGeeXAP": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Llama family:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "zhao2025mobilellmr1": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Llama family:}",
+  "year": 2026,
+  "date": "2025-09",
+  "new": true
+ },
+ "qwen32025": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Llama family:}",
+  "year": 2025,
+  "date": null,
+  "new": false
+ },
+ "tunstall2023zephyr": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Mistral:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "Rafailov2023DirectPO": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Mistral:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "Ding2023EnhancingCL": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Mistral:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "Cui2023UltraFeedbackBL": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Mistral:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2401.04088": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Mistral:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "peng2023rwkv": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Mistral:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "liu2026ministral3": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Mistral:}",
+  "year": 2026,
+  "date": "2026-01",
+  "new": true
+ },
+ "gunasekar2023textbooks": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Phi:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "Chen2021EvaluatingLL": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Phi:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "Nijkamp2022CodeGenAO": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Phi:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "abouelenin2025phi4mini": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Phi:}",
+  "year": 2025,
+  "date": "2025-03",
+  "new": true
+ },
+ "xu2025phi4minireasoning": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Phi:}",
+  "year": 2025,
+  "date": "2025-04",
+  "new": true
+ },
+ "ren2025sambay": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Phi:}",
+  "year": 2025,
+  "date": "2025-07",
+  "new": true
+ },
+ "Longpre2023TheFC": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Orca:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "Srivastava2022BeyondTI": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Orca:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "Zhong2023AGIEvalAH": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Orca:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "Mitra2023Orca2T": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Orca:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2312.11805": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Gemini:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "Radford2022RobustSR": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Gemini:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "Conneau2022FLEURSFL": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Gemini:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2403.08295": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Gemini:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "ainslie2023gqa": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Gemini:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "gemmateam2025gemma3": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Gemini:}",
+  "year": 2025,
+  "date": "2025-03",
+  "new": true
+ },
+ "gemmateam2025gemma3n": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Gemini:}",
+  "year": 2025,
+  "date": "2025-06",
+  "new": true
+ },
+ "gemmateam2026gemma4": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Gemini:}",
+  "year": 2026,
+  "date": "2026-07",
+  "new": true
+ },
+ "benallal2025smollm2": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{SmolLM2}",
+  "year": 2025,
+  "date": null,
+  "new": false
+ },
+ "bakouch2025smollm3": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{SmolLM2}",
+  "year": 2025,
+  "date": "2025-07",
+  "new": true
+ },
+ "ibm2025granite4": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{IBM Granite}",
+  "year": 2025,
+  "date": "2025-10",
+  "new": true
+ },
+ "deepseek2025r1": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{DeepSeek R1}",
+  "year": 2025,
+  "date": "2025-01",
+  "new": true
+ },
+ "gu2023mamba": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Hybrid State Space Models and Efficient Architectures:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "dong2024hymba": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Hybrid State Space Models and Efficient Architectures:}",
+  "year": 2025,
+  "date": null,
+  "new": false
+ },
+ "lieber2024jambahybridtransformermambalanguage": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Hybrid State Space Models and Efficient Architectures:}",
+  "year": 2025,
+  "date": null,
+  "new": false
+ },
+ "glorioso2024zambacompact7bssm": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Hybrid State Space Models and Efficient Architectures:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "blakeman2025nemotronh": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Hybrid State Space Models and Efficient Architectures:}",
+  "year": 2025,
+  "date": "2025-04",
+  "new": true
+ },
+ "nvidia2025nemotronnano2": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Hybrid State Space Models and Efficient Architectures:}",
+  "year": 2025,
+  "date": "2025-08",
+  "new": true
+ },
+ "nvidia2025nemotron3nano": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Hybrid State Space Models and Efficient Architectures:}",
+  "year": 2025,
+  "date": "2025-12",
+  "new": true
+ },
+ "zuo2025falconh1": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Hybrid State Space Models and Efficient Architectures:}",
+  "year": 2025,
+  "date": "2025-07",
+  "new": true
+ },
+ "falcon2026falconh1r": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Hybrid State Space Models and Efficient Architectures:}",
+  "year": 2026,
+  "date": "2026-01",
+  "new": true
+ },
+ "amini2025lfm2": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Hybrid State Space Models and Efficient Architectures:}",
+  "year": 2025,
+  "date": "2025-11",
+  "new": true
+ },
+ "gu2025jetnemotron": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Hybrid State Space Models and Efficient Architectures:}",
+  "year": 2025,
+  "date": "2025-08",
+  "new": true
+ },
+ "olmo2025olmo2": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Fully Open Models:}",
+  "year": 2025,
+  "date": "2024-12",
+  "new": true
+ },
+ "olmo2025olmo3": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Fully Open Models:}",
+  "year": 2025,
+  "date": "2025-12",
+  "new": true
+ },
+ "apertus2025": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Fully Open Models:}",
+  "year": 2025,
+  "date": "2025-09",
+  "new": true
+ },
+ "minicpm2025minicpm4": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{On-Device Model Families:}",
+  "year": 2025,
+  "date": "2025-06",
+  "new": true
+ },
+ "bae2025exaone4": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{On-Device Model Families:}",
+  "year": 2025,
+  "date": "2025-07",
+  "new": true
+ },
+ "bae2025exaonedeep": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{On-Device Model Families:}",
+  "year": 2025,
+  "date": "2025-03",
+  "new": true
+ },
+ "tencent2025hunyuandense": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{On-Device Model Families:}",
+  "year": 2025,
+  "date": "2025-07",
+  "new": true
+ },
+ "song2025smallthinker": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{On-Device Model Families:}",
+  "year": 2025,
+  "date": "2025-07",
+  "new": true
+ },
+ "nie2025llada": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Small Diffusion Language Models:}",
+  "year": 2025,
+  "date": "2025-02",
+  "new": true
+ },
+ "ye2025dream": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Small Diffusion Language Models:}",
+  "year": 2025,
+  "date": "2025-08",
+  "new": true
+ },
+ "zhu2025lladamoe": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Small Diffusion Language Models:}",
+  "year": 2025,
+  "date": "2025-09",
+  "new": true
+ },
+ "openai2025gptoss": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Small-Active Mixture-of-Experts Models:}",
+  "year": 2025,
+  "date": "2025-08",
+  "new": true
+ },
+ "shridhar2023distilling": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "schick2021its": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs",
+  "year": 2021,
+  "date": null,
+  "new": false
+ },
+ "Magister2022TeachingSL": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "fu2023specializing": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Mathematical Reasoning:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2401.11864": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Mathematical Reasoning:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "yan2023complex": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Mathematical Reasoning:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "luo2023wizardmath": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Mathematical Reasoning:}",
+  "year": 2025,
+  "date": null,
+  "new": false
+ },
+ "xiaomi2025mimo": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Mathematical Reasoning:}",
+  "year": 2025,
+  "date": "2025-05",
+  "new": true
+ },
+ "xu2025vibethinker": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Mathematical Reasoning:}",
+  "year": 2025,
+  "date": "2025-11",
+  "new": true
+ },
+ "lin2025goedelproverv2": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Mathematical Reasoning:}",
+  "year": 2025,
+  "date": "2025-08",
+  "new": true
+ },
+ "liu2025prorl": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Mathematical Reasoning:}",
+  "year": 2025,
+  "date": "2025-05",
+  "new": true
+ },
+ "luo2023wizardcoder": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Code Generation:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "seed2025seedcoder": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Code Generation:}",
+  "year": 2025,
+  "date": "2025-06",
+  "new": true
+ },
+ "liu2025rstarcoder": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Code Generation:}",
+  "year": 2025,
+  "date": "2025-05",
+  "new": true
+ },
+ "wen2026swefuse": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Code Generation:}",
+  "year": 2026,
+  "date": "2026-03",
+  "new": true
+ },
+ "armengolestap\u00e92024slade": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Code Decompilation:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "tan2025sk2decompile": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Code Decompilation:}",
+  "year": 2025,
+  "date": "2025-09",
+  "new": true
+ },
+ "machtle2026rethinking": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Code Decompilation:}",
+  "year": 2026,
+  "date": "2026-11",
+  "new": true
+ },
+ "xu2024contrastive": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Machine Translation:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "xu2024paradigm": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Machine Translation:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "han2023neural": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Machine Translation:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "cheng2025seedx": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Machine Translation:}",
+  "year": 2025,
+  "date": "2025-07",
+  "new": true
+ },
+ "zheng2025hunyuanmt": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Machine Translation:}",
+  "year": 2025,
+  "date": "2025-09",
+  "new": true
+ },
+ "rei2025towerplus": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Machine Translation:}",
+  "year": 2025,
+  "date": "2025-06",
+  "new": true
+ },
+ "finkelstein2026translategemma": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Machine Translation:}",
+  "year": 2026,
+  "date": "2026-01",
+  "new": true
+ },
+ "salamanca2026tinyaya": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Machine Translation:}",
+  "year": 2026,
+  "date": "2026-03",
+  "new": true
+ },
+ "chen2025octopus": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Function Calling:}",
+  "year": 2025,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2404.01744": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Function Calling:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "erdogan2024tinyagent": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Function Calling:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "abdelaziz2024granite": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Function Calling:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "liu2025toolace": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Function Calling:}",
+  "year": 2025,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2501.10132": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Function Calling:}",
+  "year": 2025,
+  "date": null,
+  "new": false
+ },
+ "prabhakar2025apigenmt": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Function Calling:}",
+  "year": 2025,
+  "date": "2025-04",
+  "new": true
+ },
+ "hao2025egpo": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Function Calling:}",
+  "year": 2025,
+  "date": "2025-08",
+  "new": true
+ },
+ "jhandi2025slmtoolcalling": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Function Calling:}",
+  "year": 2025,
+  "date": "2025-12",
+  "new": true
+ },
+ "minigpt4": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Multi-modal Task:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "llava": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Multi-modal Task:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "instructblip": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Multi-modal Task:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2401.15947": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Multi-modal Task:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "videochat": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Multi-modal Task:}",
+  "year": 2025,
+  "date": null,
+  "new": false
+ },
+ "marafioti2025smolvlm": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Multi-modal Task:}",
+  "year": 2025,
+  "date": "2025-04",
+  "new": true
+ },
+ "bai2025qwen3vl": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Multi-modal Task:}",
+  "year": 2025,
+  "date": "2025-11",
+  "new": true
+ },
+ "yu2025minicpmv45": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Multi-modal Task:}",
+  "year": 2025,
+  "date": "2025-09",
+  "new": true
+ },
+ "glmv2025glm41v": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Multi-modal Task:}",
+  "year": 2025,
+  "date": "2025-07",
+  "new": true
+ },
+ "xiaomi2025mimovl": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Multi-modal Task:}",
+  "year": 2025,
+  "date": "2025-06",
+  "new": true
+ },
+ "joshi2023flame": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Other Task Specific SLMs:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "kim2023prometheus": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Other Task Specific SLMs:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "lee2024prometheus": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Other Task Specific SLMs:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "conll-2023-babylm": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Other Task Specific SLMs:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "chai2023speedupnet": {
+  "sec": "Types of SLMs",
+  "sub": "Task Specific SLMs > \\textbf{Other Task Specific SLMs:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2305.07804": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Medical Domain:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "jin2019pubmedqa": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Medical Domain:}",
+  "year": 2019,
+  "date": null,
+  "new": false
+ },
+ "zhou2021datlmedqa": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Medical Domain:}",
+  "year": 2021,
+  "date": null,
+  "new": false
+ },
+ "pappas2022data": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Medical Domain:}",
+  "year": 2022,
+  "date": null,
+  "new": false
+ },
+ "lee2025meerkat": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Medical Domain:}",
+  "year": 2025,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2504.09421": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Medical Domain:}",
+  "year": 2025,
+  "date": null,
+  "new": false
+ },
+ "sellergren2025medgemma": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Medical Domain:}",
+  "year": 2025,
+  "date": "2025-07",
+  "new": true
+ },
+ "sellergren2026medgemma15": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Medical Domain:}",
+  "year": 2026,
+  "date": "2026-04",
+  "new": true
+ },
+ "vitabile2026medpsy": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Medical Domain:}",
+  "year": 2026,
+  "date": "2026-11",
+  "new": true
+ },
+ "yang2023fingpt": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Finance Domain:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2303.17564": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Finance Domain:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "liu2021finbert": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Finance Domain:}",
+  "year": 2020,
+  "date": null,
+  "new": false
+ },
+ "li2023large": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Finance Domain:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2502.18471": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Finance Domain:}",
+  "year": 2025,
+  "date": null,
+  "new": false
+ },
+ "liu2025finr1": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Finance Domain:}",
+  "year": 2025,
+  "date": "2025-03",
+  "new": true
+ },
+ "cao2026odafin": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Finance Domain:}",
+  "year": 2026,
+  "date": "2026-03",
+  "new": true
+ },
+ "zheng2023judging": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Legal Domain:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2407.21065": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Legal Domain:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "li2026legaldrill": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Legal Domain:}",
+  "year": 2026,
+  "date": "2026-04",
+  "new": true
+ },
+ "arXiv:2412.15891": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Telecom Domain:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "wang2026telecomgptr1": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Telecom Domain:}",
+  "year": 2026,
+  "date": "2026-06",
+  "new": true
+ },
+ "fernando2024mininggpt": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Mining Domain:}",
+  "year": 2024,
+  "date": "2024-12",
+  "new": true
+ },
+ "li2025scireas": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Scientific Reasoning Domain:}",
+  "year": 2025,
+  "date": "2025-08",
+  "new": true
+ },
+ "kassianik2025foundationsec": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Cybersecurity Domain:}",
+  "year": 2025,
+  "date": "2025-04",
+  "new": true
+ },
+ "muzammil2025threathunting": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Cybersecurity Domain:}",
+  "year": 2025,
+  "date": "2025-12",
+  "new": true
+ },
+ "dinucujianu2025pedagogy": {
+  "sec": "Types of SLMs",
+  "sub": "Domain Specific SLMs > \\textbf{Education Domain:}",
+  "year": 2025,
+  "date": "2025-05",
+  "new": true
+ },
+ "wang2020minilm": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Training Techniques > \\textbf{Imitation Learning (IL):}",
+  "year": 2020,
+  "date": null,
+  "new": false
+ },
+ "mukherjee2020xtremedistil": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Training Techniques > \\textbf{Imitation Learning (IL):}",
+  "year": 2020,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2306.02707": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Training Techniques > \\textbf{Progressive Learning:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2306.05539": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Training Techniques > \\textbf{Explanation Tuning:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "hinton2015distilling": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Training Techniques > \\textbf{Knowledge distillation (KD):}",
+  "year": 2015,
+  "date": null,
+  "new": false
+ },
+ "Gou_2021": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Training Techniques > \\textbf{Knowledge distillation (KD):}",
+  "year": 2021,
+  "date": null,
+  "new": false
+ },
+ "Zhang2023": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Training Techniques > \\textbf{Knowledge distillation (KD):}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "wang2023improved": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Training Techniques > \\textbf{Knowledge distillation (KD):}",
+  "year": 2022,
+  "date": null,
+  "new": false
+ },
+ "li2023symbolic": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Training Techniques > \\textbf{Knowledge distillation (KD):}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "hsieh2023distilling": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Training Techniques > \\textbf{Knowledge distillation (KD):}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "west2023novacomet": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Training Techniques > \\textbf{Knowledge distillation (KD):}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "busbridge2025distillscaling": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Training Techniques > \\textbf{Knowledge distillation (KD):}",
+  "year": 2025,
+  "date": "2025-02",
+  "new": true
+ },
+ "lu2026strongteacher": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Training Techniques > \\textbf{Knowledge distillation (KD):}",
+  "year": 2026,
+  "date": "2026-05",
+  "new": true
+ },
+ "krishnakumar2025wheretobegin": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Training Techniques > \\textbf{Knowledge distillation (KD):}",
+  "year": 2025,
+  "date": "2025-10",
+  "new": true
+ },
+ "kang2025agentdistill": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Training Techniques > \\textbf{Reasoning Distillation:}",
+  "year": 2025,
+  "date": "2025-05",
+  "new": true
+ },
+ "wang2023scott": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Training Techniques > \\textbf{Chain-of-Thought Knowledge Distillation:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "li2025smallstruggle": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Training Techniques > \\textbf{Chain-of-Thought Knowledge Distillation:}",
+  "year": 2025,
+  "date": "2025-02",
+  "new": true
+ },
+ "guha2025openthoughts": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Training Techniques > \\textbf{Long Chain-of-Thought Distillation:}",
+  "year": 2025,
+  "date": "2025-06",
+  "new": true
+ },
+ "zhao2026opsd": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Training Techniques > \\textbf{On-Policy Distillation:}",
+  "year": 2026,
+  "date": "2026-01",
+  "new": true
+ },
+ "ko2026reopold": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Training Techniques > \\textbf{On-Policy Distillation:}",
+  "year": 2026,
+  "date": "2026-03",
+  "new": true
+ },
+ "zhong2026sod": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Training Techniques > \\textbf{On-Policy Distillation:}",
+  "year": 2026,
+  "date": "2026-05",
+  "new": true
+ },
+ "dang2025rlsmall": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Reinforcement Learning for Small Reasoners",
+  "year": 2025,
+  "date": "2025-03",
+  "new": true
+ },
+ "wang2025tina": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Reinforcement Learning for Small Reasoners",
+  "year": 2025,
+  "date": "2025-04",
+  "new": true
+ },
+ "khan2026plasticity": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Reinforcement Learning for Small Reasoners",
+  "year": 2026,
+  "date": "2026-01",
+  "new": true
+ },
+ "zeng2025simplerlzoo": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Reinforcement Learning for Small Reasoners",
+  "year": 2025,
+  "date": "2025-03",
+  "new": true
+ },
+ "yue2025rlbeyondbase": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Reinforcement Learning for Small Reasoners",
+  "year": 2025,
+  "date": "2025-04",
+  "new": true
+ },
+ "shao2025spurious": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Reinforcement Learning for Small Reasoners",
+  "year": 2025,
+  "date": "2025-06",
+  "new": true
+ },
+ "chen2025acereason": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Reinforcement Learning for Small Reasoners",
+  "year": 2025,
+  "date": "2025-05",
+  "new": true
+ },
+ "arXiv:2401.02994": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Modularized Training Techniques > \\textbf{Blended Ensembles:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2310.06825": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Modularized Training Techniques > \\textbf{Mixture of experts (MoE)}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2312.09241": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Data strategies to train SLMs > \\textbf{LLM Generated Synthetic Datasets:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "maini2025beyondweb": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Data strategies to train SLMs > \\textbf{LLM Generated Synthetic Datasets:}",
+  "year": 2025,
+  "date": "2025-08",
+  "new": true
+ },
+ "gao2020pile": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Data strategies to train SLMs > \\textbf{Common Crawl Internet Datasets:}",
+  "year": 2020,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2304.03208": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Data strategies to train SLMs > \\textbf{Common Crawl Internet Datasets:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "diao2025climb": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Data strategies to train SLMs > \\textbf{Common Crawl Internet Datasets:}",
+  "year": 2025,
+  "date": "2025-04",
+  "new": true
+ },
+ "garrod2026eduqurating": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Data strategies to train SLMs > \\textbf{Data Curation for Small-Model Pretraining:}",
+  "year": 2026,
+  "date": "2026-09",
+  "new": true
+ },
+ "xiao2023smoothquant": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Post-Training Optimizations for SLM Development > \\textbf{Quantization:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "frantar2023gptq": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Post-Training Optimizations for SLM Development > \\textbf{Quantization:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "lin2023awq": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Post-Training Optimizations for SLM Development > \\textbf{Quantization:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "ma2025bitnet2b4t": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Post-Training Optimizations for SLM Development > \\textbf{Quantization:}",
+  "year": 2025,
+  "date": "2025-04",
+  "new": true
+ },
+ "wu2025bitdistill": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Post-Training Optimizations for SLM Development > \\textbf{Quantization:}",
+  "year": 2025,
+  "date": "2025-10",
+  "new": true
+ },
+ "liu2025paretoq": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Post-Training Optimizations for SLM Development > \\textbf{Quantization:}",
+  "year": 2025,
+  "date": "2025-02",
+  "new": true
+ },
+ "zhang2026edgerazor": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Post-Training Optimizations for SLM Development > \\textbf{Quantization:}",
+  "year": 2026,
+  "date": "2026-04",
+  "new": true
+ },
+ "liu2025quanthurts": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Post-Training Optimizations for SLM Development > \\textbf{Quantization:}",
+  "year": 2025,
+  "date": "2025-04",
+  "new": true
+ },
+ "10248433": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Post-Training Optimizations for SLM Development > \\textbf{Model Pruning:}",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "xia2023sheared": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Post-Training Optimizations for SLM Development > \\textbf{Model Pruning:}",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "pan2025adaptpruner": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Post-Training Optimizations for SLM Development > \\textbf{Model Pruning:}",
+  "year": 2025,
+  "date": "2025-02",
+  "new": true
+ },
+ "liu2025can1b": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Test-Time Scaling for SLMs",
+  "year": 2025,
+  "date": "2025-02",
+  "new": true
+ },
+ "sadhukhan2025kinetics": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Test-Time Scaling for SLMs",
+  "year": 2025,
+  "date": "2025-06",
+  "new": true
+ },
+ "roberts2026t2scaling": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "Test-Time Scaling for SLMs",
+  "year": 2026,
+  "date": "2026-04",
+  "new": true
+ },
+ "draftm": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs as Draft models",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "leviathan2023fast": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs as Draft models",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "spec1": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs as Draft models",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "spec2": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs as Draft models",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "spec3": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs as Draft models",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "spec4": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs as Draft models",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "spec5": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs as Draft models",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "spec6": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs as Draft models",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "spec7": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs as Draft models",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "specsurvey": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs as Draft models",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "li2025eagle3": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs as Draft models",
+  "year": 2025,
+  "date": "2025-03",
+  "new": true
+ },
+ "li2026specforge": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs as Draft models",
+  "year": 2026,
+  "date": "2026-03",
+  "new": true
+ },
+ "timor2025heterovocab": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs as Draft models",
+  "year": 2025,
+  "date": "2025-01",
+  "new": true
+ },
+ "bachmann2025judge": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs as Draft models",
+  "year": 2025,
+  "date": "2025-01",
+  "new": true
+ },
+ "pan2025specreason": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs as Draft models",
+  "year": 2025,
+  "date": "2025-04",
+  "new": true
+ },
+ "wang2025scot": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs as Draft models",
+  "year": 2025,
+  "date": "2025-04",
+  "new": true
+ },
+ "liu2026confspec": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs as Draft models",
+  "year": 2026,
+  "date": "2026-01",
+  "new": true
+ },
+ "li2026cospec": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs as Draft models",
+  "year": 2026,
+  "date": "2026-05",
+  "new": true
+ },
+ "arXiv:2404.14219": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs for agentic workflows",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "zhang2024xlam": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs for agentic workflows",
+  "year": 2025,
+  "date": null,
+  "new": false
+ },
+ "hu2021lora": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs for agentic workflows",
+  "year": 2022,
+  "date": null,
+  "new": false
+ },
+ "song2024powerinfer": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs for agentic workflows",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "schick2023toolformer": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs for agentic workflows",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "zhou2022least": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs for agentic workflows",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "jungherr2023artificial": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs for agentic workflows",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "belcak2025slmagentic": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs for agentic workflows",
+  "year": 2025,
+  "date": "2025-06",
+  "new": true
+ },
+ "zhang2025toolN1": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs for agentic workflows",
+  "year": 2025,
+  "date": "2025-04",
+  "new": true
+ },
+ "choi2026had": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs for agentic workflows",
+  "year": 2026,
+  "date": "2026-10",
+  "new": true
+ },
+ "haque2025tinyllm": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs for agentic workflows",
+  "year": 2025,
+  "date": "2025-11",
+  "new": true
+ },
+ "srivastava2026effgen": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs for agentic workflows",
+  "year": 2026,
+  "date": "2026-01",
+  "new": true
+ },
+ "zywot2026smallagents": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs for agentic workflows",
+  "year": 2026,
+  "date": "2026-01",
+  "new": true
+ },
+ "tran2025archrouter": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs for agentic workflows",
+  "year": 2025,
+  "date": "2025-06",
+  "new": true
+ },
+ "shen2025sater": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs for agentic workflows",
+  "year": 2025,
+  "date": "2025-10",
+  "new": true
+ },
+ "agarwal2026switchcraft": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs for agentic workflows",
+  "year": 2026,
+  "date": "2026-05",
+  "new": true
+ },
+ "paul2026agentrouter": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs for agentic workflows",
+  "year": 2026,
+  "date": "2026-09",
+  "new": true
+ },
+ "skurikhin2026tokenomics": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs for agentic workflows",
+  "year": 2026,
+  "date": "2026-10",
+  "new": true
+ },
+ "sharma2025slmagentsurvey": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "SLMs for agentic workflows",
+  "year": 2025,
+  "date": "2025-10",
+  "new": true
+ },
+ "almeida2026jev": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "System-1 Decision Models",
+  "year": 2026,
+  "date": "2026-09",
+  "new": true
+ },
+ "deusser2026evaluating": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "System-1 Decision Models",
+  "year": 2026,
+  "date": "2026-09",
+  "new": true
+ },
+ "subramanian2026jev": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "System-1 Decision Models",
+  "year": 2026,
+  "date": "2026-10",
+  "new": true
+ },
+ "li2026jevjudge": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "System-1 Decision Models",
+  "year": 2026,
+  "date": "2026-09",
+  "new": true
+ },
+ "li2026thinking": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "System-1 Decision Models",
+  "year": 2026,
+  "date": "2026-11",
+  "new": true
+ },
+ "li2026llmasjev": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "System-1 Decision Models",
+  "year": 2026,
+  "date": "2026-10",
+  "new": true
+ },
+ "chen2026system1arena": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "System-1 Decision Models",
+  "year": 2026,
+  "date": "2026-10",
+  "new": true
+ },
+ "li2026fast": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "System-1 Decision Models",
+  "year": 2026,
+  "date": "2026-10",
+  "new": true
+ },
+ "lukassen2026cheap": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "System-1 Decision Models",
+  "year": 2026,
+  "date": "2026-10",
+  "new": true
+ },
+ "laddha2026slmjury": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "System-1 Decision Models",
+  "year": 2026,
+  "date": "2026-06",
+  "new": true
+ },
+ "roitman2026hitchhiker": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "System-1 Decision Models",
+  "year": 2026,
+  "date": "2026-10",
+  "new": true
+ },
+ "wu2026student": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "System-1 Decision Models",
+  "year": 2026,
+  "date": "2026-10",
+  "new": true
+ },
+ "apple2025afm": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "On-Device Deployment of SLMs",
+  "year": 2025,
+  "date": "2025-07",
+  "new": true
+ },
+ "huber2025mobilellmpro": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "On-Device Deployment of SLMs",
+  "year": 2025,
+  "date": "2025-11",
+  "new": true
+ },
+ "huang2026mobilellmflash": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "On-Device Deployment of SLMs",
+  "year": 2026,
+  "date": "2026-03",
+  "new": true
+ },
+ "zhao2026mobilellmr2": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "On-Device Deployment of SLMs",
+  "year": 2026,
+  "date": "2026-11",
+  "new": true
+ },
+ "google2025gemma3n": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "On-Device Deployment of SLMs",
+  "year": 2025,
+  "date": "2025-06",
+  "new": true
+ },
+ "tummalapalli2026edge": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "On-Device Deployment of SLMs",
+  "year": 2026,
+  "date": "2026-03",
+  "new": true
+ },
+ "li2026npunotfaster": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "On-Device Deployment of SLMs",
+  "year": 2026,
+  "date": "2026-05",
+  "new": true
+ },
+ "cai2026npuready": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "On-Device Deployment of SLMs",
+  "year": 2026,
+  "date": "2026-07",
+  "new": true
+ },
+ "hao2025npututs": {
+  "sec": "Approaches to Create SLMs",
+  "sub": "On-Device Deployment of SLMs",
+  "year": 2025,
+  "date": "2025-09",
+  "new": true
+ },
+ "sainz2023contamination": {
+  "sec": "Discussion",
+  "sub": "Caveats on Benchmark Comparisons",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "schaeffer2023mirage": {
+  "sec": "Discussion",
+  "sub": "Caveats on Benchmark Comparisons",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "mirzadeh2024gsmsymbolic": {
+  "sec": "Discussion",
+  "sub": "Caveats on Benchmark Comparisons",
+  "year": 2025,
+  "date": null,
+  "new": false
+ },
+ "wu2025contamination": {
+  "sec": "Discussion",
+  "sub": "Caveats on Benchmark Comparisons",
+  "year": 2025,
+  "date": "2025-07",
+  "new": true
+ },
+ "hochlehnert2025sober": {
+  "sec": "Discussion",
+  "sub": "Caveats on Benchmark Comparisons",
+  "year": 2025,
+  "date": "2025-04",
+  "new": true
+ },
+ "balunovic2025matharena": {
+  "sec": "Discussion",
+  "sub": "Caveats on Benchmark Comparisons",
+  "year": 2025,
+  "date": "2025-05",
+  "new": true
+ },
+ "kocyigit2026postcontam": {
+  "sec": "Discussion",
+  "sub": "Caveats on Benchmark Comparisons",
+  "year": 2026,
+  "date": "2026-01",
+  "new": true
+ },
+ "spiesberger2026soft": {
+  "sec": "Discussion",
+  "sub": "Caveats on Benchmark Comparisons",
+  "year": 2026,
+  "date": "2026-02",
+  "new": true
+ },
+ "sardana2023beyond": {
+  "sec": "Discussion",
+  "sub": "Effective Size Analysis",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "pmlr-v119-kurtz20a": {
+  "sec": "Discussion",
+  "sub": "Effective Size Analysis",
+  "year": 2020,
+  "date": null,
+  "new": false
+ },
+ "xiao2025densing": {
+  "sec": "Discussion",
+  "sub": "Effective Size Analysis",
+  "year": 2025,
+  "date": "2024-12",
+  "new": true
+ },
+ "li2026ikp": {
+  "sec": "Discussion",
+  "sub": "Effective Size Analysis",
+  "year": 2026,
+  "date": "2026-04",
+  "new": true
+ },
+ "olmo2024": {
+  "sec": "Discussion",
+  "sub": "Limitations of This Survey and Open Challenges",
+  "year": 2026,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2311.03285": {
+  "sec": "Other Related Work",
+  "sub": "",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2311.11501": {
+  "sec": "Other Related Work",
+  "sub": "",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "Aghajanyan2020IntrinsicDE": {
+  "sec": "Other Related Work",
+  "sub": "",
+  "year": 2021,
+  "date": null,
+  "new": false
+ },
+ "Li2021PrefixTuningOC": {
+  "sec": "Other Related Work",
+  "sub": "",
+  "year": 2021,
+  "date": null,
+  "new": false
+ },
+ "Fu2021LearntoShareAH": {
+  "sec": "Other Related Work",
+  "sub": "",
+  "year": 2021,
+  "date": null,
+  "new": false
+ },
+ "Davison2021CompacterEL": {
+  "sec": "Other Related Work",
+  "sub": "",
+  "year": 2021,
+  "date": null,
+  "new": false
+ },
+ "he2021towards": {
+  "sec": "Other Related Work",
+  "sub": "",
+  "year": 2022,
+  "date": null,
+  "new": false
+ },
+ "liu2024dora": {
+  "sec": "Other Related Work",
+  "sub": "",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2205.12410": {
+  "sec": "Other Related Work",
+  "sub": "",
+  "year": 2022,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2312.00752": {
+  "sec": "Other Related Work",
+  "sub": "",
+  "year": 2023,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2402.17764": {
+  "sec": "Other Related Work",
+  "sub": "",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "arXiv:2404.14619": {
+  "sec": "Other Related Work",
+  "sub": "",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "lee2024small": {
+  "sec": "Other Related Work",
+  "sub": "",
+  "year": 2024,
+  "date": null,
+  "new": false
+ },
+ "chen2025collabsurvey": {
+  "sec": "Other Related Work",
+  "sub": "",
+  "year": 2025,
+  "date": "2025-05",
+  "new": true
+ },
+ "wang2025collabsurvey": {
+  "sec": "Other Related Work",
+  "sub": "",
+  "year": 2025,
+  "date": "2025-10",
+  "new": true
+ },
+ "li2025edgecloudsurvey": {
+  "sec": "Other Related Work",
+  "sub": "",
+  "year": 2025,
+  "date": "2025-07",
+  "new": true
+ },
+ "sanh2019distilbert": {
+  "sec": "Appendix",
+  "sub": "",
+  "year": 2019,
+  "date": null,
+  "new": false
+ }
+}

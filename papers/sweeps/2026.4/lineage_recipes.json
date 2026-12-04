@@ -1,0 +1,904 @@
+{
+ "edges": [
+  {
+   "teacher": "DeepSeek-R1",
+   "student": "DeepSeek-R1-Distill-Qwen-1.5B",
+   "student_params_b": 1.5,
+   "date": "2025-01",
+   "method": "trace-SFT",
+   "source_url": "https://arxiv.org/abs/2501.12948",
+   "evidence": "DeepSeek-R1 report, Sec. 2.4 'Distillation': open-source Qwen/Llama models fine-tuned directly on ~800k samples curated with DeepSeek-R1; SFT only, no RL stage for distilled models."
+  },
+  {
+   "teacher": "DeepSeek-R1",
+   "student": "DeepSeek-R1-Distill-Qwen-7B",
+   "student_params_b": 7,
+   "date": "2025-01",
+   "method": "trace-SFT",
+   "source_url": "https://arxiv.org/abs/2501.12948",
+   "evidence": "DeepSeek-R1 report, Sec. 2.4 'Distillation': open-source Qwen/Llama models fine-tuned directly on ~800k samples curated with DeepSeek-R1; SFT only, no RL stage for distilled models."
+  },
+  {
+   "teacher": "DeepSeek-R1",
+   "student": "DeepSeek-R1-Distill-Qwen-14B",
+   "student_params_b": 14,
+   "date": "2025-01",
+   "method": "trace-SFT",
+   "source_url": "https://arxiv.org/abs/2501.12948",
+   "evidence": "DeepSeek-R1 report, Sec. 2.4 'Distillation': open-source Qwen/Llama models fine-tuned directly on ~800k samples curated with DeepSeek-R1; SFT only, no RL stage for distilled models."
+  },
+  {
+   "teacher": "DeepSeek-R1",
+   "student": "DeepSeek-R1-Distill-Qwen-32B",
+   "student_params_b": 32,
+   "date": "2025-01",
+   "method": "trace-SFT",
+   "source_url": "https://arxiv.org/abs/2501.12948",
+   "evidence": "DeepSeek-R1 report, Sec. 2.4 'Distillation': open-source Qwen/Llama models fine-tuned directly on ~800k samples curated with DeepSeek-R1; SFT only, no RL stage for distilled models."
+  },
+  {
+   "teacher": "DeepSeek-R1",
+   "student": "DeepSeek-R1-Distill-Llama-8B",
+   "student_params_b": 8,
+   "date": "2025-01",
+   "method": "trace-SFT",
+   "source_url": "https://arxiv.org/abs/2501.12948",
+   "evidence": "DeepSeek-R1 report, Sec. 2.4 'Distillation': open-source Qwen/Llama models fine-tuned directly on ~800k samples curated with DeepSeek-R1; SFT only, no RL stage for distilled models."
+  },
+  {
+   "teacher": "DeepSeek-R1-0528",
+   "student": "DeepSeek-R1-0528-Qwen3-8B",
+   "student_params_b": 8,
+   "date": "2025-05",
+   "method": "trace-SFT",
+   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+   "evidence": "Model card: 'we distilled the chain-of-thought from DeepSeek-R1-0528 to post-train Qwen3 8B Base'."
+  },
+  {
+   "teacher": "Qwen3-235B-A22B | Qwen3-32B",
+   "student": "Qwen3-0.6B",
+   "student_params_b": 0.6,
+   "date": "2025-04",
+   "method": "logit-KD",
+   "source_url": "https://arxiv.org/abs/2505.09388",
+   "evidence": "Qwen3 report Sec. 4.5 'Strong-to-Weak Distillation': off-policy (teacher /think and /no_think outputs) then on-policy logit alignment 'with those of a teacher model (Qwen3-32B or Qwen3-235B-A22B)', minimizing KL; students listed as Qwen3-0.6B/1.7B/4B/8B/14B and 30B-A3B.",
+   "note": "Report does not state which teacher is used for which student; also includes off-policy response (trace) distillation."
+  },
+  {
+   "teacher": "Qwen3-235B-A22B | Qwen3-32B",
+   "student": "Qwen3-1.7B",
+   "student_params_b": 1.7,
+   "date": "2025-04",
+   "method": "logit-KD",
+   "source_url": "https://arxiv.org/abs/2505.09388",
+   "evidence": "Qwen3 report Sec. 4.5 'Strong-to-Weak Distillation': off-policy (teacher /think and /no_think outputs) then on-policy logit alignment 'with those of a teacher model (Qwen3-32B or Qwen3-235B-A22B)', minimizing KL; students listed as Qwen3-0.6B/1.7B/4B/8B/14B and 30B-A3B.",
+   "note": "Report does not state which teacher is used for which student; also includes off-policy response (trace) distillation."
+  },
+  {
+   "teacher": "Qwen3-235B-A22B | Qwen3-32B",
+   "student": "Qwen3-4B",
+   "student_params_b": 4,
+   "date": "2025-04",
+   "method": "logit-KD",
+   "source_url": "https://arxiv.org/abs/2505.09388",
+   "evidence": "Qwen3 report Sec. 4.5 'Strong-to-Weak Distillation': off-policy (teacher /think and /no_think outputs) then on-policy logit alignment 'with those of a teacher model (Qwen3-32B or Qwen3-235B-A22B)', minimizing KL; students listed as Qwen3-0.6B/1.7B/4B/8B/14B and 30B-A3B.",
+   "note": "Report does not state which teacher is used for which student; also includes off-policy response (trace) distillation."
+  },
+  {
+   "teacher": "Qwen3-235B-A22B | Qwen3-32B",
+   "student": "Qwen3-8B",
+   "student_params_b": 8,
+   "date": "2025-04",
+   "method": "logit-KD",
+   "source_url": "https://arxiv.org/abs/2505.09388",
+   "evidence": "Qwen3 report Sec. 4.5 'Strong-to-Weak Distillation': off-policy (teacher /think and /no_think outputs) then on-policy logit alignment 'with those of a teacher model (Qwen3-32B or Qwen3-235B-A22B)', minimizing KL; students listed as Qwen3-0.6B/1.7B/4B/8B/14B and 30B-A3B.",
+   "note": "Report does not state which teacher is used for which student; also includes off-policy response (trace) distillation."
+  },
+  {
+   "teacher": "Qwen3-235B-A22B | Qwen3-32B",
+   "student": "Qwen3-14B",
+   "student_params_b": 14,
+   "date": "2025-04",
+   "method": "logit-KD",
+   "source_url": "https://arxiv.org/abs/2505.09388",
+   "evidence": "Qwen3 report Sec. 4.5 'Strong-to-Weak Distillation': off-policy (teacher /think and /no_think outputs) then on-policy logit alignment 'with those of a teacher model (Qwen3-32B or Qwen3-235B-A22B)', minimizing KL; students listed as Qwen3-0.6B/1.7B/4B/8B/14B and 30B-A3B.",
+   "note": "Report does not state which teacher is used for which student; also includes off-policy response (trace) distillation."
+  },
+  {
+   "teacher": "Qwen3-235B-A22B | Qwen3-32B",
+   "student": "Qwen3-30B-A3B",
+   "student_params_b": 30.5,
+   "date": "2025-04",
+   "method": "logit-KD",
+   "source_url": "https://arxiv.org/abs/2505.09388",
+   "evidence": "Qwen3 report Sec. 4.5 'Strong-to-Weak Distillation': off-policy (teacher /think and /no_think outputs) then on-policy logit alignment 'with those of a teacher model (Qwen3-32B or Qwen3-235B-A22B)', minimizing KL; students listed as Qwen3-0.6B/1.7B/4B/8B/14B and 30B-A3B.",
+   "note": "Report does not state which teacher is used for which student; also includes off-policy response (trace) distillation."
+  },
+  {
+   "teacher": "Unnamed larger Gemma-team LLM",
+   "student": "Gemma 2 2B",
+   "student_params_b": 2.6,
+   "date": "2024-07",
+   "method": "logit-KD",
+   "source_url": "https://arxiv.org/abs/2408.00118",
+   "evidence": "Gemma 2 report: 'We also train the 2B and 9B models with knowledge distillation'; 'we use a large language model as a teacher to train small models, namely 2B and 9B models'. 27B trained from scratch.",
+   "note": "Teacher not named in report; render as an anonymous teacher node."
+  },
+  {
+   "teacher": "Unnamed larger Gemma-team LLM",
+   "student": "Gemma 2 9B",
+   "student_params_b": 9,
+   "date": "2024-06",
+   "method": "logit-KD",
+   "source_url": "https://arxiv.org/abs/2408.00118",
+   "evidence": "Gemma 2 report: 'We also train the 2B and 9B models with knowledge distillation'; 'we use a large language model as a teacher to train small models, namely 2B and 9B models'. 27B trained from scratch.",
+   "note": "Teacher not named; ablation distills from a 7B 'to keep a ratio similar to our target distillation from 27B to 9B', which implies but does not state a 27B-scale teacher."
+  },
+  {
+   "teacher": "Unnamed larger Gemma-team LLM",
+   "student": "Gemma 3 1B",
+   "student_params_b": 1,
+   "date": "2025-03",
+   "method": "logit-KD",
+   "source_url": "https://arxiv.org/abs/2503.19786",
+   "evidence": "Gemma 3 report: 'All Gemma 3 models are trained with knowledge distillation'; 'We sample 256 logits per token, weighted by teacher probabilities.' Post-training also distills from a large IT teacher.",
+   "note": "Teacher not named in report."
+  },
+  {
+   "teacher": "Unnamed larger Gemma-team LLM",
+   "student": "Gemma 3 4B",
+   "student_params_b": 4,
+   "date": "2025-03",
+   "method": "logit-KD",
+   "source_url": "https://arxiv.org/abs/2503.19786",
+   "evidence": "Gemma 3 report: 'All Gemma 3 models are trained with knowledge distillation'; 'We sample 256 logits per token, weighted by teacher probabilities.' Post-training also distills from a large IT teacher.",
+   "note": "Teacher not named in report."
+  },
+  {
+   "teacher": "Unnamed larger Gemma-team LLM",
+   "student": "Gemma 3 12B",
+   "student_params_b": 12,
+   "date": "2025-03",
+   "method": "logit-KD",
+   "source_url": "https://arxiv.org/abs/2503.19786",
+   "evidence": "Gemma 3 report: 'All Gemma 3 models are trained with knowledge distillation'; 'We sample 256 logits per token, weighted by teacher probabilities.' Post-training also distills from a large IT teacher.",
+   "note": "Teacher not named in report."
+  },
+  {
+   "teacher": "Unnamed larger Gemma-team LLM",
+   "student": "Gemma 3 27B",
+   "student_params_b": 27,
+   "date": "2025-03",
+   "method": "logit-KD",
+   "source_url": "https://arxiv.org/abs/2503.19786",
+   "evidence": "Gemma 3 report: 'All Gemma 3 models are trained with knowledge distillation'; 'We sample 256 logits per token, weighted by teacher probabilities.' Post-training also distills from a large IT teacher.",
+   "note": "Teacher not named in report."
+  },
+  {
+   "teacher": "Llama 3.1 8B (pruning parent + logits) and Llama 3.1 70B (logits)",
+   "student": "Llama 3.2 1B",
+   "student_params_b": 1.23,
+   "date": "2024-09",
+   "method": "prune+distill",
+   "source_url": "https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/",
+   "evidence": "Meta blog: 'structured pruning in a single shot manner from the Llama 3.1 8B'; 'we incorporated logits from the Llama 3.1 8B and 70B models into the pre-training stage'; 'Knowledge distillation was used after pruning to recover performance.'"
+  },
+  {
+   "teacher": "Llama 3.1 8B (pruning parent + logits) and Llama 3.1 70B (logits)",
+   "student": "Llama 3.2 3B",
+   "student_params_b": 3.21,
+   "date": "2024-09",
+   "method": "prune+distill",
+   "source_url": "https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/",
+   "evidence": "Meta blog: 'structured pruning in a single shot manner from the Llama 3.1 8B'; 'we incorporated logits from the Llama 3.1 8B and 70B models into the pre-training stage'; 'Knowledge distillation was used after pruning to recover performance.'"
+  },
+  {
+   "teacher": "DeepSeek-R1 (671B)",
+   "student": "Phi-4-mini-reasoning",
+   "student_params_b": 3.8,
+   "date": "2025-04",
+   "method": "trace-SFT",
+   "source_url": "https://arxiv.org/abs/2504.21233",
+   "evidence": "Phi-4-mini-reasoning paper Sec. 3.1/4: long-CoT answers generated 'using DeepSeek-R1 (671B)'; recipe = distillation mid-training, long-CoT SFT, Rollout DPO, RL with verifiable reward."
+  },
+  {
+   "teacher": "DeepSeek-R1",
+   "student": "Phi-4-mini-flash-reasoning",
+   "student_params_b": 3.8,
+   "date": "2025-06",
+   "method": "trace-SFT",
+   "source_url": "https://huggingface.co/microsoft/Phi-4-mini-flash-reasoning",
+   "evidence": "Model card: data 'consists exclusively of synthetic mathematical content generated by a stronger and more advanced reasoning model' (DeepSeek-R1); paper: results obtained 'without any reinforcement learning'."
+  },
+  {
+   "teacher": "o3-mini",
+   "student": "Phi-4-reasoning",
+   "student_params_b": 14,
+   "date": "2025-04",
+   "method": "trace-SFT",
+   "source_url": "https://arxiv.org/abs/2504.21318",
+   "evidence": "Abstract: SFT of Phi-4 on 'reasoning demonstrations generated using o3-mini'; Phi-4-reasoning-plus adds outcome-based RL."
+  },
+  {
+   "teacher": "DeepSeek-R1",
+   "student": "OpenThinker-7B",
+   "student_params_b": 7,
+   "date": "2025-01",
+   "method": "trace-SFT",
+   "source_url": "https://huggingface.co/open-thoughts/OpenThinker-7B",
+   "evidence": "Model card: Qwen2.5-7B-Instruct fine-tuned on OpenThoughts-114k, reasoning traces distilled from DeepSeek-R1.",
+   "note": "Not re-fetched this session; verify card wording before camera-ready."
+  },
+  {
+   "teacher": "QwQ-32B",
+   "student": "OpenThinker3-7B",
+   "student_params_b": 7,
+   "date": "2025-06",
+   "method": "trace-SFT",
+   "source_url": "https://arxiv.org/abs/2506.04178",
+   "evidence": "OpenThoughts paper abstract: 'using QwQ-32B as teacher yields our OpenThoughts3-7B model'.",
+   "note": "Added edge. Paper text calls it OpenThoughts3-7B; HF release name is OpenThinker3-7B."
+  },
+  {
+   "teacher": "QwQ-32B-Preview",
+   "student": "Sky-T1-32B-Preview",
+   "student_params_b": 32,
+   "date": "2025-01",
+   "method": "trace-SFT",
+   "source_url": "https://novasky-ai.github.io/posts/sky-t1/",
+   "evidence": "NovaSky blog: 'To generate our training data we use QwQ-32B-Preview'; fine-tunes Qwen2.5-32B-Instruct on 17K samples.",
+   "note": "Teacher is QwQ-32B-Preview, not QwQ-32B (your candidate list said QwQ-32B). Student is 32B, not an SLM."
+  },
+  {
+   "teacher": "Gemini 2.0 Flash Thinking Experimental",
+   "student": "s1-32B",
+   "student_params_b": 32,
+   "date": "2025-01",
+   "method": "trace-SFT",
+   "source_url": "https://arxiv.org/abs/2501.19393",
+   "evidence": "s1 paper: s1K (1,000 questions) with reasoning traces from Gemini 2.0 Flash Thinking Experimental; SFT of Qwen2.5-32B-Instruct.",
+   "note": "s1.1 later re-generated traces with DeepSeek-R1. Student is 32B. Not re-fetched this session."
+  },
+  {
+   "teacher": "GPT-4 (with ChatGPT as intermediate teacher)",
+   "student": "Orca 13B",
+   "student_params_b": 13,
+   "date": "2023-06",
+   "method": "trace-SFT",
+   "source_url": "https://arxiv.org/abs/2306.02707",
+   "evidence": "Orca paper: learns from GPT-4 'explanation traces' (step-by-step thought processes), with ChatGPT as an intermediate teacher.",
+   "note": "Not re-fetched this session."
+  },
+  {
+   "teacher": "GPT-4",
+   "student": "Orca 2 7B/13B",
+   "student_params_b": 13,
+   "date": "2023-11",
+   "method": "synthetic-data",
+   "source_url": "https://arxiv.org/abs/2311.11045",
+   "evidence": "Orca 2 paper: trained on synthetic data teaching multiple reasoning strategies (Prompt Erasure), generated with GPT-4.",
+   "note": "Not re-fetched this session."
+  },
+  {
+   "teacher": "GPT-3.5-turbo (UltraChat, dSFT) + GPT-4 (UltraFeedback AI feedback, dDPO)",
+   "student": "Zephyr-7B-beta",
+   "student_params_b": 7,
+   "date": "2023-10",
+   "method": "synthetic-data",
+   "source_url": "https://arxiv.org/abs/2310.16944",
+   "evidence": "Zephyr paper: distilled SFT on UltraChat dialogues, then distilled DPO on UltraFeedback preferences scored by GPT-4.",
+   "note": "GPT-4 is the preference judge, not a response generator; UltraChat responses come from GPT-3.5-turbo. Not re-fetched this session."
+  },
+  {
+   "teacher": "GPT-3.5-turbo",
+   "student": "Phi-GSM 1.3B (TinyGSM)",
+   "student_params_b": 1.3,
+   "date": "2023-12",
+   "method": "synthetic-data",
+   "source_url": "https://arxiv.org/abs/2312.09241",
+   "evidence": "TinyGSM paper: 12.3M grade-school math problems with Python solutions generated by GPT-3.5-turbo; 1.3B student plus 1.3B verifier.",
+   "note": "Not re-fetched this session."
+  },
+  {
+   "teacher": "text-davinci-003",
+   "student": "Alpaca 7B",
+   "student_params_b": 7,
+   "date": "2023-03",
+   "method": "synthetic-data",
+   "source_url": "https://crfm.stanford.edu/2023/03/13/alpaca.html",
+   "evidence": "Stanford CRFM blog: LLaMA-7B fine-tuned on 52K instruction-following demonstrations generated self-instruct style with text-davinci-003.",
+   "note": "Not re-fetched this session."
+  },
+  {
+   "teacher": "ChatGPT (via ShareGPT)",
+   "student": "Vicuna-13B",
+   "student_params_b": 13,
+   "date": "2023-03",
+   "method": "synthetic-data",
+   "source_url": "https://lmsys.org/blog/2023-03-30-vicuna/",
+   "evidence": "LMSYS blog: LLaMA fine-tuned on ~70K user-shared ChatGPT conversations from ShareGPT.",
+   "note": "Not re-fetched this session."
+  },
+  {
+   "teacher": "Nemotron-4 15B",
+   "student": "Minitron 8B",
+   "student_params_b": 8,
+   "date": "2024-07",
+   "method": "prune+distill",
+   "source_url": "https://arxiv.org/abs/2407.14679",
+   "evidence": "Minitron paper: structured pruning (depth/width/attention/MLP) of Nemotron-4 15B plus retraining with knowledge distillation.",
+   "note": "Not re-fetched this session."
+  },
+  {
+   "teacher": "Nemotron-4 15B",
+   "student": "Minitron 4B",
+   "student_params_b": 4,
+   "date": "2024-07",
+   "method": "prune+distill",
+   "source_url": "https://arxiv.org/abs/2407.14679",
+   "evidence": "Same as Minitron 8B.",
+   "note": "Not re-fetched this session."
+  },
+  {
+   "teacher": "Llama 3.1 8B",
+   "student": "Llama-3.1-Minitron 4B (width/depth)",
+   "student_params_b": 4.5,
+   "date": "2024-08",
+   "method": "prune+distill",
+   "source_url": "https://arxiv.org/abs/2408.11796",
+   "evidence": "LLM Pruning and Distillation in Practice: Minitron approach applied to Llama 3.1 8B, with teacher correction (teacher lightly fine-tuned on the distillation data first).",
+   "note": "Not re-fetched this session."
+  },
+  {
+   "teacher": "Nemotron-Nano-12B-v2-Base",
+   "student": "NVIDIA-Nemotron-Nano-9B-v2",
+   "student_params_b": 8.9,
+   "date": "2025-08",
+   "method": "prune+distill",
+   "source_url": "https://arxiv.org/abs/2508.14444",
+   "evidence": "Abstract: 'we employ the Minitron strategy to compress and distill the model'; recovery uses logit distillation with forward KL."
+  },
+  {
+   "teacher": "DeepSeek-R1-0528 (math/science/code) and Qwen3-235B-A22B (tool calling/chat)",
+   "student": "NVIDIA-Nemotron-Nano-9B-v2",
+   "student_params_b": 8.9,
+   "date": "2025-08",
+   "method": "trace-SFT",
+   "source_url": "https://arxiv.org/abs/2508.14444",
+   "evidence": "Post-training: math/science/coding SFT responses generated with 'the open-weights DeepSeek-R1-0528 model'; tool-calling and conversational data from Qwen3-235B-A22B.",
+   "note": "Added edge (post-training teachers)."
+  },
+  {
+   "teacher": "Mistral Small 3.1 (24B)",
+   "student": "Ministral 3 14B",
+   "student_params_b": 14,
+   "date": "2025-12",
+   "method": "prune+distill",
+   "source_url": "https://arxiv.org/abs/2601.08584",
+   "evidence": "Ministral 3 report: Cascade Distillation, 'an iterative pruning and continued training with distillation technique'; 'For all stages and model sizes, we use the parent model as the teacher model' (Mistral Small 3.1); forward-KL logit distillation.",
+   "note": "Pruning cascades 24B to 14B to 8B to 3B, but the distillation teacher is always Mistral Small 3.1. Release Dec 2025, report Jan 2026."
+  },
+  {
+   "teacher": "Mistral Small 3.1 (24B)",
+   "student": "Ministral 3 8B",
+   "student_params_b": 8,
+   "date": "2025-12",
+   "method": "prune+distill",
+   "source_url": "https://arxiv.org/abs/2601.08584",
+   "evidence": "Ministral 3 report: Cascade Distillation, 'an iterative pruning and continued training with distillation technique'; 'For all stages and model sizes, we use the parent model as the teacher model' (Mistral Small 3.1); forward-KL logit distillation.",
+   "note": "Pruning cascades 24B to 14B to 8B to 3B, but the distillation teacher is always Mistral Small 3.1. Release Dec 2025, report Jan 2026."
+  },
+  {
+   "teacher": "Mistral Small 3.1 (24B)",
+   "student": "Ministral 3 3B",
+   "student_params_b": 3,
+   "date": "2025-12",
+   "method": "prune+distill",
+   "source_url": "https://arxiv.org/abs/2601.08584",
+   "evidence": "Ministral 3 report: Cascade Distillation, 'an iterative pruning and continued training with distillation technique'; 'For all stages and model sizes, we use the parent model as the teacher model' (Mistral Small 3.1); forward-KL logit distillation.",
+   "note": "Pruning cascades 24B to 14B to 8B to 3B, but the distillation teacher is always Mistral Small 3.1. Release Dec 2025, report Jan 2026."
+  },
+  {
+   "teacher": "Mistral Medium 3",
+   "student": "Ministral 3 Instruct (3B/8B/14B)",
+   "student_params_b": 14,
+   "date": "2025-12",
+   "method": "logit-KD",
+   "source_url": "https://arxiv.org/abs/2601.08584",
+   "evidence": "Instruct SFT: each model 'distilled from Mistral Medium 3 model' using 'a logit distillation loss from a strong teacher'.",
+   "note": "Added edge (post-training teacher)."
+  },
+  {
+   "teacher": "Magistral Small 1.2",
+   "student": "Ministral 3 3B Reasoning",
+   "student_params_b": 3,
+   "date": "2025-12",
+   "method": "logit-KD",
+   "source_url": "https://arxiv.org/abs/2601.08584",
+   "evidence": "Reasoning SFT for 3B: 'we did logit distillation with Magistral Small 1.2 as teacher'.",
+   "note": "Added edge."
+  },
+  {
+   "teacher": "Llama-3.1-8B-Instruct",
+   "student": "MobileLLM-R1-950M (also 140M/360M)",
+   "student_params_b": 0.95,
+   "date": "2025-09",
+   "method": "logit-KD",
+   "source_url": "https://arxiv.org/abs/2509.24945",
+   "evidence": "MobileLLM-R1 paper App. A.2: 'Knowledge distillation is applied with Llama-3.1-8B-Instruct model as the teacher' in mid-training (KL to teacher logits)."
+  },
+  {
+   "teacher": "Qwen3-32B",
+   "student": "SmolLM3-3B",
+   "student_params_b": 3,
+   "date": "2025-07",
+   "method": "trace-SFT",
+   "source_url": "https://huggingface.co/blog/smollm3",
+   "evidence": "HF blog: SFT synthetic data generated 'by prompting Qwen3-32B in reasoning mode'; APO 'chosen' from Qwen3-32B, 'rejected' from Qwen3-0.6B. Mid-training also uses R1 traces (OpenThoughts3, NVIDIA subset)."
+  },
+  {
+   "teacher": "BERT-base",
+   "student": "DistilBERT",
+   "student_params_b": 0.066,
+   "date": "2019-10",
+   "method": "logit-KD",
+   "source_url": "https://arxiv.org/abs/1910.01108",
+   "evidence": "DistilBERT paper: student trained with distillation loss on BERT soft targets plus MLM and cosine embedding loss.",
+   "note": "Pre-2023; keep only if the figure's time axis allows. Not re-fetched this session."
+  },
+  {
+   "teacher": "GPT-3.5",
+   "student": "phi-1",
+   "student_params_b": 1.3,
+   "date": "2023-06",
+   "method": "synthetic-data",
+   "source_url": "https://arxiv.org/abs/2306.11644",
+   "evidence": "Textbooks Are All You Need: about 1B tokens of synthetic textbooks and about 180M tokens of exercises generated by GPT-3.5, plus filtered web code.",
+   "note": "Added edge. Not re-fetched this session."
+  },
+  {
+   "teacher": "GPT-3.5 / GPT-4",
+   "student": "TinyStories models (1M-33M)",
+   "student_params_b": 0.033,
+   "date": "2023-05",
+   "method": "synthetic-data",
+   "source_url": "https://arxiv.org/abs/2305.07759",
+   "evidence": "TinyStories paper: synthetic dataset of short stories generated by GPT-3.5 and GPT-4 to train tiny LMs.",
+   "note": "Added edge. Not re-fetched this session."
+  },
+  {
+   "teacher": "DeepSeek-R1-0528",
+   "student": "OpenReasoning-Nemotron-7B (also 1.5B/14B/32B)",
+   "student_params_b": 7,
+   "date": "2025-07",
+   "method": "trace-SFT",
+   "source_url": "https://huggingface.co/nvidia/OpenReasoning-Nemotron-7B",
+   "evidence": "Model card: 'All responses are generated using DeepSeek-R1-0528'; based on Qwen2.5-7B.",
+   "note": "Added edge."
+  }
+ ],
+ "recipes": [
+  {
+   "family": "Phi-4-mini",
+   "date": "2025-02",
+   "params": "3.8B",
+   "cells": {
+    "kd": "?",
+    "synthetic": "Y",
+    "rl": "N",
+    "long_cot_sft": "N",
+    "hybrid_ssm": "N",
+    "moe": "N",
+    "pruning": "N",
+    "quantized_release": "Y",
+    "data_curation": "Y",
+    "open_data": "N"
+   },
+   "sources": {
+    "kd": "arXiv 2503.01743: no teacher named for released Phi-4-mini; synthetic data used but generator model not stated",
+    "synthetic": "arXiv 2503.01743 abstract: 'carefully curated synthetic data recipe emphasizing high-quality math and coding datasets'",
+    "rl": "arXiv 2503.01743: only DPO named; reasoning-variant DPO data 'has not been applied to the officially released checkpoint Phi-4-Mini'",
+    "long_cot_sft": "arXiv 2503.01743: long-CoT distillation only for separate 'reasoning-enhanced Phi-4-mini' preview, not the released model",
+    "hybrid_ssm": "arXiv 2503.01743 Sec. 2: 32-layer decoder-only Transformer with GQA",
+    "moe": "arXiv 2503.01743: dense decoder-only",
+    "pruning": "arXiv 2503.01743: no pruning described",
+    "quantized_release": "https://huggingface.co/microsoft/Phi-4-mini-instruct-onnx (official ONNX int4 release)",
+    "data_curation": "arXiv 2503.01743: 'Better data filtering: By using an enhanced quality classifier'",
+    "open_data": "arXiv 2503.01743: 5T-token corpus not released"
+   }
+  },
+  {
+   "family": "Qwen3 (0.6B-8B)",
+   "date": "2025-04",
+   "params": "0.6B/1.7B/4B/8B",
+   "cells": {
+    "kd": "Y",
+    "synthetic": "Y",
+    "rl": "N",
+    "long_cot_sft": "Y",
+    "hybrid_ssm": "N",
+    "moe": "N",
+    "pruning": "N",
+    "quantized_release": "Y",
+    "data_curation": "Y",
+    "open_data": "N"
+   },
+   "sources": {
+    "kd": "arXiv 2505.09388 Sec. 4.5: on-policy logit alignment 'with those of a teacher model (Qwen3-32B or Qwen3-235B-A22B)'",
+    "synthetic": "arXiv 2505.09388 Sec. 3: Qwen2.5, Qwen2.5-Math, Qwen2.5-Coder used 'to synthesize trillions of text tokens'",
+    "rl": "arXiv 2505.09388: distillation 'eliminates the necessity of performing an exhaustive four-stage training process individually for every small-scale model'; GRPO described for flagship pipeline only (inferred, not stated as 'no RL' for small models)",
+    "long_cot_sft": "arXiv 2505.09388 Sec. 4.5: off-policy distillation uses teacher outputs 'generated with both /think and /no_think modes'",
+    "hybrid_ssm": "arXiv 2505.09388: standard dense Transformer for these sizes",
+    "moe": "Dense at <=8B; the family's MoE models are 30B-A3B and 235B-A22B",
+    "pruning": "arXiv 2505.09388: no pruning",
+    "quantized_release": "Official Qwen/Qwen3-8B-FP8, Qwen3-8B-AWQ, Qwen3-8B-GGUF, MLX 4/6/8-bit on huggingface.co/Qwen",
+    "data_curation": "arXiv 2505.09388: Qwen2.5-72B-Instruct used 'to identify and remove queries that are not easily verifiable', plus multi-stage response filtering",
+    "open_data": "arXiv 2505.09388 / MobileLLM-R1 paper calls the 36T corpus 'proprietary'; weights only (Apache 2.0)"
+   }
+  },
+  {
+   "family": "Gemma 3 (1B/4B)",
+   "date": "2025-03",
+   "params": "1B/4B",
+   "cells": {
+    "kd": "Y",
+    "synthetic": "?",
+    "rl": "Y",
+    "long_cot_sft": "N",
+    "hybrid_ssm": "N",
+    "moe": "N",
+    "pruning": "N",
+    "quantized_release": "Y",
+    "data_curation": "Y",
+    "open_data": "N"
+   },
+   "sources": {
+    "kd": "arXiv 2503.19786: 'All Gemma 3 models are trained with knowledge distillation'; 256 sampled teacher logits per token",
+    "synthetic": "arXiv 2503.19786: synthetic data not explicitly described",
+    "rl": "arXiv 2503.19786 Sec. 4: RL finetuning with improved BOND, WARM, WARP; rewards include code-execution feedback and ground-truth math rewards",
+    "long_cot_sft": "arXiv 2503.19786: no long-CoT reasoning SFT",
+    "hybrid_ssm": "arXiv 2503.19786: decoder-only Transformer with 5:1 local/global attention interleaving (hybrid attention, but no SSM)",
+    "moe": "arXiv 2503.19786: dense",
+    "pruning": "arXiv 2503.19786: no pruning",
+    "quantized_release": "arXiv 2503.19786 Sec. 2.3: QAT checkpoints in per-channel int4, per-block int4, switched fp8; e.g. google/gemma-3-4b-it-qat-q4_0-gguf",
+    "data_curation": "arXiv 2503.19786: safety/PII filtering and evaluation-set decontamination",
+    "open_data": "arXiv 2503.19786: training data not released"
+   }
+  },
+  {
+   "family": "Llama 3.2 (1B/3B)",
+   "date": "2024-09",
+   "params": "1.23B/3.21B",
+   "cells": {
+    "kd": "Y",
+    "synthetic": "Y",
+    "rl": "N",
+    "long_cot_sft": "N",
+    "hybrid_ssm": "N",
+    "moe": "N",
+    "pruning": "Y",
+    "quantized_release": "Y",
+    "data_curation": "Y",
+    "open_data": "N"
+   },
+   "sources": {
+    "kd": "Meta blog: 'we incorporated logits from the Llama 3.1 8B and 70B models into the pre-training stage'",
+    "synthetic": "Meta blog: 'We also engage in synthetic data generation that goes through careful data processing and filtering'",
+    "rl": "Meta blog: post-training rounds of 'supervised fine-tuning (SFT), rejection sampling (RS), and direct preference optimization (DPO)'",
+    "long_cot_sft": "Meta blog: no long-CoT SFT",
+    "hybrid_ssm": "Dense Transformer",
+    "moe": "Dense Transformer",
+    "pruning": "Meta blog: 'structured pruning in a single shot manner from the Llama 3.1 8B'",
+    "quantized_release": "Official QAT+LoRA and SpinQuant checkpoints, e.g. meta-llama/Llama-3.2-1B-Instruct-QLORA_INT4_EO8; https://ai.meta.com/blog/meta-llama-quantized-lightweight-models/ (Oct 2024)",
+    "data_curation": "Meta blog: synthetic data 'goes through careful data processing and filtering to ensure high quality'",
+    "open_data": "Training data not released"
+   }
+  },
+  {
+   "family": "SmolLM3-3B",
+   "date": "2025-07",
+   "params": "3B",
+   "cells": {
+    "kd": "Y",
+    "synthetic": "Y",
+    "rl": "N",
+    "long_cot_sft": "Y",
+    "hybrid_ssm": "N",
+    "moe": "N",
+    "pruning": "N",
+    "quantized_release": "Y",
+    "data_curation": "?",
+    "open_data": "Y"
+   },
+   "sources": {
+    "kd": "HF blog: SFT data generated 'by prompting Qwen3-32B in reasoning mode' (trace-SFT, not logit KD)",
+    "synthetic": "HF blog: 'we generated synthetic data by prompting Qwen3-32B'",
+    "rl": "HF blog: alignment via 'Anchored Preference Optimization (APO) - a recent variant of DPO'; no RL step described",
+    "long_cot_sft": "HF blog: reasoning mid-training on OpenThoughts3-1.2M and NVIDIA data 'with reasoning traces from R1'",
+    "hybrid_ssm": "HF blog: GQA Transformer with NoPE in every 4th layer; no SSM",
+    "moe": "Dense",
+    "pruning": "No pruning described",
+    "quantized_release": "HF blog Resources: 'Models collection with quantized checkpoints' (e.g. HuggingFaceTB/SmolLM3-3B-ONNX)",
+    "data_curation": "HF blog uses curated public mixtures (FineWeb-Edu, DCLM etc.) via datatrove but does not itself describe filtering methods",
+    "open_data": "HF blog: 'we release the full training recipe including pre-training, mid-training, post-training ... as well as the datasets'; datasets were marked 'coming shortly' at launch"
+   }
+  },
+  {
+   "family": "MobileLLM-R1",
+   "date": "2025-09",
+   "params": "140M/360M/950M",
+   "cells": {
+    "kd": "Y",
+    "synthetic": "Y",
+    "rl": "N",
+    "long_cot_sft": "Y",
+    "hybrid_ssm": "N",
+    "moe": "N",
+    "pruning": "N",
+    "quantized_release": "N",
+    "data_curation": "Y",
+    "open_data": "Y"
+   },
+   "sources": {
+    "kd": "arXiv 2509.24945 App. A.2: 'Knowledge distillation is applied with Llama-3.1-8B-Instruct model as the teacher' (mid-training, logit KL)",
+    "synthetic": "arXiv 2509.24945 App. D.2: SFT data 'distilled from large models' (open datasets)",
+    "rl": "arXiv 2509.24945 App. D.2: GRPO tried in ablation only; RL did not significantly improve the SFT model and is not in the final recipe",
+    "long_cot_sft": "arXiv 2509.24945: reasoning-focused SFT on long-CoT data from open distilled datasets",
+    "hybrid_ssm": "Dense Transformer (MobileLLM design)",
+    "moe": "Dense",
+    "pruning": "No pruning described",
+    "quantized_release": "No official quantized checkpoint in facebook/ HF org; App. C 8-bit act/4-bit weight quantization is for latency profiling only",
+    "data_curation": "arXiv 2509.24945: FineWeb-Edu classifier + Ask-LLM top-10% selection; 'benchmark-free, self-evolving data optimization'",
+    "open_data": "arXiv 2509.24945: 'All datasets used are publicly available'; releases 'the complete training recipe, data sources, and data mixing ratios'"
+   }
+  },
+  {
+   "family": "Granite 4.0 (H-Micro 3B, H-Tiny 7B-A1B, Micro 3B)",
+   "date": "2025-10",
+   "params": "3B / 7B-A1B / 3B",
+   "cells": {
+    "kd": "?",
+    "synthetic": "Y",
+    "rl": "Y",
+    "long_cot_sft": "N",
+    "hybrid_ssm": "Y",
+    "moe": "Y",
+    "pruning": "?",
+    "quantized_release": "Y",
+    "data_curation": "Y",
+    "open_data": "N"
+   },
+   "sources": {
+    "kd": "IBM announcement and model card: distillation not mentioned",
+    "synthetic": "granite-4.0-h-micro card: SFT data includes '(2) internal synthetic data targeting specific capabilities'",
+    "rl": "granite-4.0-h-micro card: 'supervised finetuning, model alignment using reinforcement learning, and model merging' (RL algorithm not named)",
+    "long_cot_sft": "IBM announcement: reasoning ('Thinking') variants still in development at 4.0 release",
+    "hybrid_ssm": "IBM announcement: Mamba-2 and transformer blocks 'sequentially in a 9:1 ratio' (H models; Micro is conventional transformer); H-Micro card: 4 attention / 36 Mamba2 layers",
+    "moe": "IBM announcement: H-Tiny is 'a hybrid MoE with 7B total parameters (1B active)'; H-Micro and Micro are dense",
+    "pruning": "Not described",
+    "quantized_release": "Official ibm-granite/granite-4.0-h-micro-GGUF and granite-4.0-micro-GGUF on HF",
+    "data_curation": "IBM announcement: 22T-token corpus 'carefully curated, ethically acquired and enterprise-cleared' from DCLM, GneissWeb, TxT360 subsets, Wikipedia",
+    "open_data": "IBM announcement: weights Apache 2.0; training data not released"
+   }
+  },
+  {
+   "family": "Falcon-H1 (0.5B-3B)",
+   "date": "2025-05",
+   "params": "0.5B/1.5B/1.5B-Deep/3B",
+   "cells": {
+    "kd": "?",
+    "synthetic": "Y",
+    "rl": "N",
+    "long_cot_sft": "N",
+    "hybrid_ssm": "Y",
+    "moe": "N",
+    "pruning": "N",
+    "quantized_release": "Y",
+    "data_curation": "Y",
+    "open_data": "N"
+   },
+   "sources": {
+    "kd": "arXiv 2507.22448: knowledge distillation not mentioned",
+    "synthetic": "arXiv 2507.22448: 'our in-house synthetic data was primarily created by rewriting curated raw data' using internal and external open models",
+    "rl": "arXiv 2507.22448 Sec. 4: post-training is SFT then 'Offline Reinforcement Learning', which is DPO ('standard DPO loss function'); no online RL",
+    "long_cot_sft": "arXiv 2507.22448: SFT 16k then 128k long-context stage; no long-CoT reasoning SFT described",
+    "hybrid_ssm": "arXiv 2507.22448: 'We combine attention and Mamba-2 heads in parallel within our hybrid mixer block'",
+    "moe": "Dense",
+    "pruning": "Not mentioned",
+    "quantized_release": "arXiv 2507.22448: 'Quantized instruction-tuned models are also available, totaling over 30 checkpoints' (e.g. tiiuae/Falcon-H1-1.5B-Instruct-GPTQ-Int4, -GGUF)",
+    "data_curation": "arXiv 2507.22448: further quality filtering 'using small language models as quality judges'",
+    "open_data": "arXiv 2507.22448: models released; training data not released (post-training includes proprietary sources)"
+   }
+  },
+  {
+   "family": "Ministral 3",
+   "date": "2025-12",
+   "params": "3B/8B/14B",
+   "cells": {
+    "kd": "Y",
+    "synthetic": "?",
+    "rl": "Y",
+    "long_cot_sft": "Y",
+    "hybrid_ssm": "N",
+    "moe": "N",
+    "pruning": "Y",
+    "quantized_release": "Y",
+    "data_curation": "?",
+    "open_data": "N"
+   },
+   "sources": {
+    "kd": "arXiv 2601.08584: forward-KL logit distillation from Mistral Small 3.1 in pretraining; SFT 'distilled from Mistral Medium 3'",
+    "synthetic": "arXiv 2601.08584: data not labelled synthetic (LLM-generated grading rubrics for RL only)",
+    "rl": "arXiv 2601.08584: reasoning variants 'We perform GRPO' in STEM then general stages; Instruct uses Online DPO",
+    "long_cot_sft": "arXiv 2601.08584: reasoning SFT on 'a mixture of short and long CoT samples'",
+    "hybrid_ssm": "arXiv 2601.08584: dense Transformer",
+    "moe": "arXiv 2601.08584: dense",
+    "pruning": "arXiv 2601.08584: Cascade Distillation, 'iterative pruning and continued training with distillation' from Mistral Small 3.1",
+    "quantized_release": "Official mistralai/Ministral-3-*-GGUF and Ministral-3-3B-Instruct-2512-ONNX on HF (default Instruct weights FP8, with -BF16 variants)",
+    "data_curation": "Not explicitly described",
+    "open_data": "arXiv 2601.08584: open weights (Apache 2.0); data not released; RL prompts from 'open and proprietary sources'"
+   }
+  },
+  {
+   "family": "MiniCPM4",
+   "date": "2025-06",
+   "params": "0.5B/8B",
+   "cells": {
+    "kd": "?",
+    "synthetic": "Y",
+    "rl": "Y",
+    "long_cot_sft": "Y",
+    "hybrid_ssm": "N",
+    "moe": "N",
+    "pruning": "N",
+    "quantized_release": "Y",
+    "data_curation": "Y",
+    "open_data": "N"
+   },
+   "sources": {
+    "kd": "arXiv 2506.07900: knowledge distillation not found",
+    "synthetic": "arXiv 2506.07900: UltraClean uses open LLMs <10B to edit and restructure web text; UltraChat v2 dialogues produced with expert models",
+    "rl": "arXiv 2506.07900: RL on math/code with 'chunk-wise rollout for load-balanced reinforcement learning' (algorithm not named; KL loss, dual-clip)",
+    "long_cot_sft": "arXiv 2506.07900: 'long CoT data for SFT and implement reinforcement learning with mathematics and coding tasks'",
+    "hybrid_ssm": "arXiv 2506.07900: InfLLM v2 trainable sparse attention, no SSM",
+    "moe": "Not MoE",
+    "pruning": "No weight pruning (sparsity is in attention)",
+    "quantized_release": "Official openbmb/MiniCPM4-0.5B-QAT-Int4-GPTQ-format/-GGUF, MiniCPM4-8B-GGUF, ternary BitCPM4-0.5B/1B (QAT, P-GPTQ in paper)",
+    "data_curation": "arXiv 2506.07900: 'UltraClean, an efficient and accurate pre-training data filtering and generation strategy'",
+    "open_data": "Ultra-FineWeb released, but full 8T-token mixture not released"
+   }
+  },
+  {
+   "family": "OLMo 2 (1B/7B)",
+   "date": "2024-11 (7B) / 2025-04 (1B)",
+   "params": "1B/7B",
+   "cells": {
+    "kd": "N",
+    "synthetic": "Y",
+    "rl": "Y",
+    "long_cot_sft": "N",
+    "hybrid_ssm": "N",
+    "moe": "N",
+    "pruning": "N",
+    "quantized_release": "Y",
+    "data_curation": "Y",
+    "open_data": "Y"
+   },
+   "sources": {
+    "kd": "No teacher distillation in OLMo 2 pretraining (arXiv 2501.00656)",
+    "synthetic": "OLMo-2-0425-1B-Instruct card: 'a mix of publicly available, synthetic and human-created datasets' (Tulu 3 SFT)",
+    "rl": "OLMo-2-0425-1B-Instruct card: 'final RLVR training on' RLVR-MATH, after SFT and DPO",
+    "long_cot_sft": "Tulu 3-style short-form SFT; no long-CoT",
+    "hybrid_ssm": "Dense Transformer",
+    "moe": "Dense",
+    "pruning": "No pruning",
+    "quantized_release": "Official allenai/OLMo-2-0425-1B-GGUF and -Instruct-GGUF on HF",
+    "data_curation": "arXiv 2501.00656: Dolmino mid-training mix of high-quality filtered web plus curated math",
+    "open_data": "Card: 'We are releasing all code, checkpoints, logs, and associated training details'; Dolma/Dolmino, Tulu 3 SFT/DPO/RLVR sets public"
+   }
+  },
+  {
+   "family": "DeepSeek-R1-Distill-Qwen-7B",
+   "date": "2025-01",
+   "params": "7B",
+   "cells": {
+    "kd": "Y",
+    "synthetic": "Y",
+    "rl": "N",
+    "long_cot_sft": "Y",
+    "hybrid_ssm": "N",
+    "moe": "N",
+    "pruning": "N",
+    "quantized_release": "N",
+    "data_curation": "Y",
+    "open_data": "N"
+   },
+   "sources": {
+    "kd": "arXiv 2501.12948 Sec. 2.4: Qwen2.5-Math-7B fine-tuned on ~800k samples curated with DeepSeek-R1 (trace-SFT)",
+    "synthetic": "arXiv 2501.12948 Sec. 2.3.3: ~600k reasoning and ~200k non-reasoning samples generated by R1/DeepSeek-V3",
+    "rl": "arXiv 2501.12948 Sec. 2.4: 'For distilled models, we apply only SFT and do not include an RL stage'",
+    "long_cot_sft": "arXiv 2501.12948: SFT on R1 long-CoT reasoning traces",
+    "hybrid_ssm": "Dense Transformer (Qwen2.5)",
+    "moe": "Dense",
+    "pruning": "No pruning",
+    "quantized_release": "deepseek-ai released BF16 weights only; quantizations are third-party",
+    "data_curation": "arXiv 2501.12948 Sec. 2.3.3: rejection sampling; filtered out CoT 'with mixed languages, long paragraphs, and code blocks'",
+    "open_data": "800k SFT set not released"
+   }
+  },
+  {
+   "family": "Phi-4-mini-flash-reasoning",
+   "date": "2025-06",
+   "params": "3.8B",
+   "cells": {
+    "kd": "Y",
+    "synthetic": "Y",
+    "rl": "N",
+    "long_cot_sft": "Y",
+    "hybrid_ssm": "Y",
+    "moe": "N",
+    "pruning": "N",
+    "quantized_release": "N",
+    "data_curation": "?",
+    "open_data": "N"
+   },
+   "sources": {
+    "kd": "Model card: trained on synthetic math content 'generated by a stronger and more advanced reasoning model' (DeepSeek-R1)",
+    "synthetic": "Model card: reasoning data 'consists exclusively of synthetic mathematical content'",
+    "rl": "arXiv 2507.06607 abstract: results 'without any reinforcement learning'; DPO used on preference data",
+    "long_cot_sft": "Model card: 150B tokens of reasoning training on R1-generated long-CoT math",
+    "hybrid_ssm": "Model card: 'hybrid SambaY architecture', incorporating 'state space models, grouped-query attention, a gated memory sharing mechanism' (GMU)",
+    "moe": "Dense",
+    "pruning": "No pruning",
+    "quantized_release": "No official quantized checkpoint found in microsoft/ HF org",
+    "data_curation": "Not described beyond synthetic data generation",
+    "open_data": "Data not released"
+   }
+  },
+  {
+   "family": "Nemotron Nano 2 (9B)",
+   "date": "2025-08",
+   "params": "9B (from 12B)",
+   "cells": {
+    "kd": "Y",
+    "synthetic": "Y",
+    "rl": "Y",
+    "long_cot_sft": "Y",
+    "hybrid_ssm": "Y",
+    "moe": "N",
+    "pruning": "Y",
+    "quantized_release": "Y",
+    "data_curation": "Y",
+    "open_data": "N"
+   },
+   "sources": {
+    "kd": "arXiv 2508.14444: Minitron compression of 12B with logit (forward-KL) distillation; SFT responses from DeepSeek-R1-0528 and Qwen3-235B-A22B",
+    "synthetic": "arXiv 2508.14444: web rephrasing with Qwen3-30B-A3B; MIND math regenerated with Phi-4; QA data from Qwen-2.5-72B-Instruct",
+    "rl": "arXiv 2508.14444: post-training with SFT, GRPO, DPO and RLHF",
+    "long_cot_sft": "arXiv 2508.14444: reasoning SFT on DeepSeek-R1-0528 traces (toggleable thinking with budget control)",
+    "hybrid_ssm": "arXiv 2508.14444: 'the majority of the self-attention layers ... are replaced with Mamba-2 layers'",
+    "moe": "Dense hybrid",
+    "pruning": "arXiv 2508.14444: 'we employ the Minitron strategy to compress and distill the model' (12B to 9B)",
+    "quantized_release": "Official nvidia/NVIDIA-Nemotron-Nano-9B-v2-FP8 and -NVFP4 on HF",
+    "data_curation": "arXiv 2508.14444: Nemotron-CC-based curated pretraining corpus, plus filtered synthetic data",
+    "open_data": "arXiv 2508.14444: releases 'the majority of our pre-training dataset' (>6T tokens) and Nemotron-Post-Training-Dataset-v2, so partial, not fully open"
+   }
+  }
+ ],
+ "legend": {
+  "cells": "Y|N|? (?=unknown)",
+  "columns": [
+   "kd",
+   "synthetic",
+   "rl",
+   "long_cot_sft",
+   "hybrid_ssm",
+   "moe",
+   "pruning",
+   "quantized_release",
+   "data_curation",
+   "open_data"
+  ],
+  "kd_note": "kd=Y includes trace-SFT on teacher outputs, per task definition"
+ }
+}

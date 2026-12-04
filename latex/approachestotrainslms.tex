@@ -1,5 +1,8 @@
 \section{Approaches to Create SLMs}
 
+\input{fig_recipes}
+\NewIn{2026.4} Before turning to individual techniques, Figure~\ref{fig:recipes} summarizes which of them the technical reports of 14 recent small model families actually combine: synthetic data, explicit curation and distillation from a larger teacher form the common core, and families differ mainly in whether they add reinforcement learning, hybrid layers, pruning or fully open data.
+
 \subsection{Training Techniques}
 
 In this section, we firstly review different innovative methodologies involved in training SLMs including knowledge distillation, instruction tuning, Chain-Of-Thought (CoT) etc, demonstrating efficacy in training smaller parameter models. Then, we focus on recent trend representing a significant shift in how SLMs are structured and optimized for performance and efficiency. We discuss about blending ensemble SLMs and novel way of combining smaller models in mixture of experts (MoE) models later in this section.
@@ -23,6 +26,10 @@ KD \cite{hinton2015distilling, Gou_2021} presents an efficient strategy for trai
 Symbolic procedural knowledge distillation \cite{li2023symbolic} proved to enhance the implicit knowledge in small language models to facilitate more structured and accurate reasoning. Distilling step-by-step \cite{hsieh2023distilling}, leverages the ability of LLMs to reason about their predictions to train smaller models in a data-efficient way. The author demonstrates that smaller models with 770M-11B parameters can compete with and often surpass the capabilities of larger teacher models in both the original and counterfactual settings. NovaCOMET \cite{west2023novacomet} involves distilling procedural knowledge, which entails decomposing high-level goals into temporally ordered steps, into smaller models using symbolic representations, its performance exceeds comparable open task models like Flan-T5 on a range of commonsense generation tasks. 
     
 \NewIn{2026.4} More recent work has characterized when distillation is worth its cost for small students. Distillation scaling laws \cite{busbridge2025distillscaling} predict student performance from the split of compute between teacher and student, and show that distillation outperforms supervised pretraining only up to a compute level that depends on student size, or when a teacher is reused across many students. In contrast to the assumption that a stronger teacher is always preferable, logit distillation during pretraining can saturate or even reverse its gains with very strong teachers, while small and undertrained teachers can still help \cite{lu2026strongteacher}. Distillation has also been combined with initialization from larger models: sparse subnetworks selected from a larger LLM and refined by distillation match the perplexity of Pythia-scale SLMs with 5.16$\times$ fewer FLOPs at 10B tokens (1.26$\times$ at 100B tokens) \cite{krishnakumar2025wheretobegin}. Together, these results suggest that the teacher, the token budget and the initialization should be chosen jointly rather than treating distillation as a fixed recipe.
+
+
+\input{fig_lineage}
+\NewIn{2026.4} Figure~\ref{fig:lineage} traces documented teacher-to-student relationships among the models in this survey. Two shifts stand out: teachers moved from closed API models (GPT-3.5 and GPT-4 for Alpaca, Vicuna, Orca, Zephyr and phi-1) to open-weight reasoning models (DeepSeek-R1 and R1-0528, QwQ-32B, Qwen3-235B-A22B), which allows logit-level distillation and not only imitation of sampled outputs, and pruning followed by distillation (Minitron, Llama~3.2, Nemotron Nano~2, Ministral~3) became a standard way to produce a family of sizes from a single parent.
 
 \subsubsection{\textbf{Reasoning Distillation:}} 
 
