@@ -1,0 +1,31 @@
+# SLM releases, Jan 2025 - Dec 2026. x = months since Jan 2025 (date of the tech report, or the model card if there is none).
+# lane: row in the figure (see yticklabels in fig_timeline.tex). arch: 1 dense, 2 hybrid SSM/linear, 3 small-active MoE, 4 diffusion.
+# anchor: where the label sits relative to the dot (west = right of the dot, south = above, north = below).
+x lane arch anchor label
+0 16 1 west {R1 distills}
+1 15 1 south {Phi-4-Mini}
+3 15 1 north {Phi-4-Mini-Reasoning}
+6 15 2 west {Phi-4-mini-flash}
+2 14 1 west {Gemma 3}
+5 14 1 west {Gemma 3n}
+18 14 1 west {Gemma 4}
+3 13 1 west {Qwen3}
+14 13 2 west {Qwen3.5}
+12 12 1 west {Ministral 3}
+8 11 1 west {MobileLLM-R1}
+6 10 1 west {SmolLM3}
+9 9 2 west {Granite 4.0}
+3 8 2 west {Nemotron-H}
+7 8 2 south {Nemotron Nano 2}
+11 8 3 west {Nemotron 3 Nano}
+6 7 2 west {Falcon-H1}
+12 7 2 west {Falcon-H1R}
+10 6 2 west {LFM2}
+11 5 1 west {Olmo 3}
+7 4 3 west {gpt-oss-20b}
+5 3 1 west {MiniCPM4}
+6 2 1 west {Hunyuan 0.5--7B}
+6 1 1 west {EXAONE 4.0}
+1 0 4 west {LLaDA}
+7 0 4 south {Dream 7B}
+8 0 4 north {LLaDA-MoE}

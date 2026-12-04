@@ -2,8 +2,8 @@
 % \input{edition} in the preamble of main.tex, before \begin{document}.
 % Each quarter, change these four lines (or run scripts/bump_edition.sh).
 
-\newcommand{\EditionSeason}{Winter 2027}   % Winter=Q1, Spring=Q2, Summer=Q3, Fall=Q4
-\newcommand{\EditionNumber}{2027.1}        % YYYY.Q, sorts correctly
+\newcommand{\EditionSeason}{Fall 2026}   % Winter=Q1, Spring=Q2, Summer=Q3, Fall=Q4
+\newcommand{\EditionNumber}{2026.4}        % YYYY.Q, sorts correctly
 \newcommand{\ArxivVersion}{v3}             % the arXiv version this edition will become
 \newcommand{\Supersedes}{v2 (2026 edition)}
 
@@ -23,3 +23,14 @@
 % Page-1 footer without touching the document class:
 %   \thanks{\EditionFooter} on the title, or
 %   \usepackage{fancyhdr} ... \fancypagestyle{plain}{\fancyfoot[C]{\footnotesize\EditionFooter}}
+
+% Marks text added in a given edition, e.g. \NewIn{2026.4}
+\newcommand{\NewIn}[1]{\textsuperscript{\scriptsize\textcolor{blue!60!black}{[#1]}}}
+
+% Figure colors (validated categorical palette; every mark is also labeled or shape-coded)
+\definecolor{slmblue}{HTML}{2A78D6}
+\definecolor{slmorange}{HTML}{EB6834}
+\definecolor{slmaqua}{HTML}{1BAF7A}
+\definecolor{slmyellow}{HTML}{EDA100}
+\definecolor{slmtext}{HTML}{52514E}
+\definecolor{slmgrid}{HTML}{D9D8D4}

@@ -1,17 +1,17 @@
 # Small Language Models (SLMs) Can Still Pack a Punch: A Living Survey
 
-[![Latest edition](https://img.shields.io/badge/latest-Winter%202027%20(2027.1)-blue)](https://arxiv.org/abs/2501.05465)
+[![Latest edition](https://img.shields.io/badge/latest-Fall%202026%20(2026.4)-blue)](https://arxiv.org/abs/2501.05465)
 [![arXiv](https://img.shields.io/badge/arXiv-2501.05465-b31b1b)](https://arxiv.org/abs/2501.05465)
 
 A survey of small language models (about 1–9B parameters), updated **every quarter** under a single arXiv ID. 
 
-**Latest edition: Winter 2027 (2027.1), arXiv v3.** [Read on arXiv](https://arxiv.org/abs/2501.05465) · [PDF](https://arxiv.org/pdf/2501.05465)
+**Latest edition: Fall 2026 (2026.4), arXiv v3.** [Read on arXiv](https://arxiv.org/abs/2501.05465) · [PDF](https://arxiv.org/pdf/2501.05465)
 
 ## Editions
 
 | Edition | Released | arXiv | Changes |
 |---|---|---|---|
-| **Winter 2027 (2027.1)** | Mar 2027 | [v3](https://arxiv.org/abs/2501.05465v3) | Renamed "A Living Survey"; +N papers (Jan–Mar 2027); [new section] |
+| **Fall 2026 (2026.4)** | Dec 2026 | [v3](https://arxiv.org/abs/2501.05465v3) | Renamed "A Living Survey"; +N papers (mid-2025 to Dec 2026); new sections and figures |
 | 2026 edition | 14 May 2026 | [v2](https://arxiv.org/abs/2501.05465v2) | Major revision; 5 new co-authors |
 | Original | 3 Jan 2025 | [v1](https://arxiv.org/abs/2501.05465v1) | First release |
 
@@ -35,7 +35,7 @@ Open an issue using the **Paper suggestion** template, or send a PR that adds a 
 ```bibtex
 @misc{slm_living_survey,
   title         = {Small Language Models ({SLMs}) Can Still Pack a Punch: A Living Survey},
-  author        = {Gupta, Akanksha and Thomas, Bijo and Asnani, Harshita and Madduru, Phanindra Reddy and Feroze, Samia and Subramanian, Shreyas and Elango, Vikram and Gungor, Mecit},
+  author        = {Subramanian, Shreyas},
   year          = {2025},
   eprint        = {2501.05465},
   archivePrefix = {arXiv},
@@ -49,14 +49,14 @@ Open an issue using the **Paper suggestion** template, or send a PR that adds a 
 **A specific edition** (for example, to say what was known as of a given date):
 
 ```bibtex
-@misc{slm_living_survey_2027_1,
+@misc{slm_living_survey_2026_4,
   title         = {Small Language Models ({SLMs}) Can Still Pack a Punch: A Living Survey},
-  author        = {Gupta, Akanksha and Thomas, Bijo and Asnani, Harshita and Madduru, Phanindra Reddy and Feroze, Samia and Subramanian, Shreyas and Elango, Vikram and Gungor, Mecit},
-  year          = {2027},
+  author        = {Subramanian, Shreyas},
+  year          = {2026},
   eprint        = {2501.05465v3},
   archivePrefix = {arXiv},
   primaryClass  = {cs.CL},
-  note          = {Winter 2027 edition (2027.1)},
+  note          = {Fall 2026 edition (2026.4)},
   url           = {https://arxiv.org/abs/2501.05465v3}
 }
 ```

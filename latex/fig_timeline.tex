@@ -1,0 +1,41 @@
+% New SLM releases since the 2026 edition's literature cutoff. Data: figdata/timeline_2025_2026.dat
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth, height=10cm,
+  xmin=-0.6, xmax=23.6, ymin=-0.7, ymax=16.7,
+  xtick={0,3,6,9,12,15,18,21},
+  xticklabels={Jan 2025,Apr,Jul,Oct,Jan 2026,Apr,Jul,Oct},
+  ytick={0,...,16},
+  yticklabels={Diffusion LMs,LG,Tencent,OpenBMB,OpenAI,Ai2,Liquid AI,TII,NVIDIA,IBM,Hugging Face,Meta,Mistral,Alibaba (Qwen),Google (Gemma),Microsoft (Phi),DeepSeek},
+  tick label style={font=\footnotesize, text=slmtext},
+  ymajorgrids, major grid style={draw=slmgrid, line width=0.3pt},
+  axis line style={draw=slmgrid}, tick style={draw=none},
+  axis x line*=bottom, axis y line*=left,
+  extra x ticks={11.5}, extra x tick labels={},
+  extra x tick style={grid=major, major grid style={draw=slmtext!50, dashed, line width=0.4pt}},
+  nodes near coords, point meta=explicit symbolic,
+  visualization depends on={value \thisrow{anchor} \as \lanchor},
+  every node near coord/.append style={font=\scriptsize, text=slmtext, anchor=\lanchor, inner sep=1.5pt, fill=white, fill opacity=0.9, text opacity=1},
+  legend style={at={(0.99,0.03)}, anchor=south east, font=\footnotesize, draw=slmgrid, fill=white, row sep=1pt},
+  legend cell align=left, clip=false,
+]
+\pgfplotsset{slmmark/.style={only marks, mark size=2.6pt, line width=0.4pt, draw=white}}
+\addplot[slmmark, mark=*, fill=slmblue, restrict expr to domain={\thisrow{arch}}{1:1}]
+  table[x=x, y=lane, meta=label]{figdata/timeline_2025_2026.dat};
+\addlegendentry{Dense transformer}
+\addplot[slmmark, mark=square*, fill=slmorange, restrict expr to domain={\thisrow{arch}}{2:2}]
+  table[x=x, y=lane, meta=label]{figdata/timeline_2025_2026.dat};
+\addlegendentry{Hybrid (SSM / linear attention)}
+\addplot[slmmark, mark=triangle*, mark size=3.2pt, fill=slmaqua, restrict expr to domain={\thisrow{arch}}{3:3}]
+  table[x=x, y=lane, meta=label]{figdata/timeline_2025_2026.dat};
+\addlegendentry{MoE, $\le$4B active}
+\addplot[slmmark, mark=diamond*, mark size=3.2pt, fill=slmyellow, restrict expr to domain={\thisrow{arch}}{4:4}]
+  table[x=x, y=lane, meta=label]{figdata/timeline_2025_2026.dat};
+\addlegendentry{Masked diffusion}
+\end{axis}
+\end{tikzpicture}
+\caption{\NewIn{2026.4} Small language model releases from January 2025 to December 2026 covered in this edition, by developer, dated by technical report (or model card where no report exists). Marker shape and color give the architecture class; the dashed line marks the start of 2026. Hybrid and small-active MoE designs, which were uncommon among SLMs before 2025, account for about half of the releases from mid-2025 onward (9 of 18).}
+\label{fig:timeline2026}
+\end{figure*}

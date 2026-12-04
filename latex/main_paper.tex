@@ -21,6 +21,8 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 \usepackage{forest}
 % Define styles that require the edges library (for arxiv compatibility)
 \forestset{
@@ -92,10 +94,7 @@
 \title{Small Language Models (SLMs) Can Still Pack a Punch: A Living Survey\thanks{\EditionFooter}}
 \date{\EditionSeason{} edition (\EditionNumber)}
 
-\author{Akanksha Gupta, Bijo Thomas, Harshita Asnani, \\
-Phanindra Reddy Madduru, Samia Feroze, \\
-Shreyas Subramanian, Vikram Elango, Mecit Gungor\\
-\texttt{\{akankshg, bijothom, asnaharn, maddurup, samfero, subshrey, evikram, mecit\}@amazon.com}}
+\author{Shreyas Subramanian}
 
 \maketitle
 
@@ -221,6 +220,7 @@ As we have seen in the sections above, general-purpose or task-agnostic SLMs are
 Before interpreting the performance comparisons presented in this section, several important limitations of current evaluation practices should be noted. First, \textbf{benchmark contamination} is a well-documented concern: models trained on web-scale corpora likely encounter benchmark data during pre-training, leading to inflated scores that do not reflect genuine generalization~\cite{sainz2023contamination}. Many of the models surveyed here are trained on datasets derived from Common Crawl and similar web sources that may overlap with benchmarks such as MMLU and GSM8K. Second, \textbf{metric choice can create misleading comparisons} across model scales. Schaeffer~et~al.~\cite{schaeffer2023mirage} showed that apparent emergent abilities can be artifacts of nonlinear metrics (such as exact-match accuracy) rather than genuine capability transitions. Since many benchmarks cited in this survey rely on exact-match or pass/fail metrics, performance gaps between SLMs and LLMs may appear more dramatic or more narrow than underlying capability differences warrant. Third, \textbf{GSM8K results should be interpreted with caution}. Mirzadeh~et~al.~\cite{mirzadeh2024gsmsymbolic} showed that LLM performance on GSM8K drops significantly when only numerical values are changed, and can collapse by up to 65\% when a single irrelevant clause is added, suggesting that strong scores may partially reflect pattern matching rather than robust reasoning. Where we state that a smaller model ``outperforms'' a larger one, this claim is scoped to the specific benchmarks and evaluation settings reported in the cited paper.
  
 \subsection{Effective Size Analysis}
+\label{sec:effective-size}
  
 We analyze the \emph{effective size} of these SLMs based on the performance claims presented in the papers discussed above. To calculate the "effective size" of the various models listed in the table, we utilized available data such as reported model sizes, performance claims, and comparisons with known benchmarks. Details of how we interpret effective size can be found in the appendix. 
  

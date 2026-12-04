@@ -1,28 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this survey, please cite the latest edition as below."
 title: "Small Language Models (SLMs) Can Still Pack a Punch: A Living Survey"
-version: "2027.1"
-date-released: "2027-03-31"
+version: "2026.4"
+date-released: "2026-12-20"
 doi: "10.48550/arXiv.2501.05465"
 url: "https://arxiv.org/abs/2501.05465"
 repository-code: "https://github.com/w601sxs/slm-living-survey"
 authors:
-  - given-names: Akanksha
-    family-names: Gupta
-  - given-names: Bijo
-    family-names: Thomas
-  - given-names: Harshita
-    family-names: Asnani
-  - given-names: Phanindra Reddy
-    family-names: Madduru
-  - given-names: Samia
-    family-names: Feroze
   - given-names: Shreyas
     family-names: Subramanian
-  - given-names: Vikram
-    family-names: Elango
-  - given-names: Mecit
-    family-names: Gungor
 preferred-citation:
   type: article
   title: "Small Language Models (SLMs) Can Still Pack a Punch: A Living Survey"
@@ -32,19 +18,5 @@ preferred-citation:
     - type: other
       value: "arXiv:2501.05465"
   authors:
-    - given-names: Akanksha
-      family-names: Gupta
-    - given-names: Bijo
-      family-names: Thomas
-    - given-names: Harshita
-      family-names: Asnani
-    - given-names: Phanindra Reddy
-      family-names: Madduru
-    - given-names: Samia
-      family-names: Feroze
     - given-names: Shreyas
       family-names: Subramanian
-    - given-names: Vikram
-      family-names: Elango
-    - given-names: Mecit
-      family-names: Gungor
