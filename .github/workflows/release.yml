@@ -1,21 +1,32 @@
-# Push a tag like v2027.1 to build the PDF and the arXiv tarball and attach them to a GitHub release.
-# Posting to arXiv stays manual: arXiv has no upload API.
+# Push a tag like v2027.1 to build the PDF and the arXiv tarball, attach them to a GitHub release,
+# and publish the website (GitHub Pages) from the same data. Run it by hand (workflow_dispatch) to
+# rebuild only the website. Posting to arXiv stays manual: arXiv has no upload API.
 name: release-edition
 
 on:
   push:
     tags: ["v[0-9][0-9][0-9][0-9].[1-4]"]
+  workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # tags are needed for the "new in" labels on the site
 
       - name: Check the tag matches latex/edition.tex
+        if: startsWith(github.ref, 'refs/tags/')
         run: |
           tag="${GITHUB_REF_NAME#v}"
           ed=$(perl -ne 'print $1 if /\\EditionNumber\}\{([^}]*)\}/' latex/edition.tex)
@@ -30,13 +41,25 @@ jobs:
           root_file: main_paper.tex
           working_directory: latex
 
+      - name: Build the website
+        run: |
+          python3 scripts/build_site.py _site
+          cp latex/main_paper.pdf _site/slm-living-survey.pdf
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
       - name: Package arXiv source
+        if: startsWith(github.ref, 'refs/tags/')
         run: bash scripts/make_arxiv_tarball.sh "arxiv-${GITHUB_REF_NAME}.tar.gz"
 
       - name: Rename PDF
+        if: startsWith(github.ref, 'refs/tags/')
         run: cp latex/main_paper.pdf "slm-living-survey-${GITHUB_REF_NAME}.pdf"
 
       - name: Create release
+        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           name: "Edition ${{ github.ref_name }}"
@@ -47,3 +70,13 @@ jobs:
           files: |
             slm-living-survey-${{ github.ref_name }}.pdf
             arxiv-${{ github.ref_name }}.tar.gz
+
+  pages:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

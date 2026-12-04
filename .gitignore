@@ -8,3 +8,4 @@
 latex/main_paper.pdf
 arxiv-*.tar.gz
 .DS_Store
+_site/

@@ -1,30 +1,67 @@
-name: Paper suggestion
-description: Suggest a small-language-model paper for the next edition
+name: Suggest a paper
+description: Suggest a paper or model for the next quarterly edition of the survey
 title: "[paper] "
 labels: ["paper-suggestion"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a paper. Suggestions are reviewed at each quarterly update, and this issue is closed with the edition that adds it, or with the reason it was not added.
+
+        **In scope:** small language models (dense models up to about 14B parameters, or mixture-of-experts models with at most about 4B active parameters) and techniques for building, compressing, evaluating or deploying them. A technical report, paper or model card is required. Suggesting your own work is welcome; please tick the box below.
   - type: input
     id: link
     attributes:
       label: arXiv ID, DOI or URL
+      placeholder: "e.g. 2501.05465"
     validations:
       required: true
   - type: input
+    id: model
+    attributes:
+      label: Model name (if the paper releases a model)
+      placeholder: "e.g. Phi-4-mini-reasoning"
+  - type: input
     id: params
     attributes:
-      label: Model size (billions of parameters)
-      placeholder: "e.g. 3.8"
+      label: Size in billions of parameters (total, and active for MoE)
+      placeholder: "e.g. 3.8, or 26.4 total / 3.4 active"
+  - type: input
+    id: date
+    attributes:
+      label: Release or publication date
+      placeholder: "YYYY-MM"
   - type: dropdown
-    id: category
+    id: section
     attributes:
-      label: Where it fits
+      label: Where it fits in the survey
       options:
-        - Task-agnostic SLM
-        - Task-specific SLM
-        - Technique (distillation, pruning, quantization, data, etc.)
-        - Benchmark or evaluation
+        - Task-agnostic model family
+        - Hybrid, diffusion or small-active MoE architecture
+        - Task-specific SLM (math, code, translation, function calling, multimodal, ...)
+        - Domain-specific SLM (medical, finance, legal, ...)
+        - Distillation or training technique
+        - RL for small reasoners or test-time scaling
+        - Data strategy
+        - Quantization or pruning
+        - Speculative decoding or drafting
+        - Agents, routing or System-1 decision models
+        - On-device deployment
+        - Evaluation or effective size
         - Other
+    validations:
+      required: true
   - type: textarea
-    id: why
+    id: claim
     attributes:
-      label: Why it belongs in the survey (one or two sentences)
+      label: Main result, in one or two sentences
+      description: If the paper claims a small model matches a larger one, name both models, the benchmark and the scores. These feed the Punch Index.
+      placeholder: "e.g. The 1.7B model scores 71.4 on BFCL v4 against 62.8 for Qwen3.5-9B."
+    validations:
+      required: true
+  - type: checkboxes
+    id: author
+    attributes:
+      label: Authorship
+      options:
+        - label: I am an author of this work
