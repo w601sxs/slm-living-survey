@@ -1,0 +1,25 @@
+% SLM releases covered by the 2026 edition. Data: figdata/timeline_2023_2024.dat
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=4.6cm,
+  xmin=4, xmax=22.5, ymin=-0.6, ymax=4.6,
+  xtick={5,8,11,14,17,20}, xticklabels={Jun 2023,Sep,Dec,Mar 2024,Jun,Sep},
+  ytick={0,...,4}, yticklabels={Meta,Mistral,Alibaba (Qwen),Google (Gemma),Microsoft (Phi)},
+  tick label style={font=\footnotesize, text=slmtext},
+  ymajorgrids, major grid style={draw=slmgrid, line width=0.3pt},
+  axis line style={draw=slmgrid}, tick style={draw=none},
+  axis x line*=bottom, axis y line*=left,
+  nodes near coords, point meta=explicit symbolic,
+  visualization depends on={value \thisrow{anchor} \as \lanchor},
+  every node near coord/.append style={font=\scriptsize, text=slmtext, anchor=\lanchor, inner sep=1.5pt, outer sep=2.5pt, fill=white, fill opacity=0.9, text opacity=1},
+  clip=false,
+]
+\addplot[only marks, mark=*, mark size=2.6pt, line width=0.4pt, draw=white, fill=slmblue]
+  table[x=x, y=lane, meta=label]{figdata/timeline_2023_2024.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Small language model releases covered in the 2026 edition, June 2023 to September 2024. All are dense transformers; compare Figure~\ref{fig:timeline2026}, where hybrid, small-active MoE and diffusion designs appear from 2025.}
+\label{fig:timeline2024}
+\end{figure}

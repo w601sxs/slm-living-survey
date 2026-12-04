@@ -1,21 +1,21 @@
 \section{Types of SLMs}\label{sec:types}
 
 
-\subsection{Task Agnostic SLMs}
+\subsection{Task Agnostic SLMs}\label{sec:agnostic}
 In the NLP field, researchers have explored training small, task-specific models with excellent performance in specific tasks but limited general language abilities. This contrasts with larger models, which develop broader, task-agnostic skills, including some reasoning and understanding. The extent to which small models can achieve this remains uncertain. For instance, the TinyStories model (10M parameters\footnote{https://arxiv.org/abs/2305.07759}) successfully generated coherent English stories using a synthetic dataset created by larger models (GPT 3.5 and GPT 4). However, as indicated in the preliminary Table \ref{tab:1} of Appendix \ref{app:1} exploring SLMs responses show that several billion parameters at minimum are required to generate good responses. Presently, models with several billion parameters are considered effective in task-agnostic settings, but more standardized, comprehensive benchmarks across SLMs are needed to fairly evaluate them. The next few sections will explore some successful SLMs that rival their larger counterparts; architectural parameters of these models are shown in Table \ref{tab:2} for comparison. 
 
 
 
 \begin{table}[h!]
 \centering
+\caption{Architecture parameters of task-agnostic SLMs from the 2026 edition, where reported (a dash means not reported).}
 \label{tab:2}
-\caption{Comparison of task agnostic SLM Model Parameters where available}
-
-\hspace{-0.85in}
-\begin{tabular}{|l|p{1cm}p{1cm}p{1cm}p{1cm}p{1cm}p{1cm}p{1cm}p{1cm}p{1cm}|}
-\hline
-\textbf{Model Name} & \textbf{dim} & \textbf{layers} & \textbf{head dim} & \textbf{hidden dim} & \textbf{heads} & \textbf{kv heads} & \textbf{window} & \textbf{context len} & \textbf{vocab size} \\ 
-\hline
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Model & dim & layers & head dim & hidden dim & heads & kv heads & window & context & vocab \\ 
+\midrule
 Llama2 7B & 4096 & 32 & - & 11008 & 32 & - & - & 4096 & 32000 \\
 TinyLlama 1.1B & 2048 & 22 & - & 5632 & 16 & - & - & 2048 & 32000 \\
 Mistral 7B & 4096 & 32 & 128 & 14336 & 32 & 8 & 4096 & 8192 & 32000 \\
@@ -27,7 +27,7 @@ Phi-1-Small & - & 20 & 64 & 1024 & 16 & - & - & 2048 & - \\
 Gemini Nano 1\&2 & - & - & - & - & - & - & - & - & - \\
 Gemma 2B & 2048 & 18 & 256 & 32K & 8 & 1 & - & 8192 & 256128 \\
 Stable LM 1.6B & - & - & 24 & 2048 & 32 & - & - & 4096 & 100352 \\
-\hline
+\bottomrule
 \end{tabular}
 
 \end{table}
@@ -43,13 +43,7 @@ Qwen3 dense models achieve performance parity: Qwen3-1.7B/4B/8B/14B match Qwen2.
 
 \NewIn{2026.4} Qwen3.5 \cite{qwen2026qwen35} moved the small dense models (0.8B, 2B, 4B and 9B) to a hybrid layout in which three Gated DeltaNet (linear attention) layers alternate with one gated full-attention layer, with native multimodal input, a 248K-token vocabulary and a 262K-token native context. According to the model card, Qwen3.5-9B reports 82.5 on MMLU-Pro, 81.7 on GPQA Diamond and 65.6 on LiveCodeBench v6, although no technical report was available at the time of writing and these figures have not been independently reproduced.
 
-\begin{figure}[h!]
-\includegraphics[width=\linewidth, trim=0 0 0 1cm, clip]{model_timeline_option3.png}
-\vspace{-0.7cm}
-\caption{SLM model launch timeline}
-\vspace{-0.1cm}
-\label{fig:timeline2024}
-\end{figure}
+\input{fig_timeline2024}
 
 \input{fig_timeline}
 
@@ -73,7 +67,7 @@ Except for WinonGrande \cite{Sakaguchi2019AnAW}, TinyLlama outperforms models on
 \small
 \begin{threeparttable}
 \begin{adjustbox}{width=\textwidth}
-\begin{tabular}{|l|l|l|l|l|l|l|l|l|l|}
+\begin{tabular}{llllllllll}
 \toprule
 Size & Type & Model & Average & IFEVal & BBH & MATH & GPQA & MUSR & MMLU-Pro \\
 \midrule
@@ -200,13 +194,7 @@ DeepSeek R1 \footnote{https://arxiv.org/abs/2501.12948} applies large-scale rein
 
 \NewIn{2026.4} The distilled students remain widely used baselines for small reasoners: R1-Distill-Qwen-1.5B, R1-Distill-Qwen-7B and R1-Distill-Llama-8B report 28.9, 55.5 and 50.4 pass@1 on AIME 2024 and 83.9, 92.8 and 89.1 on MATH-500 \cite{deepseek2025r1}, and most of the RL and distillation work in Section~\ref{sec:rl-small} starts from these checkpoints.
 
-\begin{figure}[h!]
-\includegraphics[width=\linewidth, trim=0 0 0 3cm, clip]{model_performance_radar_new.png}
-\vspace{-0.7cm}
-\caption{Performance comparison by model size and benchmark dataset}
-\vspace{-0.1cm}
-\label{fig:radar}
-\end{figure}
+\input{fig_leaderboard}
 
 
 
@@ -232,7 +220,7 @@ The key innovation of each approach is unique where Hymba focuses on efficient p
 
 \subsubsection{\textbf{Small-Active Mixture-of-Experts Models:}} \NewIn{2026.4} A separate class of models has a total parameter count above the SLM range but activates only 1B to 4B parameters per token, so that its inference cost resembles that of an SLM while its memory footprint does not. Examples include gpt-oss-20b \cite{openai2025gptoss} (21B total, 3.6B active, MXFP4 weights that fit in 16GB of memory)\footnote{Parameter counts and memory from the model card: https://huggingface.co/openai/gpt-oss-20b}, Nemotron 3 Nano (3.2B active), Granite 4.0 H-Tiny (1B active), LFM2-8B-A1B (1.5B active) and SmallThinker-4B-A0.6B. We include these models for comparison but note that effective-size comparisons should distinguish active from total parameters, since memory rather than compute is often the binding constraint on device.
 
-\subsection{Task Specific SLMs}
+\subsection{Task Specific SLMs}\label{sec:taskspec}
 \label{sec:tsslm}
 Recent techniques seek to teach SLMs to employ different solution strategies for different tasks, potentially different from the one used by the larger model. For example, Orca \footnote{https://arxiv.org/abs/2311.11045} learns various reasoning techniques (step-by-step, recall then generate, recall-reason-generate, direct answer, etc.) that determine the most effective solution strategy for each task. Various prompting techniques like step-by-step Chain-of-Thought (CoT) has proved to be effective in task specific LMs, when combined with knowledge distillation \cite{shridhar2023distilling, schick2021its, Magister2022TeachingSL}. We discuss some of the task specific SLMs in this section. 
 
@@ -291,16 +279,16 @@ VideoChat \cite{videochat} extends multi-modal capabilities to video understandi
 \centering
 \caption{Performance comparison of multi-modal small language models on key benchmarks}
 \label{tab:mslm_performance}
-\begin{tabular}{|l|c|c|c|c|c|}
-\hline
-\textbf{Model} & \textbf{Parameters} & \textbf{ScienceQA} & \textbf{LLaVA-Bench} & \textbf{POPE} & \textbf{Complex Reasoning} \\
-\hline
+\begin{tabular}{lccccc}
+\toprule
+Model & Parameters & ScienceQA & LLaVA-Bench & POPE & Complex Reasoning \\
+\midrule
 MiniGPT-4 & 7B & - & 2.22 (GT captions)$^*$ & - & 80\% (creative tasks) \\
 LLaVA-1.5-7B & 7B & - & - & - & - \\
 LLaVA-1.5-13B & 13B & 90.92\% & 85.1\%$^{**}$ & 86.6\% & 81.7\% \\
 InstructBLIP-13B & 13B & - & - & - & Superior ClipM/EM \\
 MoE-LLaVA-1.8B×4 & 2.2B (activated) & - & - & 87.4\% & - \\
-\hline
+\bottomrule
 \end{tabular}
 \begin{tablenotes}
 \small
@@ -319,7 +307,7 @@ FLAME \cite{joshi2023flame}, a 60M parameter T5-based model for Excel formulas, 
 While the focus of this paper is SLMs, we also note that similar advancements are seen in other modalities like text-to-image generation. For example, Segmind Stable Diffusion 1B (SSD-1B) is a distilled version of the Stable Diffusion XL(SD XL) which offers $60\%$ speedup while closely mimicking the output of the base model(SDXL). Techniques used in Segmind, such as architectural compression and feature distillation are also relevant to SLMs. Other useful techniques transferable to SLMs include speeding up image generation through the use of modules like SpeedupNet and LCM-LoRA which fuses the acceleration capabilities of Latent Consistency Models with LoRA \cite{chai2023speedupnet}.
 
 
-\subsection{Domain Specific SLMs}
+\subsection{Domain Specific SLMs}\label{sec:domain}
 
 While task agnostic SLMs offers a broad range of knowledge and reasoning capabilities, industry vertical-based SLMs excel in higher accuracy in specific contexts and efficient for industry-specific tasks. We discuss some of the vertical specific SLMs in this section.
 
@@ -381,11 +369,4 @@ However, SciPhi-2 remains limited in handling multi-modal scientific inputs such
 
 \subsubsection{\textbf{Education Domain:}} \NewIn{2026.4} Online RL with simulated student-tutor dialogues trains a 7B tutor to guide students rather than hand over answers, trading off pedagogical quality against solving accuracy without human annotation, and the resulting model approaches the larger proprietary LearnLM \cite{dinucujianu2025pedagogy}.
 
-\begin{figure}[h!]
-
-\includegraphics[width=\linewidth, trim=1cm 1cm 0 1cm, clip]{DomainSLMBenchmark-heatmap.png}
-\vspace{-0.7cm}
-\caption{Benchmark Accuracy for domain specific SLMs}
-\vspace{-0.1cm}
-\label{fig:heatmap}
-\end{figure}
+\input{tab_domain}

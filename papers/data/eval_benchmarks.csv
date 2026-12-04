@@ -1,0 +1,79 @@
+category,benchmark,model
+General Knowledge \& Reasoning,MMLU,Llama2
+General Knowledge \& Reasoning,MMLU,Tiny Llama
+General Knowledge \& Reasoning,MMLU,Mistral
+General Knowledge \& Reasoning,MMLU,Phi-1.5
+General Knowledge \& Reasoning,MMLU,Gemini Nano-1
+General Knowledge \& Reasoning,MMLU,Gemini Nano-2
+General Knowledge \& Reasoning,MMLU,Palm 3.8
+General Knowledge \& Reasoning,MMLU,Palm 7
+General Knowledge \& Reasoning,Big Bench Hard (BBH),Llama2
+General Knowledge \& Reasoning,Big Bench Hard (BBH),Orca
+General Knowledge \& Reasoning,Natural Questions,Llama2
+General Knowledge \& Reasoning,Natural Questions,Mistral
+General Knowledge \& Reasoning,Natural Questions,Gemini Nano-1
+General Knowledge \& Reasoning,Natural Questions,Gemini Nano-2
+General Knowledge \& Reasoning,Natural Questions,Palm 3.8
+General Knowledge \& Reasoning,Natural Questions,Palm 7
+General Knowledge \& Reasoning,TriviaQA,Llama2
+General Knowledge \& Reasoning,TriviaQA,Mistral
+General Knowledge \& Reasoning,TriviaQA,Palm 3.8
+General Knowledge \& Reasoning,TriviaQA,Palm 7
+General Knowledge \& Reasoning,PIQA,Tiny Llama
+General Knowledge \& Reasoning,BoolQ,Tiny Llama
+General Knowledge \& Reasoning,BoolQ,Gemini Nano-1
+General Knowledge \& Reasoning,BoolQ,Gemini Nano-2
+General Knowledge \& Reasoning,HellaSwag,Tiny Llama
+General Knowledge \& Reasoning,HellaSwag,Mistral
+General Knowledge \& Reasoning,OpenBookQA,Tiny Llama
+General Knowledge \& Reasoning,ARC,Tiny Llama
+General Knowledge \& Reasoning,ARC,Phi-1.5
+Math \& STEM,MATH,Llama2
+Math \& STEM,MATH,Mistral
+Math \& STEM,MATH,WizardMath 7B
+Math \& STEM,MATH,WizardMath 13B
+Math \& STEM,GSM8K,Llama2
+Math \& STEM,GSM8K,Mistral
+Math \& STEM,GSM8K,Phi-2
+Math \& STEM,GSM8K,WizardMath 7B
+Math \& STEM,GSM8K,WizardMath 13B
+Math \& STEM,GSM8K,TinyGSM
+Math \& STEM,SciBench,Gemini Nano-1
+Math \& STEM,SciBench,Gemini Nano-2
+Coding \& Programming,HumanEval,Llama2
+Coding \& Programming,HumanEval,Mistral
+Coding \& Programming,HumanEval,Phi-1
+Coding \& Programming,HumanEval,Code Llama
+Coding \& Programming,HumanEval,WizardCoder
+Coding \& Programming,MBPP,Mistral
+Coding \& Programming,MBPP,Phi-1
+Coding \& Programming,MBPP,Code Llama
+Coding \& Programming,DS-1000,WizardCoder
+Coding \& Programming,Multi-PL,Stable Code 3B
+Language Understanding \& Common Sense,WinoGrande,Mistral
+Language Understanding \& Common Sense,WinoGrande,Phi-1.5
+Language Understanding \& Common Sense,ARC-Challenge,Phi-1.5
+Language Understanding \& Common Sense,ARC-Easy,Phi-1.5
+Language Understanding \& Common Sense,SIQA,Phi-1.5
+Language Understanding \& Common Sense,LAMBADA,Palm 3.8
+Language Understanding \& Common Sense,LAMBADA,Palm 7
+Language Understanding \& Common Sense,StoryCloze,Palm 3.8
+Language Understanding \& Common Sense,StoryCloze,Palm 7
+Legal \& Professional,AGI Eval (legal tasks),Llama2
+Legal \& Professional,AGI Eval (legal tasks),Orca
+Legal \& Professional,AGI Eval (legal tasks),ChatLaw
+Factuality \& Retrieval,BoolQ,Tiny Llama
+Factuality \& Retrieval,BoolQ,Gemini Nano-1
+Factuality \& Retrieval,BoolQ,Gemini Nano-2
+Factuality \& Retrieval,Natural Questions,Llama2
+Factuality \& Retrieval,Natural Questions,Mistral
+Factuality \& Retrieval,Natural Questions,Gemini Nano-1
+Factuality \& Retrieval,Natural Questions,Gemini Nano-2
+Factuality \& Retrieval,Natural Questions,Palm 3.8
+Factuality \& Retrieval,Natural Questions,Palm 7
+Factuality \& Retrieval,TriviaQA,Llama2
+Factuality \& Retrieval,TriviaQA,Mistral
+Factuality \& Retrieval,TriviaQA,Palm 3.8
+Factuality \& Retrieval,TriviaQA,Palm 7
+Factuality \& Retrieval,Big Bench,Gemini Nano-1
+Factuality \& Retrieval,Big Bench,Gemini Nano-2

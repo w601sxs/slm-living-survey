@@ -11,7 +11,7 @@ A survey of small language models (about 1–9B parameters), updated **every qua
 
 | Edition | Released | arXiv | Changes |
 |---|---|---|---|
-| **Fall 2026 (2026.4)** | Dec 2026 | [v3](https://arxiv.org/abs/2501.05465v3) | Renamed "A Living Survey"; +144 references (2025–2026); new sections on RL for small reasoners, test-time scaling, System-1 decision models, on-device deployment; new figures: SLM Atlas, recipe matrix, distillation family tree, Punch Index, release timeline, effective size |
+| **Fall 2026 (2026.4)** | Dec 2026 | [v3](https://arxiv.org/abs/2501.05465v3) | Renamed "A Living Survey"; reorganized; all figures redrawn as vector graphics from data; +144 references (2025–2026); new sections on RL for small reasoners, test-time scaling, System-1 decision models, on-device deployment; new figures: SLM Atlas, recipe matrix, distillation family tree, Punch Index, release timeline, effective size |
 | 2026 edition | 14 May 2026 | [v2](https://arxiv.org/abs/2501.05465v2) | Major revision; 5 new co-authors |
 | Original | 3 Jan 2025 | [v1](https://arxiv.org/abs/2501.05465v1) | First release |
 

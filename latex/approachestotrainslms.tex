@@ -1,9 +1,9 @@
-\section{Approaches to Create SLMs}
+\section{Building SLMs: Training, Data and Compression}\label{sec:building}
 
 \input{fig_recipes}
 \NewIn{2026.4} Before turning to individual techniques, Figure~\ref{fig:recipes} summarizes which of them the technical reports of 14 recent small model families actually combine: synthetic data, explicit curation and distillation from a larger teacher form the common core, and families differ mainly in whether they add reinforcement learning, hybrid layers, pruning or fully open data.
 
-\subsection{Training Techniques}
+\subsection{Training Techniques}\label{sec:training}
 
 In this section, we firstly review different innovative methodologies involved in training SLMs including knowledge distillation, instruction tuning, Chain-Of-Thought (CoT) etc, demonstrating efficacy in training smaller parameter models. Then, we focus on recent trend representing a significant shift in how SLMs are structured and optimized for performance and efficiency. We discuss about blending ensemble SLMs and novel way of combining smaller models in mixture of experts (MoE) models later in this section.
 
@@ -69,7 +69,7 @@ A noticeable trend is employing a combination of smaller models collaboratively 
 
 
 \NewIn{2026.4} SmallThinker \cite{song2025smallthinker} designs MoE models for local deployment from the start rather than compressing a cloud model: SmallThinker-4B-A0.6B combines fine-grained experts with sparse feed-forward layers, a pre-attention router that prefetches experts from storage while attention is computed, and a hybrid of NoPE and RoPE sparse attention to reduce KV-cache memory.
-\subsection{Data strategies to train SLMs}
+\subsection{Data strategies to train SLMs}\label{sec:data}
 
 In addition to novel training techniques, we explore data creation strategy and their effective usage in training small language models. 
 
@@ -92,7 +92,7 @@ the FreeLaw Project, Stack Exchange, the US Patent etc is used to train SLMs lik
 \NewIn{2026.4} Data mixture selection over web corpora has also become an optimization problem in its own right. Nemotron-CLIMB \cite{diao2025climb} clusters web-scale data semantically and iteratively searches mixture weights using small proxy models and a performance predictor, releasing ClimbLab (1.2T tokens) and ClimbMix (400B tokens); a 1B model trained on 400B tokens of the optimized mixture exceeds Llama-3.2-1B by 2.0\%, and domain-targeted mixtures add a further 5\%.
 
 \subsubsection{\textbf{Data Curation for Small-Model Pretraining:}}\label{sec:data-curation} \NewIn{2026.4} Careful curation appears to substitute for raw token count at small scale. MobileLLM-R1 \cite{zhao2025mobilellmr1} shows that strong reasoning can emerge in sub-billion models trained on about 2T tokens of curated open data (4.2T tokens after resampling), using 11.7\% of the pretraining tokens of Qwen3; the 950M model reaches 15.5 on AIME (vs. 0.6 for OLMo-2-1.48B and 0.3 for SmolLM2-1.7B) and matches or exceeds Qwen3-0.6B. Edu-QuRating \cite{garrod2026eduqurating} distills LLM pairwise judgments on educational rubrics into multi-dimensional quality raters (0.917 agreement with GPT-4.1-mini), scores 322.25M documents, and uses the raters both to filter pretraining data and as reward terms in GRPO, improving over the FineWeb-Edu baseline on nine benchmarks.
-\subsection{Post-Training Optimizations for SLM Development}
+\subsection{Post-Training Optimizations for SLM Development}\label{sec:compression}
 
  This subsection delves into post-training optimizations and pivotal techniques like quantization in creating small yet effective language models. We provide an overview of  post-training optimizations which have emerged as effective strategies for reducing model size while preserving or even improving their performance.
 
@@ -113,8 +113,3 @@ Model pruning is a critical technique for reducing the size of language models, 
 
 
 \NewIn{2026.4} Pruning is increasingly interleaved with training rather than applied once afterwards. Adapt-Pruner \cite{pan2025adaptpruner} removes about 5\% of neurons at a time with layer-wise adaptive sparsity, improves over LLM-Pruner, FLAP and SliceGPT by 1 to 7\%, recovers MobileLLM-125M to the MMLU level of MobileLLM-600M with 200$\times$ fewer tokens, and produces a 1B model that surpasses Llama-3.2-1B. At larger scale, Nemotron Nano 2 \cite{nvidia2025nemotronnano2} pretrains a 12B hybrid Mamba-Transformer on 20T tokens in FP8 and compresses it to 9B with the Minitron prune-and-distill recipe so that 128k-token inference fits on a single A10G GPU, reporting up to 6$\times$ higher throughput than Qwen3-8B (8k input, 16k output) at comparable or better accuracy.
-
-\subsection{Test-Time Scaling for SLMs}
-\label{sec:tts}
-
-\NewIn{2026.4} Spending more compute at inference (repeated sampling, search guided by process reward models, or longer reasoning) is a way to trade latency for capability that is particularly attractive for small models, since each sample is cheap. Liu et al. \cite{liu2025can1b} analyze compute-optimal test-time scaling across policy models from 0.5B to 405B, process reward models and problem difficulty, and show that with the right strategy a 1B model surpasses a 405B model on MATH-500, a 0.5B model surpasses GPT-4o, and a 7B model surpasses o1 and DeepSeek-R1 on MATH-500 and AIME24. However, FLOP-based analyses understate the cost of long generations: the Kinetics scaling law \cite{sadhukhan2025kinetics} adds memory-access cost and concludes, for models from 0.6B to 32B, that the advantage of small models under test-time scaling has been overestimated and that sparse attention is needed to recover it (more than 60 points on AIME in low-cost regimes). At the level of training decisions, Train-to-Test scaling laws \cite{roberts2026t2scaling} jointly optimize model size, training tokens and the number of inference samples, and find that accounting for repeated sampling shifts the optimum toward heavily overtrained, smaller models. Together, these results suggest that test-time scaling strengthens the case for SLMs when inference is memory-efficient, and that effective-size comparisons (Section~\ref{sec:effective-size}) should report the inference budget alongside model size.

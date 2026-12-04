@@ -1,0 +1,25 @@
+% Replaces the 2026 edition's domain heatmap (fig:heatmap): the scores are on different benchmarks, so a table reads better.
+\begin{table}[t]
+\centering
+\small
+\caption{Reported results of domain-specific SLMs. Rows without a citation are the models of the 2026 edition (sources in the text); rows marked \NewIn{2026.4} are new in this edition, and most of them report gains over a base model rather than absolute scores.}
+\label{tab:domain}
+\begin{tabular}{@{}llrp{7.6cm}@{}}
+\toprule
+Domain & Model & Size (B) & Reported result \\
+\midrule
+Medical & Meerkat-7B & 7 & MedQA 77.1, PubMedQA 73.9, OpenMed average 64.5 \\
+ & Medical LLM 7B & 7 & MedQA 71.5, PubMedQA 78.3, OpenMed average 72.0 \\
+ & MedGemma \cite{sellergren2025medgemma}\NewIn{2026.4} & 4 & +2.6 to 10\% over the base model on out-of-distribution medical multimodal QA; +15.5 to 18.1\% on chest X-ray finding classification \\
+ & MedGemma 1.5 \cite{sellergren2026medgemma15}\NewIn{2026.4} & 4 & +5\% MedQA and +22\% EHRQA over MedGemma 1 4B \\
+ & MedPsy-4B \cite{vitabile2026medpsy}\NewIn{2026.4} & 4 & +19.34 points over MedGemma-1.5-4B on seven closed-ended medical benchmarks; matches MedGemma-27B \\
+\addlinespace[2pt]
+Finance & FinBloom 7B & 7 & FinBench 84.0 \\
+Telecom & TelcoLM & 7 & TelcoBench 80.0 \\
+Mining & MiningGPT \cite{fernando2024mininggpt} & 7 & MiningQA 74.0; +14\% domain-knowledge score over Mistral-7B-Instruct \\
+Legal & LexLM-7B & 7 & LegalBench QA 73.2, ContractNLI 71.0 \\
+Science & SciPhi-2 & 5.6 & ARC-Challenge 89.1, MMLU-STEM 84.6 \\
+Security & Foundation-Sec-8B \cite{kassianik2025foundationsec}\NewIn{2026.4} & 8 & Matches Llama 3.1 70B on some cybersecurity tasks \\
+\bottomrule
+\end{tabular}
+\end{table}

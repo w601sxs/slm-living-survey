@@ -1078,848 +1078,848 @@
   "new": true
  },
  "wang2020minilm": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Training Techniques > \\textbf{Imitation Learning (IL):}",
   "year": 2020,
   "date": null,
   "new": false
  },
  "mukherjee2020xtremedistil": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Training Techniques > \\textbf{Imitation Learning (IL):}",
   "year": 2020,
   "date": null,
   "new": false
  },
  "arXiv:2306.02707": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Training Techniques > \\textbf{Progressive Learning:}",
   "year": 2023,
   "date": null,
   "new": false
  },
  "arXiv:2306.05539": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Training Techniques > \\textbf{Explanation Tuning:}",
   "year": 2023,
   "date": null,
   "new": false
  },
  "hinton2015distilling": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Training Techniques > \\textbf{Knowledge distillation (KD):}",
   "year": 2015,
   "date": null,
   "new": false
  },
  "Gou_2021": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Training Techniques > \\textbf{Knowledge distillation (KD):}",
   "year": 2021,
   "date": null,
   "new": false
  },
  "Zhang2023": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Training Techniques > \\textbf{Knowledge distillation (KD):}",
   "year": 2023,
   "date": null,
   "new": false
  },
  "wang2023improved": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Training Techniques > \\textbf{Knowledge distillation (KD):}",
   "year": 2022,
   "date": null,
   "new": false
  },
  "li2023symbolic": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Training Techniques > \\textbf{Knowledge distillation (KD):}",
   "year": 2023,
   "date": null,
   "new": false
  },
  "hsieh2023distilling": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Training Techniques > \\textbf{Knowledge distillation (KD):}",
   "year": 2023,
   "date": null,
   "new": false
  },
  "west2023novacomet": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Training Techniques > \\textbf{Knowledge distillation (KD):}",
   "year": 2023,
   "date": null,
   "new": false
  },
  "busbridge2025distillscaling": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Training Techniques > \\textbf{Knowledge distillation (KD):}",
   "year": 2025,
   "date": "2025-02",
   "new": true
  },
  "lu2026strongteacher": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Training Techniques > \\textbf{Knowledge distillation (KD):}",
   "year": 2026,
   "date": "2026-05",
   "new": true
  },
  "krishnakumar2025wheretobegin": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Training Techniques > \\textbf{Knowledge distillation (KD):}",
   "year": 2025,
   "date": "2025-10",
   "new": true
  },
  "kang2025agentdistill": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Training Techniques > \\textbf{Reasoning Distillation:}",
   "year": 2025,
   "date": "2025-05",
   "new": true
  },
  "wang2023scott": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Training Techniques > \\textbf{Chain-of-Thought Knowledge Distillation:}",
   "year": 2023,
   "date": null,
   "new": false
  },
  "li2025smallstruggle": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Training Techniques > \\textbf{Chain-of-Thought Knowledge Distillation:}",
   "year": 2025,
   "date": "2025-02",
   "new": true
  },
  "guha2025openthoughts": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Training Techniques > \\textbf{Long Chain-of-Thought Distillation:}",
   "year": 2025,
   "date": "2025-06",
   "new": true
  },
  "zhao2026opsd": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Training Techniques > \\textbf{On-Policy Distillation:}",
   "year": 2026,
   "date": "2026-01",
   "new": true
  },
  "ko2026reopold": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Training Techniques > \\textbf{On-Policy Distillation:}",
   "year": 2026,
   "date": "2026-03",
   "new": true
  },
  "zhong2026sod": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Training Techniques > \\textbf{On-Policy Distillation:}",
   "year": 2026,
   "date": "2026-05",
   "new": true
  },
  "dang2025rlsmall": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Reinforcement Learning for Small Reasoners",
   "year": 2025,
   "date": "2025-03",
   "new": true
  },
  "wang2025tina": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Reinforcement Learning for Small Reasoners",
   "year": 2025,
   "date": "2025-04",
   "new": true
  },
  "khan2026plasticity": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Reinforcement Learning for Small Reasoners",
   "year": 2026,
   "date": "2026-01",
   "new": true
  },
  "zeng2025simplerlzoo": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Reinforcement Learning for Small Reasoners",
   "year": 2025,
   "date": "2025-03",
   "new": true
  },
  "yue2025rlbeyondbase": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Reinforcement Learning for Small Reasoners",
   "year": 2025,
   "date": "2025-04",
   "new": true
  },
  "shao2025spurious": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Reinforcement Learning for Small Reasoners",
   "year": 2025,
   "date": "2025-06",
   "new": true
  },
  "chen2025acereason": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Reinforcement Learning for Small Reasoners",
   "year": 2025,
   "date": "2025-05",
   "new": true
  },
  "arXiv:2401.02994": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Modularized Training Techniques > \\textbf{Blended Ensembles:}",
   "year": 2024,
   "date": null,
   "new": false
  },
  "arXiv:2310.06825": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Modularized Training Techniques > \\textbf{Mixture of experts (MoE)}",
   "year": 2023,
   "date": null,
   "new": false
  },
  "arXiv:2312.09241": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Data strategies to train SLMs > \\textbf{LLM Generated Synthetic Datasets:}",
   "year": 2023,
   "date": null,
   "new": false
  },
  "maini2025beyondweb": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Data strategies to train SLMs > \\textbf{LLM Generated Synthetic Datasets:}",
   "year": 2025,
   "date": "2025-08",
   "new": true
  },
  "gao2020pile": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Data strategies to train SLMs > \\textbf{Common Crawl Internet Datasets:}",
   "year": 2020,
   "date": null,
   "new": false
  },
  "arXiv:2304.03208": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Data strategies to train SLMs > \\textbf{Common Crawl Internet Datasets:}",
   "year": 2023,
   "date": null,
   "new": false
  },
  "diao2025climb": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Data strategies to train SLMs > \\textbf{Common Crawl Internet Datasets:}",
   "year": 2025,
   "date": "2025-04",
   "new": true
  },
  "garrod2026eduqurating": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Data strategies to train SLMs > \\textbf{Data Curation for Small-Model Pretraining:}",
   "year": 2026,
   "date": "2026-09",
   "new": true
  },
  "xiao2023smoothquant": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Post-Training Optimizations for SLM Development > \\textbf{Quantization:}",
   "year": 2023,
   "date": null,
   "new": false
  },
  "frantar2023gptq": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Post-Training Optimizations for SLM Development > \\textbf{Quantization:}",
   "year": 2023,
   "date": null,
   "new": false
  },
  "lin2023awq": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Post-Training Optimizations for SLM Development > \\textbf{Quantization:}",
   "year": 2024,
   "date": null,
   "new": false
  },
  "ma2025bitnet2b4t": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Post-Training Optimizations for SLM Development > \\textbf{Quantization:}",
   "year": 2025,
   "date": "2025-04",
   "new": true
  },
  "wu2025bitdistill": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Post-Training Optimizations for SLM Development > \\textbf{Quantization:}",
   "year": 2025,
   "date": "2025-10",
   "new": true
  },
  "liu2025paretoq": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Post-Training Optimizations for SLM Development > \\textbf{Quantization:}",
   "year": 2025,
   "date": "2025-02",
   "new": true
  },
  "zhang2026edgerazor": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Post-Training Optimizations for SLM Development > \\textbf{Quantization:}",
   "year": 2026,
   "date": "2026-04",
   "new": true
  },
  "liu2025quanthurts": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Post-Training Optimizations for SLM Development > \\textbf{Quantization:}",
   "year": 2025,
   "date": "2025-04",
   "new": true
  },
  "10248433": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Post-Training Optimizations for SLM Development > \\textbf{Model Pruning:}",
   "year": 2023,
   "date": null,
   "new": false
  },
  "xia2023sheared": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Post-Training Optimizations for SLM Development > \\textbf{Model Pruning:}",
   "year": 2024,
   "date": null,
   "new": false
  },
  "pan2025adaptpruner": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "Building SLMs: Training, Data and Compression",
   "sub": "Post-Training Optimizations for SLM Development > \\textbf{Model Pruning:}",
   "year": 2025,
   "date": "2025-02",
   "new": true
  },
  "liu2025can1b": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "Test-Time Scaling for SLMs",
   "year": 2025,
   "date": "2025-02",
   "new": true
  },
  "sadhukhan2025kinetics": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "Test-Time Scaling for SLMs",
   "year": 2025,
   "date": "2025-06",
   "new": true
  },
  "roberts2026t2scaling": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "Test-Time Scaling for SLMs",
   "year": 2026,
   "date": "2026-04",
   "new": true
  },
  "draftm": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs as Draft models",
   "year": 2024,
   "date": null,
   "new": false
  },
  "leviathan2023fast": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs as Draft models",
   "year": 2023,
   "date": null,
   "new": false
  },
  "spec1": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs as Draft models",
   "year": 2023,
   "date": null,
   "new": false
  },
  "spec2": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs as Draft models",
   "year": 2023,
   "date": null,
   "new": false
  },
  "spec3": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs as Draft models",
   "year": 2023,
   "date": null,
   "new": false
  },
  "spec4": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs as Draft models",
   "year": 2023,
   "date": null,
   "new": false
  },
  "spec5": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs as Draft models",
   "year": 2024,
   "date": null,
   "new": false
  },
  "spec6": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs as Draft models",
   "year": 2024,
   "date": null,
   "new": false
  },
  "spec7": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs as Draft models",
   "year": 2024,
   "date": null,
   "new": false
  },
  "specsurvey": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs as Draft models",
   "year": 2024,
   "date": null,
   "new": false
  },
  "li2025eagle3": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs as Draft models",
   "year": 2025,
   "date": "2025-03",
   "new": true
  },
  "li2026specforge": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs as Draft models",
   "year": 2026,
   "date": "2026-03",
   "new": true
  },
  "timor2025heterovocab": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs as Draft models",
   "year": 2025,
   "date": "2025-01",
   "new": true
  },
  "bachmann2025judge": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs as Draft models",
   "year": 2025,
   "date": "2025-01",
   "new": true
  },
  "pan2025specreason": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs as Draft models",
   "year": 2025,
   "date": "2025-04",
   "new": true
  },
  "wang2025scot": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs as Draft models",
   "year": 2025,
   "date": "2025-04",
   "new": true
  },
  "liu2026confspec": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs as Draft models",
   "year": 2026,
   "date": "2026-01",
   "new": true
  },
  "li2026cospec": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs as Draft models",
   "year": 2026,
   "date": "2026-05",
   "new": true
  },
  "arXiv:2404.14219": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs for agentic workflows",
   "year": 2024,
   "date": null,
   "new": false
  },
  "zhang2024xlam": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs for agentic workflows",
   "year": 2025,
   "date": null,
   "new": false
  },
  "hu2021lora": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs for agentic workflows",
   "year": 2022,
   "date": null,
   "new": false
  },
  "song2024powerinfer": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs for agentic workflows",
   "year": 2024,
   "date": null,
   "new": false
  },
  "schick2023toolformer": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs for agentic workflows",
   "year": 2023,
   "date": null,
   "new": false
  },
  "zhou2022least": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs for agentic workflows",
   "year": 2023,
   "date": null,
   "new": false
  },
  "jungherr2023artificial": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs for agentic workflows",
   "year": 2023,
   "date": null,
   "new": false
  },
  "belcak2025slmagentic": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs for agentic workflows",
   "year": 2025,
   "date": "2025-06",
   "new": true
  },
  "zhang2025toolN1": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs for agentic workflows",
   "year": 2025,
   "date": "2025-04",
   "new": true
  },
  "choi2026had": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs for agentic workflows",
   "year": 2026,
   "date": "2026-10",
   "new": true
  },
  "haque2025tinyllm": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs for agentic workflows",
   "year": 2025,
   "date": "2025-11",
   "new": true
  },
  "srivastava2026effgen": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs for agentic workflows",
   "year": 2026,
   "date": "2026-01",
   "new": true
  },
  "zywot2026smallagents": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs for agentic workflows",
   "year": 2026,
   "date": "2026-01",
   "new": true
  },
  "tran2025archrouter": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs for agentic workflows",
   "year": 2025,
   "date": "2025-06",
   "new": true
  },
  "shen2025sater": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs for agentic workflows",
   "year": 2025,
   "date": "2025-10",
   "new": true
  },
  "agarwal2026switchcraft": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs for agentic workflows",
   "year": 2026,
   "date": "2026-05",
   "new": true
  },
  "paul2026agentrouter": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs for agentic workflows",
   "year": 2026,
   "date": "2026-09",
   "new": true
  },
  "skurikhin2026tokenomics": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs for agentic workflows",
   "year": 2026,
   "date": "2026-10",
   "new": true
  },
  "sharma2025slmagentsurvey": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "SLMs for agentic workflows",
   "year": 2025,
   "date": "2025-10",
   "new": true
  },
  "almeida2026jev": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "System-1 Decision Models",
   "year": 2026,
   "date": "2026-09",
   "new": true
  },
  "deusser2026evaluating": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "System-1 Decision Models",
   "year": 2026,
   "date": "2026-09",
   "new": true
  },
  "subramanian2026jev": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "System-1 Decision Models",
   "year": 2026,
   "date": "2026-10",
   "new": true
  },
  "li2026jevjudge": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "System-1 Decision Models",
   "year": 2026,
   "date": "2026-09",
   "new": true
  },
  "li2026thinking": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "System-1 Decision Models",
   "year": 2026,
   "date": "2026-11",
   "new": true
  },
  "li2026llmasjev": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "System-1 Decision Models",
   "year": 2026,
   "date": "2026-10",
   "new": true
  },
  "chen2026system1arena": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "System-1 Decision Models",
   "year": 2026,
   "date": "2026-10",
   "new": true
  },
  "li2026fast": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "System-1 Decision Models",
   "year": 2026,
   "date": "2026-10",
   "new": true
  },
  "lukassen2026cheap": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "System-1 Decision Models",
   "year": 2026,
   "date": "2026-10",
   "new": true
  },
  "laddha2026slmjury": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "System-1 Decision Models",
   "year": 2026,
   "date": "2026-06",
   "new": true
  },
  "roitman2026hitchhiker": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "System-1 Decision Models",
   "year": 2026,
   "date": "2026-10",
   "new": true
  },
  "wu2026student": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "System-1 Decision Models",
   "year": 2026,
   "date": "2026-10",
   "new": true
  },
  "apple2025afm": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "On-Device Deployment of SLMs",
   "year": 2025,
   "date": "2025-07",
   "new": true
  },
  "huber2025mobilellmpro": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "On-Device Deployment of SLMs",
   "year": 2025,
   "date": "2025-11",
   "new": true
  },
  "huang2026mobilellmflash": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "On-Device Deployment of SLMs",
   "year": 2026,
   "date": "2026-03",
   "new": true
  },
  "zhao2026mobilellmr2": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "On-Device Deployment of SLMs",
   "year": 2026,
   "date": "2026-11",
   "new": true
  },
  "google2025gemma3n": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "On-Device Deployment of SLMs",
   "year": 2025,
   "date": "2025-06",
   "new": true
  },
  "tummalapalli2026edge": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "On-Device Deployment of SLMs",
   "year": 2026,
   "date": "2026-03",
   "new": true
  },
  "li2026npunotfaster": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "On-Device Deployment of SLMs",
   "year": 2026,
   "date": "2026-05",
   "new": true
  },
  "cai2026npuready": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "On-Device Deployment of SLMs",
   "year": 2026,
   "date": "2026-07",
   "new": true
  },
  "hao2025npututs": {
-  "sec": "Approaches to Create SLMs",
+  "sec": "SLMs at Inference Time and in Systems",
   "sub": "On-Device Deployment of SLMs",
   "year": 2025,
   "date": "2025-09",
   "new": true
  },
  "sainz2023contamination": {
-  "sec": "Discussion",
+  "sec": "Evaluation and Effective Size",
   "sub": "Caveats on Benchmark Comparisons",
   "year": 2023,
   "date": null,
   "new": false
  },
  "schaeffer2023mirage": {
-  "sec": "Discussion",
+  "sec": "Evaluation and Effective Size",
   "sub": "Caveats on Benchmark Comparisons",
   "year": 2023,
   "date": null,
   "new": false
  },
  "mirzadeh2024gsmsymbolic": {
-  "sec": "Discussion",
+  "sec": "Evaluation and Effective Size",
   "sub": "Caveats on Benchmark Comparisons",
   "year": 2025,
   "date": null,
   "new": false
  },
  "wu2025contamination": {
-  "sec": "Discussion",
+  "sec": "Evaluation and Effective Size",
   "sub": "Caveats on Benchmark Comparisons",
   "year": 2025,
   "date": "2025-07",
   "new": true
  },
  "hochlehnert2025sober": {
-  "sec": "Discussion",
+  "sec": "Evaluation and Effective Size",
   "sub": "Caveats on Benchmark Comparisons",
   "year": 2025,
   "date": "2025-04",
   "new": true
  },
  "balunovic2025matharena": {
-  "sec": "Discussion",
+  "sec": "Evaluation and Effective Size",
   "sub": "Caveats on Benchmark Comparisons",
   "year": 2025,
   "date": "2025-05",
   "new": true
  },
  "kocyigit2026postcontam": {
-  "sec": "Discussion",
+  "sec": "Evaluation and Effective Size",
   "sub": "Caveats on Benchmark Comparisons",
   "year": 2026,
   "date": "2026-01",
   "new": true
  },
  "spiesberger2026soft": {
-  "sec": "Discussion",
+  "sec": "Evaluation and Effective Size",
   "sub": "Caveats on Benchmark Comparisons",
   "year": 2026,
   "date": "2026-02",
   "new": true
  },
  "sardana2023beyond": {
-  "sec": "Discussion",
+  "sec": "Evaluation and Effective Size",
   "sub": "Effective Size Analysis",
   "year": 2024,
   "date": null,
   "new": false
  },
  "pmlr-v119-kurtz20a": {
-  "sec": "Discussion",
+  "sec": "Evaluation and Effective Size",
   "sub": "Effective Size Analysis",
   "year": 2020,
   "date": null,
   "new": false
  },
  "xiao2025densing": {
-  "sec": "Discussion",
+  "sec": "Evaluation and Effective Size",
   "sub": "Effective Size Analysis",
   "year": 2025,
   "date": "2024-12",
   "new": true
  },
  "li2026ikp": {
-  "sec": "Discussion",
+  "sec": "Evaluation and Effective Size",
   "sub": "Effective Size Analysis",
   "year": 2026,
   "date": "2026-04",
   "new": true
  },
  "olmo2024": {
-  "sec": "Discussion",
-  "sub": "Limitations of This Survey and Open Challenges",
+  "sec": "Limitations and Open Challenges",
+  "sub": "",
   "year": 2026,
   "date": null,
   "new": false

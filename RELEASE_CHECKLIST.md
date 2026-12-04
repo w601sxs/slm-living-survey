@@ -19,7 +19,7 @@
 - [ ] Add new references to `latex/bib.tex` as `\bibitem` entries (there is no .bib file or BibTeX step).
 - [ ] `scripts/bump_edition.sh YYYY.Q`
 - [ ] Add a row to `latex/changelog.tex` and to the Editions table in `README.md`; update the README badge.
-- [ ] Regenerate the data figures after the text is final: `python3 scripts/punch_index.py`, `python3 scripts/atlas.py`, `python3 scripts/lineage_recipes.py` (Atlas, Punch Index, recipe matrix, family tree). Add new effective-size claims to `punch_index.py` and new lineage/recipe facts, with sources, to `papers/sweeps/<edition>/lineage_recipes.json`.
+- [ ] Regenerate the data figures after the text is final: `python3 scripts/punch_index.py`, `python3 scripts/atlas.py`, `python3 scripts/lineage_recipes.py`, `python3 scripts/leaderboard_fig.py`, `python3 scripts/eval_matrix.py` (Atlas, Punch Index, recipe matrix, family tree, leaderboard, benchmark matrix). Add new effective-size claims to `punch_index.py` and new lineage/recipe facts, with sources, to `papers/sweeps/<edition>/lineage_recipes.json`.
 - [ ] Build locally (`cd latex && tectonic main_paper.tex`, or pdflatex) and check page 1 shows the new edition in the date line and footnote.
 
 ## Release day

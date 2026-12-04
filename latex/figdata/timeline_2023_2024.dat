@@ -1,0 +1,19 @@
+# SLM releases covered by the 2026 edition, Jun 2023 - Sep 2024 (redrawn from the 2026 edition's launch timeline).
+# x = months since Jan 2023 (month of the technical report or release). lane: row in fig_timeline2024.tex.
+x lane anchor label
+5 4 west {phi-1}
+8 4 west {phi-1.5}
+11 4 west {phi-2}
+10 4 south {Orca 2}
+6 0 west {Llama 2}
+15 0 west {Llama 3}
+18 0 west {Llama 3.1}
+20 0 west {Llama 3.2}
+8 1 west {Mistral 7B v0.1}
+16 1 west {Mistral 7B v0.3}
+13 2 west {Qwen1.5}
+17 2 west {Qwen2}
+20 2 south {Qwen2.5}
+13 3 west {Gemma}
+16 3 south {CodeGemma 1.1}
+17 3 west {Gemma 2}
