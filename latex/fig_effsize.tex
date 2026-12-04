@@ -1,0 +1,46 @@
+% Effective size: small-model size vs. the size of the larger model it matches or exceeds.
+% Data: figdata/effsize_v2.dat (claims in the 2026 edition) and figdata/effsize_2026_4.dat (this edition).
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[
+  width=\linewidth, height=8.6cm,
+  xmin=0.04, xmax=80, ymin=1, ymax=2000,
+  xlabel={Small model size (B parameters)}, ylabel={Size of the model it matches (B)},
+  label style={font=\footnotesize, text=slmtext}, tick label style={font=\footnotesize, text=slmtext},
+  log ticks with fixed point,
+  xtick={0.1,1,10}, ytick={1,10,100,1000},
+  grid=major, major grid style={draw=slmgrid, line width=0.3pt},
+  axis line style={draw=slmgrid}, tick style={draw=slmgrid},
+  legend style={at={(0.99,0.02)}, anchor=south east, font=\scriptsize, draw=slmgrid, fill=white},
+  legend cell align=left, clip=false,
+]
+% reference lines y = k x
+\addplot[domain=1:80, samples=2, draw=slmtext!45, dashed, line width=0.4pt, forget plot] {x};
+\addplot[domain=0.1:80, samples=2, draw=slmtext!45, dotted, line width=0.5pt, forget plot] {10*x};
+\addplot[domain=0.04:20, samples=2, draw=slmtext!45, dotted, line width=0.5pt, forget plot] {100*x};
+\node[font=\scriptsize, text=slmtext, anchor=south west, rotate=31] at (axis cs:45,45) {$1\times$};
+\node[font=\scriptsize, text=slmtext, anchor=south west, rotate=31] at (axis cs:45,450) {$10\times$};
+\node[font=\scriptsize, text=slmtext, anchor=south west, rotate=31] at (axis cs:12,1200) {$100\times$};
+\addplot[only marks, mark=*, mark size=1.8pt, draw=white, line width=0.3pt, fill=slmtext!40]
+  table[x=size, y=equiv]{figdata/effsize_v2.dat};
+\addlegendentry{2026 edition claims (2023--2024 models)}
+\pgfplotsset{effnew/.style={only marks, mark size=2.6pt, draw=white, line width=0.4pt,
+  nodes near coords, point meta=explicit symbolic,
+  visualization depends on={value \thisrow{anchor} \as \lanchor},
+  every node near coord/.append style={font=\scriptsize, text=slmtext, anchor=\lanchor, inner sep=1.5pt, fill=white, fill opacity=0.85, text opacity=1}}}
+\addplot[effnew, mark=*, fill=slmblue, restrict expr to domain={\thisrow{ref}}{1:1}]
+  table[x=size, y=equiv, meta=label]{figdata/effsize_2026_4.dat};
+\addlegendentry{2025--2026, vs. dense model}
+\addplot[effnew, mark=triangle*, mark size=3.1pt, fill=slmorange, restrict expr to domain={\thisrow{ref}}{2:2}]
+  table[x=size, y=equiv, meta=label]{figdata/effsize_2026_4.dat};
+\addlegendentry{2025--2026, vs. MoE (total params)}
+\addplot[effnew, mark=diamond*, mark size=3.1pt, fill=slmyellow, restrict expr to domain={\thisrow{ref}}{3:3}]
+  table[x=size, y=equiv, meta=label]{figdata/effsize_2026_4.dat};
+\addlegendentry{with test-time scaling}
+\node[font=\scriptsize, text=slmtext, anchor=west, align=left, inner sep=1pt, fill=white, fill opacity=0.9, text opacity=1] at (axis cs:10.5,58) {GLM-4.1V-9B, MiniCPM-V 4.5,\\Tower+ 9B, Foundation-Sec-8B};
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{\NewIn{2026.4} Effective size of SLMs: each point is a reported claim that a model of the size on the x-axis matches or exceeds a model of the size on the y-axis on at least one benchmark (Table~\ref{tab:model-specs-2026}). Gray points are the claims collected in the 2026 edition (Table~\ref{tab:model-specs}). Triangles compare against MoE models by total parameters, which overstates the gap in active compute; claims are benchmark-specific and subject to the caveats in Section~\ref{sec:caveats}.}
+\label{fig:effsize2026}
+\end{figure}

@@ -1,0 +1,27 @@
+% Effective-size claims added in edition 2026.4. Keep in sync with figdata/effsize_2026_4.dat.
+\begin{table*}[t]
+\caption{\NewIn{2026.4} Equivalent model sizes for SLMs released in 2025 and 2026, based on reported results. ``MoE'' marks reference models whose size is given as total parameters.}
+\label{tab:model-specs-2026}
+\centering
+\small
+\begin{tabular}{|p{3.3cm}|p{0.9cm}|p{5.6cm}|p{1.5cm}|p{3.6cm}|}
+\hline
+\textbf{Model} & \textbf{Size (B)} & \textbf{Performance claim} & \textbf{Equivalent size (B)} & \textbf{Eval datasets} \\ \hline
+Qwen3.5-9B \cite{qwen2026qwen35} & 9 & Exceeds GPT-OSS-120B (81.7 vs. 80.1 GPQA Diamond; 82.5 vs. 80.8 MMLU-Pro) & 117 (MoE) & GPQA Diamond, MMLU-Pro, IFEval, LongBench v2 \\ \hline
+Qwen3.5-4B \cite{qwen2026qwen35} & 4 & Exceeds Qwen3-Next-80B-A3B-Thinking on TAU2-Bench (79.9 vs. 57.4) & 80 (MoE) & TAU2-Bench, IFEval \\ \hline
+Qwen3-4B-Thinking-2507\footnote{https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507} & 4 & Exceeds Qwen3-30B-A3B (thinking) on AIME25 (81.3 vs. 70.9) & 30.5 (MoE) & AIME25, TAU2-Airline, BFCL-v3 \\ \hline
+DeepSeek-R1-0528-Qwen3-8B\footnote{https://huggingface.co/deepseek-ai/DeepSeek-R1-0528} & 8 & Matches Qwen3-235B-A22B on AIME 2024 (86.0 vs. 85.7) & 235 (MoE) & AIME 2024, AIME 2025 \\ \hline
+R1-Distill-Qwen-7B \cite{deepseek2025r1} & 7 & Exceeds QwQ-32B-Preview (55.5 vs. 44.0 AIME 2024) & 32 & AIME 2024, MATH-500 \\ \hline
+Phi-4-mini-reasoning \cite{xu2025phi4minireasoning} & 3.8 & Exceeds R1-Distill-Llama-8B (94.6 vs. 86.9 MATH-500) & 8 & MATH-500, AIME \\ \hline
+VibeThinker-1.5B \cite{xu2025vibethinker} & 1.5 & Exceeds DeepSeek-R1 on AIME24 (80.3 vs. 79.8), AIME25 and HMMT25 & 671 (MoE) & AIME24, AIME25, HMMT25 \\ \hline
+Goedel-Prover-V2-8B \cite{lin2025goedelproverv2} & 8 & Exceeds DeepSeek-Prover-V2-671B (84.6\% pass@32) & 671 (MoE) & MiniF2F \\ \hline
+GLM-4.1V-9B-Thinking \cite{glmv2025glm41v} & 9 & Exceeds Qwen2.5-VL-72B on 29 of 42 benchmarks & 72 & 42 multimodal benchmarks \\ \hline
+MiniCPM-V 4.5 \cite{yu2025minicpmv45} & 8 & Exceeds Qwen2.5-VL-72B and GPT-4o-latest & 72 & OpenCompass \\ \hline
+SmolVLM-256M \cite{marafioti2025smolvlm} & 0.256 & Exceeds Idefics-80B & 80 & Multimodal benchmarks \\ \hline
+MedPsy-4B \cite{vitabile2026medpsy} & 4 & Matches MedGemma-27B & 27 & Seven closed-ended medical benchmarks \\ \hline
+Tower+ 9B \cite{rei2025towerplus} & 9 & Often exceeds Llama 3.3 70B on translation & 70 & WMT24++, IF-MT \\ \hline
+Falcon-H1-1.5B-Deep \cite{zuo2025falconh1} & 1.5 & Rivals leading 7B to 10B models & 7 & General benchmarks \\ \hline
+Foundation-Sec-8B \cite{kassianik2025foundationsec} & 8 & Matches Llama 3.1-70B on some security tasks & 70 & Cybersecurity benchmarks \\ \hline
+1B policy + TTS \cite{liu2025can1b} & 1 & Exceeds a 405B model with compute-optimal test-time scaling & 405 & MATH-500 \\ \hline
+\end{tabular}
+\end{table*}

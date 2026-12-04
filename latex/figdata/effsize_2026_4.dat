@@ -1,0 +1,19 @@
+# Effective-size claims added in edition 2026.4, params in billions (see Table tab:model-specs-2026 for sources).
+# ref: 1 = reference model is dense, 2 = reference is MoE (total parameters shown), 3 = small model uses test-time scaling.
+size equiv ref anchor label
+9 117 2 west {Qwen3.5-9B}
+4 80 2 east {Qwen3.5-4B}
+4 30.5 2 {south east} {Qwen3-4B-Thinking}
+8 235 2 west {R1-0528-Qwen3-8B}
+7 32 1 west {R1-Distill-Qwen-7B}
+3.8 8 1 west {Phi-4-mini-reasoning}
+1.5 671 2 south {VibeThinker-1.5B}
+8 671 2 {north west} {Goedel-Prover-V2-8B}
+9 72 1 west {}
+8 72 1 west {}
+0.256 80 1 west {SmolVLM-256M}
+4 27 1 {north east} {MedPsy-4B}
+9 70 1 west {}
+1.5 7 1 north {Falcon-H1-1.5B-Deep}
+8 70 1 west {}
+1 405 3 east {1B + TTS}
