@@ -1,0 +1,27 @@
+% Hybrid and non-attention token mixing in SLMs, 2024-2026. Facts from the sources cited in Section sec:agnostic.
+\begin{table}[t]
+\caption{\NewIn{2026.4} How hybrid SLMs mix tokens, from 2024 to 2026, dated as in Figure~\ref{fig:timeline2026}. The share of full-attention layers has fallen from all layers to between a quarter and a tenth, and the non-attention layers have moved from SSMs (Mamba-2) to linear attention (Gated DeltaNet) and short convolutions.}
+\label{tab:hybrid2026}
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Model & Date & Params (total / active) & Layer design \\
+\midrule
+Zamba \cite{glorioso2024zambacompact7bssm} & May 2024 & 7B & Mamba layers with a shared attention block \\
+Hymba \cite{dong2024hymba} & Nov 2024 & 1.5B & Attention and SSM heads in parallel in each layer \\
+Nemotron-H \cite{blakeman2025nemotronh} & Apr 2025 & 8B & Most attention layers replaced by Mamba-2 \\
+Falcon-H1 \cite{zuo2025falconh1} & Jul 2025 & 0.5B to 34B & Attention and Mamba-2 heads in parallel \\
+Phi-4-mini-flash \cite{ren2025sambay} & Jul 2025 & 3.8B & SambaY: SSM, GQA and gated memory units \\
+Nemotron Nano 2 \cite{nvidia2025nemotronnano2} & Aug 2025 & 9B & Mamba-2 with four attention layers \\
+Granite 4.0 H-Micro \cite{ibm2025granite4} & Oct 2025 & 3B & 36 Mamba-2 and 4 attention layers \\
+LFM2 \cite{amini2025lfm2} & Nov 2025 & small dense; 8B / 1.5B & Gated short convolutions and a few GQA blocks \\
+Nemotron 3 Nano \cite{nvidia2025nemotron3nano} & Dec 2025 & 31.6B / 3.2B & Mamba-2, attention and MoE layers \\
+Qwen3.5 (small) \cite{qwen2026qwen35} & Mar 2026 & 0.8B to 9B & 3 Gated DeltaNet : 1 gated attention \\
+Nemotron 3.5 Lightning \cite{nvidia2026nemotron35} & Oct 2026 & 30B / 3B & Mamba-2, attention and MoE layers \\
+LFM3 \cite{liquid2026lfm3} & Oct 2026 & 1.7B to 2.2B & 13 short conv., 5 sliding-window, 6 global of 24 \\
+Olmicro \cite{ai2026olmicro} & Nov 2026 & 0.275B to 2.7B & 80\% Gated DeltaNet, 20\% attention, no PE \\
+Qwen4-35B-A3B \cite{qwen2026qwen4} & Dec 2026 & 35B / 3B & 3 Gated DeltaNet : 1 sparse attention, MoE \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -356,6 +356,13 @@
   "date": "2026-07",
   "new": true
  },
+ "google2026gemma412b": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Gemini:}",
+  "year": 2026,
+  "date": "2026-06",
+  "new": true
+ },
  "benallal2025smollm2": {
   "sec": "Types of SLMs",
   "sub": "Task Agnostic SLMs > \\textbf{SmolLM2}",
@@ -375,6 +382,13 @@
   "sub": "Task Agnostic SLMs > \\textbf{IBM Granite}",
   "year": 2025,
   "date": "2025-10",
+  "new": true
+ },
+ "ibm2026granite42": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{IBM Granite}",
+  "year": 2026,
+  "date": "2026-08",
   "new": true
  },
  "deepseek2025r1": {
@@ -461,6 +475,34 @@
   "date": "2025-08",
   "new": true
  },
+ "nvidia2026nemotron35": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Hybrid State Space Models and Efficient Architectures:}",
+  "year": 2026,
+  "date": "2026-10",
+  "new": true
+ },
+ "liquid2026lfm3": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Hybrid State Space Models and Efficient Architectures:}",
+  "year": 2026,
+  "date": "2026-10",
+  "new": true
+ },
+ "ai2026olmicro": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Hybrid State Space Models and Efficient Architectures:}",
+  "year": 2026,
+  "date": "2026-11",
+  "new": true
+ },
+ "qwen2026qwen4": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Hybrid State Space Models and Efficient Architectures:}",
+  "year": 2026,
+  "date": "2026-12",
+  "new": true
+ },
  "olmo2025olmo2": {
   "sec": "Types of SLMs",
   "sub": "Task Agnostic SLMs > \\textbf{Fully Open Models:}",
@@ -517,6 +559,20 @@
   "date": "2025-07",
   "new": true
  },
+ "apple2026afm3": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{On-Device Model Families:}",
+  "year": 2026,
+  "date": "2026-06",
+  "new": true
+ },
+ "openbmb2026minicpm5": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{On-Device Model Families:}",
+  "year": 2026,
+  "date": "2026-09",
+  "new": true
+ },
  "nie2025llada": {
   "sec": "Types of SLMs",
   "sub": "Task Agnostic SLMs > \\textbf{Small Diffusion Language Models:}",
@@ -538,11 +594,25 @@
   "date": "2025-09",
   "new": true
  },
+ "google2026diffusiongemma": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Small Diffusion Language Models:}",
+  "year": 2026,
+  "date": "2026-07",
+  "new": true
+ },
  "openai2025gptoss": {
   "sec": "Types of SLMs",
   "sub": "Task Agnostic SLMs > \\textbf{Small-Active Mixture-of-Experts Models:}",
   "year": 2025,
   "date": "2025-08",
+  "new": true
+ },
+ "tml2026inkling2mini": {
+  "sec": "Types of SLMs",
+  "sub": "Task Agnostic SLMs > \\textbf{Small-Active Mixture-of-Experts Models:}",
+  "year": 2026,
+  "date": "2026-11",
   "new": true
  },
  "shridhar2023distilling": {

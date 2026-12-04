@@ -1,0 +1,122 @@
+[
+ {
+  "key": "tml2026inkling2mini",
+  "title": "Introducing Inkling 2 Mini",
+  "authors_bib": "Thinking Machines Lab",
+  "venue": "Thinking Machines Lab blog",
+  "year": 2026,
+  "date": "2026-11",
+  "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+  "verified_from": "https://thinkingmachines.ai/news/inkling-2-mini/",
+  "target_section": "agnostic",
+  "is_author": false
+ },
+ {
+  "key": "openbmb2026minicpm5",
+  "title": "MiniCPM5-2B and MiniCPM5-15B-A2.5B release notes",
+  "authors_bib": "OpenBMB",
+  "venue": "GitHub repository and release notes",
+  "year": 2026,
+  "date": "2026-09",
+  "url": "https://github.com/openbmb/MiniCPM",
+  "verified_from": "https://github.com/openbmb/MiniCPM",
+  "target_section": "agnostic",
+  "is_author": false
+ },
+ {
+  "key": "liquid2026lfm3",
+  "title": "Introducing LFM3: Every Modality for Specialized Intelligence",
+  "authors_bib": "Liquid AI",
+  "venue": "Liquid AI blog",
+  "year": 2026,
+  "date": "2026-10",
+  "url": "https://www.liquid.ai/blog/lfm3",
+  "verified_from": "https://www.liquid.ai/blog/lfm3",
+  "target_section": "agnostic",
+  "is_author": false
+ },
+ {
+  "key": "ai2026olmicro",
+  "title": "Introducing Olmicro: Small, Efficient Hybrid Models Built in the Open",
+  "authors_bib": "Ai2",
+  "venue": "Ai2 blog and technical report",
+  "year": 2026,
+  "date": "2026-11",
+  "url": "https://allenai.org/blog/olmicro",
+  "verified_from": "https://allenai.org/blog/olmicro",
+  "target_section": "agnostic",
+  "is_author": false
+ },
+ {
+  "key": "google2026diffusiongemma",
+  "title": "DiffusionGemma Technical Report",
+  "authors_bib": "DiffusionGemma Team: Ali Taïga, A., Assiene, J., Calandriello, D., Chaabouni, R., Gante, J., von Glehn, T., et al.",
+  "venue": "arXiv preprint arXiv:2608.00146",
+  "year": 2026,
+  "date": "2026-07",
+  "url": "https://arxiv.org/abs/2608.00146",
+  "verified_from": "https://arxiv.org/abs/2608.00146",
+  "target_section": "agnostic",
+  "is_author": false
+ },
+ {
+  "key": "apple2026afm3",
+  "title": "Introducing the Third Generation of Apple's Foundation Models",
+  "authors_bib": "Apple",
+  "venue": "Apple Machine Learning Research blog",
+  "year": 2026,
+  "date": "2026-06",
+  "url": "https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models",
+  "verified_from": "https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models",
+  "target_section": "agnostic",
+  "is_author": false
+ },
+ {
+  "key": "nvidia2026nemotron35",
+  "title": "Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI",
+  "authors_bib": "NVIDIA: Jhunjhunwala, A., Srivastava, A. A., Gupta, A., Garg, A., Khattar, A., Wildish, A., et al.",
+  "venue": "arXiv preprint arXiv:2610.38095",
+  "year": 2026,
+  "date": "2026-10",
+  "url": "https://arxiv.org/abs/2610.38095",
+  "verified_from": "https://arxiv.org/abs/2610.38095",
+  "target_section": "agnostic",
+  "is_author": false
+ },
+ {
+  "key": "qwen2026qwen4",
+  "title": "Qwen4-35B-A3B",
+  "authors_bib": "Qwen Team",
+  "venue": "Hugging Face model card",
+  "year": 2026,
+  "date": "2026-12",
+  "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+  "verified_from": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+  "target_section": "agnostic",
+  "is_author": false
+ },
+ {
+  "key": "google2026gemma412b",
+  "title": "Gemma 4 12B: The Developer Guide",
+  "authors_bib": "Susano Pinto, A., Steiner, A., Misiunas, K., Roth, K., Tschannen, M., Sanseviero, O.",
+  "venue": "Google Developers Blog",
+  "year": 2026,
+  "date": "2026-06",
+  "url": "https://developers.googleblog.com/gemma-4-12b-the-developer-guide/",
+  "verified_from": "https://developers.googleblog.com/gemma-4-12b-the-developer-guide/",
+  "target_section": "agnostic",
+  "is_author": false
+ },
+ {
+  "key": "ibm2026granite42",
+  "title": "Granite 4.2 Brings Native Reasoning to Enterprise Agents",
+  "authors_bib": "Murphy, M., Martineau, K.",
+  "venue": "IBM Research blog",
+  "year": 2026,
+  "date": "2026-08",
+  "url": "https://research.ibm.com/blog/introducing-granite-4-2",
+  "verified_from": "https://research.ibm.com/blog/introducing-granite-4-2",
+  "target_section": "agnostic",
+  "is_author": false
+ }
+]

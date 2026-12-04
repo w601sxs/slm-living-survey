@@ -3,12 +3,12 @@
 \centering
 \begin{tikzpicture}
 \begin{axis}[
-  width=\textwidth, height=10cm,
-  xmin=-0.6, xmax=23.6, ymin=-0.7, ymax=16.7,
+  width=\textwidth, height=11.5cm,
+  xmin=-0.6, xmax=23.6, ymin=-0.7, ymax=18.7,
   xtick={0,3,6,9,12,15,18,21},
   xticklabels={Jan 2025,Apr,Jul,Oct,Jan 2026,Apr,Jul,Oct},
-  ytick={0,...,16},
-  yticklabels={Diffusion LMs,LG,Tencent,OpenBMB,OpenAI,Ai2,Liquid AI,TII,NVIDIA,IBM,Hugging Face,Meta,Mistral,Alibaba (Qwen),Google (Gemma),Microsoft (Phi),DeepSeek},
+  ytick={0,...,18},
+  yticklabels={Diffusion LMs,LG,Tencent,OpenBMB,OpenAI,Ai2,Liquid AI,TII,NVIDIA,IBM,Hugging Face,Meta,Mistral,Alibaba (Qwen),Google (Gemma),Microsoft (Phi),DeepSeek,Apple,Thinking Machines},
   tick label style={font=\footnotesize, text=slmtext},
   ymajorgrids, major grid style={draw=slmgrid, line width=0.3pt},
   axis line style={draw=slmgrid}, tick style={draw=none},
@@ -18,7 +18,7 @@
   nodes near coords, point meta=explicit symbolic,
   visualization depends on={value \thisrow{anchor} \as \lanchor},
   every node near coord/.append style={font=\scriptsize, text=slmtext, anchor=\lanchor, inner sep=1.5pt, fill=white, fill opacity=0.9, text opacity=1},
-  legend style={at={(0.99,0.03)}, anchor=south east, font=\footnotesize, draw=slmgrid, fill=white, row sep=1pt},
+  legend style={at={(0.5,-0.09)}, anchor=north, font=\footnotesize, draw=none, fill=none, legend columns=4, /tikz/every even column/.append style={column sep=8pt}},
   legend cell align=left, clip=false,
 ]
 \pgfplotsset{slmmark/.style={only marks, mark size=2.6pt, line width=0.4pt, draw=white}}
@@ -36,6 +36,6 @@
 \addlegendentry{Masked diffusion}
 \end{axis}
 \end{tikzpicture}
-\caption{\NewIn{2026.4} Small language model releases from January 2025 to December 2026 covered in this edition, by developer, dated by technical report (or model card where no report exists). Marker shape and color give the architecture class; the dashed line marks the start of 2026. Hybrid and small-active MoE designs, which were uncommon among SLMs before 2025, account for about half of the releases from mid-2025 onward (9 of 18).}
+\caption{\NewIn{2026.4} Small language model releases from January 2025 to December 2026 covered in this edition, by developer, dated by technical report (or model card where no report exists). Marker shape and color give the architecture class; the dashed line marks the start of 2026. Hybrid and small-active MoE designs, which were uncommon among SLMs before 2025, account for about half of the releases from mid-2025 onward (15 of 28), including 8 of the 14 releases of 2026, among them the looped MoE Inkling 2 Mini (3.4B active) and the Gated DeltaNet hybrids Olmicro and Qwen4-35B-A3B. Masked diffusion has reached production-derived models with DiffusionGemma, converted from Gemma 4 26B A4B.}
 \label{fig:timeline2026}
 \end{figure*}

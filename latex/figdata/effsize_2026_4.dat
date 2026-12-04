@@ -17,3 +17,7 @@ size equiv ref anchor label
 1.5 7 1 north {Falcon-H1-1.5B-Deep}
 8 70 1 west {}
 1 405 3 east {1B + TTS}
+2.5 4 1 {south east} {MiniCPM5-2B}
+1.7 9 1 west {LFM3-1.7B}
+26.4 124.5 2 west {Inkling 2 Mini}
+15 27 1 {north west} {MiniCPM5-15B-A2.5B}

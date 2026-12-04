@@ -41,3 +41,7 @@ t ratio size equiv edition ref known label
 2025.542 4.667 1.5 7.0 2 1 1 {Falcon-H1-1.5B-Deep}
 2025.292 8.750 8.0 70.0 2 1 1 {Foundation-Sec-8B}
 2025.125 405.000 1.0 405.0 2 3 1 {1B + TTS}
+2026.708 1.600 2.5 4.0 2 1 1 {MiniCPM5-2B}
+2026.792 5.294 1.7 9.0 2 1 1 {LFM3-1.7B}
+2026.875 4.716 26.4 124.5 2 2 1 {Inkling 2 Mini}
+2026.958 1.800 15.0 27.0 2 1 1 {MiniCPM5-15B-A2.5B}

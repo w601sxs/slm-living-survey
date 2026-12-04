@@ -46,7 +46,11 @@ MedPsy-4B|2026-11|4|27|2|1
 Tower+ 9B|2025-06|9|70|2|1
 Falcon-H1-1.5B-Deep|2025-07|1.5|7|2|1
 Foundation-Sec-8B|2025-04|8|70|2|1
-1B + TTS|2025-02|1|405|2|3"""
+1B + TTS|2025-02|1|405|2|3
+MiniCPM5-2B|2026-09|2.5|4|2|1
+LFM3-1.7B|2026-10|1.7|9|2|1
+Inkling 2 Mini|2026-11|26.4|124.5|2|2
+MiniCPM5-15B-A2.5B|2026-12|15|27|2|1"""
 # Rows whose reference model has an undisclosed size (GPT-3.5, GPT-4, Codex, Claude, Bard, Gemini Pro,
 # ChatGPT, or PaLM 2 itself), so the 2026 edition estimated the equivalent size.
 EST = {"Phi-1", "Orca", "Gemini Nano-1", "Gemini Nano-2", "WizardCoder", "SLaDe", "ALMA-13B-R", "FLAME",

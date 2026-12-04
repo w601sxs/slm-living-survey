@@ -29,3 +29,13 @@ x lane arch anchor label
 1 0 4 west {LLaDA}
 7 0 4 south {Dream 7B}
 8 0 4 north {LLaDA-MoE}
+18 0 4 west {DiffusionGemma}
+17 17 1 west {AFM 3}
+21 8 3 east {Nemotron 3.5 Lightning}
+19 9 1 west {Granite 4.2}
+20 3 1 north {MiniCPM5-2B}
+23 3 3 {south east} {MiniCPM5-MoE}
+21 6 2 west {LFM3}
+22 18 3 east {Inkling 2 Mini}
+22 5 2 east {Olmicro}
+23 13 3 east {Qwen4-35B-A3B}

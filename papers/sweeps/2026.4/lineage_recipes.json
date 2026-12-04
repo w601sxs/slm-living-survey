@@ -475,6 +475,38 @@
    "source_url": "https://huggingface.co/nvidia/OpenReasoning-Nemotron-7B",
    "evidence": "Model card: 'All responses are generated using DeepSeek-R1-0528'; based on Qwen2.5-7B.",
    "note": "Added edge."
+  },
+  {
+   "teacher": "larger internal Inkling model",
+   "student": "Inkling 2 Mini",
+   "student_params_b": 26.4,
+   "date": "2026-11",
+   "method": "prune+distill",
+   "source": "thinkingmachines.ai/news/inkling-2-mini/"
+  },
+  {
+   "teacher": "GPT-OSS-120B (also DeepSeek-R1, DeepSeek-V3, Qwen3)",
+   "student": "Nemotron 3 Nano 30B-A3B",
+   "student_params_b": 31.6,
+   "date": "2025-12",
+   "method": "trace-SFT",
+   "source": "HF nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16; arXiv 2512.20848"
+  },
+  {
+   "teacher": "GPT-OSS-120B (also DeepSeek, Qwen3, Kimi-K2, GLM-5, Nemotron Super v3)",
+   "student": "Nemotron 3.5 Bolt E4B",
+   "student_params_b": 4.5,
+   "date": "2026-10",
+   "method": "synthetic-data",
+   "source": "HF nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16"
+  },
+  {
+   "teacher": "GPT-4.1 / o4-mini",
+   "student": "Olmo 3 7B",
+   "student_params_b": 7,
+   "date": "2025-11",
+   "method": "trace-SFT",
+   "source": "arXiv 2512.13961"
   }
  ],
  "recipes": [
@@ -882,6 +914,238 @@
     "quantized_release": "Official nvidia/NVIDIA-Nemotron-Nano-9B-v2-FP8 and -NVFP4 on HF",
     "data_curation": "arXiv 2508.14444: Nemotron-CC-based curated pretraining corpus, plus filtered synthetic data",
     "open_data": "arXiv 2508.14444: releases 'the majority of our pre-training dataset' (>6T tokens) and Nemotron-Post-Training-Dataset-v2, so partial, not fully open"
+   }
+  },
+  {
+   "family": "Qwen3.5 (0.8B-9B)",
+   "date": "2026-03",
+   "params": "0.8B/2B/4B/9B",
+   "cells": {
+    "kd": "?",
+    "synthetic": "?",
+    "rl": "Y",
+    "long_cot_sft": "?",
+    "hybrid_ssm": "Y",
+    "moe": "N",
+    "pruning": "?",
+    "quantized_release": "N",
+    "data_curation": "?",
+    "open_data": "N"
+   },
+   "sources": {
+    "kd": "HF cards Qwen/Qwen3.5-2B, -9B: no distillation or teacher mentioned; no tech report",
+    "synthetic": "Not stated on HF cards",
+    "rl": "HF card Qwen/Qwen3.5-9B: 'Reinforcement learning scaled across million-agent environments'",
+    "long_cot_sft": "Thinking mode exists; SFT data not described",
+    "hybrid_ssm": "HF card Qwen/Qwen3.5-2B: 'Hidden Layout: 6 x (3 x (Gated DeltaNet -> FFN) -> 1 x (Gated Attention -> FFN))'",
+    "moe": "HF cards: dense FFN at these sizes",
+    "pruning": "Not stated",
+    "quantized_release": "No official quantized repo for 0.8B-9B in the Qwen HF org (checked 2026-12-04)",
+    "data_curation": "Not stated on HF cards",
+    "open_data": "Weights only (Apache 2.0)"
+   }
+  },
+  {
+   "family": "Gemma 4 (E2B/E4B)",
+   "date": "2026-03",
+   "params": "E2B/E4B",
+   "cells": {
+    "kd": "?",
+    "synthetic": "?",
+    "rl": "?",
+    "long_cot_sft": "?",
+    "hybrid_ssm": "N",
+    "moe": "N",
+    "pruning": "?",
+    "quantized_release": "Y",
+    "data_curation": "Y",
+    "open_data": "N"
+   },
+   "sources": {
+    "kd": "arXiv 2607.02770: no mention of distillation; 'We follow a similar pre-training as Gemma 3'",
+    "synthetic": "arXiv 2607.02770: not mentioned",
+    "rl": "arXiv 2607.02770: post-training 'similar ... as in Gemma 3', no RL details",
+    "long_cot_sft": "arXiv 2607.02770: thinking mode, training not described",
+    "hybrid_ssm": "arXiv 2607.02770: '4-to-1 local attention blocks for E2B and 5-to-1 for the rest' (no SSM)",
+    "moe": "arXiv 2607.02770: MoE only in 26B-A4B",
+    "pruning": "arXiv 2607.02770: not mentioned",
+    "quantized_release": "arXiv 2607.02770: QAT versions; HF google/gemma-4-E4B-it-qat-q4_0-gguf",
+    "data_curation": "arXiv 2607.02770: 'We filter data to decontaminate benchmarks, and to reduce the risk of unwanted or unsafe utterances'",
+    "open_data": "Open weights only"
+   }
+  },
+  {
+   "family": "Olmo 3 7B",
+   "date": "2025-11",
+   "params": "7B",
+   "cells": {
+    "kd": "Y",
+    "synthetic": "Y",
+    "rl": "Y",
+    "long_cot_sft": "Y",
+    "hybrid_ssm": "N",
+    "moe": "N",
+    "pruning": "N",
+    "quantized_release": "N",
+    "data_curation": "Y",
+    "open_data": "Y"
+   },
+   "sources": {
+    "kd": "arXiv 2512.13961: 'distill thinking traces from GPT-4.1 and o4-mini models' (Dolmino midtraining)",
+    "synthetic": "arXiv 2512.13961: CraneMath (rewritten with Qwen3), Wiki-to-RCQA, Reddit-to-Flashcards",
+    "rl": "arXiv 2512.13961: Olmo 3 Think trained via 'SFT, DPO, and RLVR'",
+    "long_cot_sft": "arXiv 2512.13961: Dolci Think SFT",
+    "hybrid_ssm": "arXiv 2512.13961: SWA at three of every four layers (attention only)",
+    "moe": "arXiv 2512.13961: dense",
+    "pruning": "Trained from scratch",
+    "quantized_release": "No Ai2-official quantized repo",
+    "data_curation": "arXiv 2512.13961: fastText quality classifier and quality-aware upsampling",
+    "open_data": "arXiv 2512.13961: data mixes released"
+   }
+  },
+  {
+   "family": "Nemotron 3 Nano (30B-A3B)",
+   "date": "2025-12",
+   "params": "31.6B/3.2B active",
+   "cells": {
+    "kd": "Y",
+    "synthetic": "Y",
+    "rl": "Y",
+    "long_cot_sft": "Y",
+    "hybrid_ssm": "Y",
+    "moe": "Y",
+    "pruning": "N",
+    "quantized_release": "Y",
+    "data_curation": "Y",
+    "open_data": "Y"
+   },
+   "sources": {
+    "kd": "HF nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16: 'distilling trajectories, solutions, and translations from strong teacher models'",
+    "synthetic": "HF card: pretraining on 'crawled and synthetic' data",
+    "rl": "HF card: multi-environment RL with synchronous GRPO; arXiv 2512.20848",
+    "long_cot_sft": "HF card: GPT-OSS-120B reasoning traces for SFT",
+    "hybrid_ssm": "HF card: '23 Mamba-2 and MoE layers, along with 6 Attention layers'",
+    "moe": "HF card: 128 experts plus 1 shared, 6 active",
+    "pruning": "arXiv 2512.20848: pretrained from scratch",
+    "quantized_release": "Official -FP8 and -NVFP4 repos",
+    "data_curation": "HF card: filtering of reasoning traces with pathological repetition",
+    "open_data": "HF card: 'we release our final pre-training and post-training data'"
+   }
+  },
+  {
+   "family": "LFM3 (1.7B-2.2B)",
+   "date": "2026-10",
+   "params": "1.7B-2.2B",
+   "cells": {
+    "kd": "?",
+    "synthetic": "Y",
+    "rl": "Y",
+    "long_cot_sft": "?",
+    "hybrid_ssm": "Y",
+    "moe": "N",
+    "pruning": "N",
+    "quantized_release": "Y",
+    "data_curation": "Y",
+    "open_data": "N"
+   },
+   "sources": {
+    "kd": "arXiv 2612.00514: on-policy distillation from six in-house specialist RL teachers of unstated size",
+    "synthetic": "arXiv 2612.00514: pretraining 'starts with web and synthetic data'",
+    "rl": "arXiv 2612.00514: 'All RL stages optimize the same GRPO-style objective'",
+    "long_cot_sft": "arXiv 2612.00514: SFT on reasoning traces; length and generator not stated",
+    "hybrid_ssm": "liquid.ai/blog/lfm3: 13 gated short convolutions, 5 sliding-window, 6 global attention of 24",
+    "moe": "Dense",
+    "pruning": "Pretrained from scratch",
+    "quantized_release": "Official LiquidAI/LFM3-1.7B-GGUF and QAD Q4_0",
+    "data_curation": "arXiv 2612.00514: filtering, deduplication and decontamination",
+    "open_data": "Open weights only"
+   }
+  },
+  {
+   "family": "Olmicro (0.275B-2.7B)",
+   "date": "2026-11",
+   "params": "0.275B-2.7B",
+   "cells": {
+    "kd": "?",
+    "synthetic": "?",
+    "rl": "Y",
+    "long_cot_sft": "Y",
+    "hybrid_ssm": "Y",
+    "moe": "N",
+    "pruning": "N",
+    "quantized_release": "N",
+    "data_curation": "Y",
+    "open_data": "Y"
+   },
+   "sources": {
+    "kd": "allenai.org/papers/olmicro: inherits Olmo 3 data (which contains distilled traces) but names no teacher",
+    "synthetic": "Inherited through Dolma 3 Dolmino mix; not discussed in the Olmicro report",
+    "rl": "allenai.org/papers/olmicro: GRPO following the Olmo 3 recipe",
+    "long_cot_sft": "allenai.org/papers/olmicro: post-trained on Dolci 3 Think SFT",
+    "hybrid_ssm": "allenai.org/blog/olmicro: 80% Gated DeltaNet, 20% full attention",
+    "moe": "Dense",
+    "pruning": "Each size pretrained from scratch",
+    "quantized_release": "Only BF16 repos",
+    "data_curation": "allenai.org/papers/olmicro: difficulty-filtered RL prompts; Olmo 3 curated mixes",
+    "open_data": "allenai.org/blog/olmicro: releases training data, code and 1,707 checkpoints"
+   }
+  },
+  {
+   "family": "MiniCPM5 (2B, 15B-A2.5B)",
+   "date": "2026-09",
+   "params": "2.5B / 15B-A2.5B",
+   "cells": {
+    "kd": "?",
+    "synthetic": "Y",
+    "rl": "Y",
+    "long_cot_sft": "Y",
+    "hybrid_ssm": "N",
+    "moe": "Y",
+    "pruning": "?",
+    "quantized_release": "Y",
+    "data_curation": "Y",
+    "open_data": "Y"
+   },
+   "sources": {
+    "kd": "github.com/openbmb/MiniCPM: on-policy distillation from in-house RL specialist teachers of unstated size",
+    "synthetic": "HF openbmb/MiniCPM5-15B-A2.5B: 'We synthesized millions of interactive environments'",
+    "rl": "HF openbmb/MiniCPM5-2B: critic-based RL (JustRL II)",
+    "long_cot_sft": "HF openbmb/MiniCPM5-2B: '400B tokens of deep-thinking SFT'",
+    "hybrid_ssm": "HF cards: Llama-style dense (2B) and MoE (15B) attention models",
+    "moe": "HF openbmb/MiniCPM5-15B-A2.5B: 160 routed experts (the 2B is dense)",
+    "pruning": "Not mentioned",
+    "quantized_release": "Official GGUF, MLX and GPTQ repos",
+    "data_curation": "github.com/openbmb/MiniCPM: UltraData tiered data management (arXiv 2602.09003)",
+    "open_data": "HF openbmb/MiniCPM5-2B: 'training corpus is released alongside the model'"
+   }
+  },
+  {
+   "family": "Inkling 2 Mini",
+   "date": "2026-11",
+   "params": "26.4B/3.4B active",
+   "cells": {
+    "kd": "Y",
+    "synthetic": "Y",
+    "rl": "Y",
+    "long_cot_sft": "?",
+    "hybrid_ssm": "N",
+    "moe": "Y",
+    "pruning": "Y",
+    "quantized_release": "Y",
+    "data_curation": "?",
+    "open_data": "N"
+   },
+   "sources": {
+    "kd": "thinkingmachines.ai/news/inkling-2-mini: 1T tokens 'distilled from a larger internal Inkling model'",
+    "synthetic": "HF thinkingmachines/Inkling-2-Mini: data 'synthetically generated or augmented'",
+    "rl": "thinkingmachines.ai/news/inkling-2-mini: RL over 2.2T tokens and 2,000 steps",
+    "long_cot_sft": "Not described",
+    "hybrid_ssm": "HF card: local and global attention, looped transformer, no SSM or linear attention",
+    "moe": "HF card: 8 of 128 experts per token",
+    "pruning": "Blog: two thirds of 384 experts pruned during mid-training",
+    "quantized_release": "HF card: about 20GB checkpoint in mixed NVFP4 and MXFP8",
+    "data_curation": "HF card: 'may include deduplication and filtering' (no specifics)",
+    "open_data": "Open weights only"
    }
   }
  ],

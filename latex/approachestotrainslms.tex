@@ -1,7 +1,7 @@
 \section{Building SLMs: Training, Data and Compression}\label{sec:building}
 
 \input{fig_recipes}
-\NewIn{2026.4} Before turning to individual techniques, Figure~\ref{fig:recipes} summarizes which of them the technical reports of 14 recent small model families actually combine: synthetic data, explicit curation and distillation from a larger teacher form the common core, and families differ mainly in whether they add reinforcement learning, hybrid layers, pruning or fully open data.
+\NewIn{2026.4} Before turning to individual techniques, Figure~\ref{fig:recipes} summarizes which of them the technical reports of 22 small model families from 2024 to 2026 actually combine: synthetic data and explicit curation form the common core, distillation from a larger teacher and RL beyond preference optimization are each used by more than half of the families, and families differ mainly in whether they add hybrid layers, pruning or fully open data. Among the nine families released from November 2025 onward, eight report RL, six use hybrid layers or MoE, and four name a larger teacher (Olmo~3, Ministral~3, Nemotron~3~Nano and Inkling~2~Mini); LFM3 and MiniCPM5 instead distill on-policy from several in-house RL specialist models of unstated size.
 
 \subsection{Training Techniques}\label{sec:training}
 
@@ -29,7 +29,7 @@ Symbolic procedural knowledge distillation \cite{li2023symbolic} proved to enhan
 
 
 \input{fig_lineage}
-\NewIn{2026.4} Figure~\ref{fig:lineage} traces documented teacher-to-student relationships among the models in this survey. Two shifts stand out: teachers moved from closed API models (GPT-3.5 and GPT-4 for Alpaca, Vicuna, Orca, Zephyr and phi-1) to open-weight reasoning models (DeepSeek-R1 and R1-0528, QwQ-32B, Qwen3-235B-A22B), which allows logit-level distillation and not only imitation of sampled outputs, and pruning followed by distillation (Minitron, Llama~3.2, Nemotron Nano~2, Ministral~3) became a standard way to produce a family of sizes from a single parent.
+\NewIn{2026.4} Figure~\ref{fig:lineage} traces documented teacher-to-student relationships among the models in this survey. Two shifts stand out: teachers moved from closed API models (GPT-3.5 and GPT-4 for Alpaca, Vicuna, Orca, Zephyr and phi-1) to open-weight reasoning models (DeepSeek-R1 and R1-0528, QwQ-32B, Qwen3-235B-A22B), which allows logit-level distillation and not only imitation of sampled outputs, and pruning followed by distillation (Minitron, Llama~3.2, Nemotron Nano~2, Ministral~3, and the expert pruning of Inkling~2~Mini) became a standard way to produce a family of sizes from a single parent.
 
 \subsubsection{\textbf{Reasoning Distillation:}} 
 
