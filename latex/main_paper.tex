@@ -104,7 +104,7 @@
 
 
 \begin{abstract}
-\EditionLine{} As foundation AI models continue to increase in size, an important question arises - is massive scale the only path forward? This survey of about 300 papers presents a family of Small Language Models (SLMs) in the 1 to 9 billion parameter range that demonstrate smaller models can perform as well, or even outperform large models. We explore task agnostic, general purpose SLMs, task-specific SLMs and techniques to create SLMs that can guide the community to build models while balancing performance, efficiency, scalability and cost. Furthermore we define and characterize SLMs' effective sizes, representing increased capability with respect to LLMs. This edition adds four views across all surveyed works: an atlas of the literature by area and year, a matrix of the training recipes reported by 22 SLM families from 2024 to 2026, a teacher-to-student distillation family tree, and the Punch Index, which shows that effective-size claims against references of known size have grown even as the largest early claims are explained by estimated reference sizes.
+\EditionLine{} As foundation AI models continue to increase in size, an important question arises - is massive scale the only path forward? This survey of about 300 papers presents a family of Small Language Models (SLMs), mostly from 1 to 14 billion parameters together with mixture-of-experts models that activate a few billion parameters per token, that demonstrate smaller models can perform as well, or even outperform large models. We explore task agnostic, general purpose SLMs, task-specific SLMs and techniques to create SLMs that can guide the community to build models while balancing performance, efficiency, scalability and cost. Furthermore we define and characterize SLMs' effective sizes, representing increased capability with respect to LLMs. This edition adds four views across all surveyed works: an atlas of the literature by area and year, a matrix of the training recipes reported by 22 SLM families from 2024 to 2026, a teacher-to-student distillation family tree, and the Punch Index, which shows that effective-size claims against references of known size have grown even as the largest early claims are explained by estimated reference sizes.
 \end{abstract}
 
 
@@ -120,7 +120,7 @@ Large Language Models (LLMs) refer to Transformer-based language models (from \c
 \itemsep0em 
 \item We present an in-depth analysis of recent advancements in SLMs, highlighting specific SLMs with  their design, architecture, and the innovative techniques that enable them to achieve performance comparable to, or in some cases, surpassing that of larger models.
 
-\item We categorize various SLMs based on their size, application domains, performance and training techniques, providing a comprehensive overview of the current SLM landscape and illustrating how these models can be effectively utilized in resource-constrained environments. Figure 1 provides a mind map of different ways to categorize SLMs.
+\item We categorize various SLMs based on their size, application domains, performance and training techniques, providing a comprehensive overview of the current SLM landscape and illustrating how these models can be effectively utilized in resource-constrained environments. Figure~\ref{fig:atlas} maps the surveyed works onto these categories.
 
 \item We surface performance comparisons of SLMs with traditional LLMs and highlight the capacity and effective model sizes with respect to this performance. 
 
@@ -128,7 +128,7 @@ Large Language Models (LLMs) refer to Transformer-based language models (from \c
 
 Since there is no \textit{standard} definition for SLMs that has surfaced so far, we make the following two clarifications: 1. A universally agreed upon line distinguishing SLMs vs LLMs cannot be drawn. As such we cover several SLMs that are in the few billion range, but see clusters of models in the 1B, 7B and 13B parameters; and 2. while thousands of narrow models have been created in the NLP and vision space, they differ from SLMs where a basic level of reasoning and language understanding is required to achieve good performance at multiple, or a single task. 
 
-We note that state-of-the-art techniques allow 8 bit Adam training for 7B parameter models on a single consumer grade NVIDIA RTX 4090 GPUs with 24 GB of memory \cite{galore}. Additionally, 7B models like llama and Mistral are widely provided as an option commercially by LLM API providers like Amazon and Microsoft. As such our definition of SLMs includes general purpose language models with less than 8B parameters. In cases where the authors of papers with models up to 13B parameters, we include these as exceptions.
+We note that state-of-the-art techniques allow 8 bit Adam training for 7B parameter models on a single consumer grade NVIDIA RTX 4090 GPUs with 24 GB of memory \cite{galore}. Additionally, 7B models like llama and Mistral are widely provided as an option commercially by LLM API providers like Amazon and Microsoft. As such our definition of SLMs includes general purpose language models with less than 8B parameters. In cases where the authors of papers with models up to 13B parameters, we include these as exceptions. \NewIn{2026.4} In this edition we extend the exception to 14B for dense models, since several families now end at 14B (Phi-4, Qwen3, Ministral~3), and we also include mixture-of-experts models whose total size is above this range but which activate at most about 4B parameters per token (Section~\ref{sec:smallmoe}); for these we report total and active parameters separately.
 
 The rest of the survey is organized as follows. Section~\ref{sec:types} describes task-agnostic, task-specific and domain-specific SLMs; Section~\ref{sec:building} covers how they are built (distillation, reinforcement learning, data strategies and compression); Section~\ref{sec:systems} covers how they are used at inference time and in larger systems (test-time scaling, drafting, agents and routing, System-1 decision models and on-device deployment); Section~\ref{sec:discussion} discusses evaluation caveats and effective size; and Section~\ref{sec:limitations} lists limitations and open challenges. Section~\ref{sec:methodology} describes our survey methodology and the treatment of reported results.
 
@@ -145,6 +145,7 @@ we cover were published between 2023 and 2026. We report benchmark
 results as published in the original papers or as listed on the Open 
 LLM Leaderboard; we have not independently replicated any reported 
 results, and evaluation conditions may vary across studies.
+\NewIn{2026.4} For this edition we ran six targeted searches (training techniques; general-purpose models; task and domain models; agents and evaluation; System-1 decision models; and releases from June to December 2026) covering work up to the 5 December 2026 cutoff, and we added models announced only through a model card or a vendor post when they fell in the SLM range; their results are marked as vendor-reported in the text. The search topics and the selected works are listed in \texttt{papers/sweeps/2026.4} in the survey repository.
 
 
 
@@ -188,10 +189,7 @@ Looking ahead, the field of draft models faces several important challenges that
   calling for external system integration, structured output generation for downstream processing, efficient reasoning for complex
   multi-step planning, behavioral alignment for consistent formatting, and cost-effective deployment for scaled
   operations. Unlike broad-purpose language models, agentic systems decompose complex tasks into specialized,
-  repetitive subtasks that can be handled more efficiently by smaller, focused models. This fundamental shift has positioned Small Language
-  Models (SLMs) as a compelling alternative to Large Language Models (LLMs) for agentic applications, offering superior cost-efficiency,
-  lower latency, and enhanced deployability while meeting the specific functional requirements of agent-based
-  workflows. This paradigm shift has positioned Small Language Models (SLMs) as a compelling alternative to Large Language Models (LLMs) for many agentic applications, offering superior cost-efficiency, lower latency, and enhanced deployability while maintaining adequate task performance. This section examines how SLMs address each of these critical agentic requirements,
+  repetitive subtasks that can be handled more efficiently by smaller, focused models. This paradigm shift has positioned Small Language Models (SLMs) as a compelling alternative to Large Language Models (LLMs) for many agentic applications, offering superior cost-efficiency, lower latency, and enhanced deployability while maintaining adequate task performance. This section examines how SLMs address each of these critical agentic requirements,
   demonstrating their suitability for powering the next generation of AI agent systems.
   
 
@@ -227,7 +225,7 @@ remains an active area of research.
 \subsection{On-Device Deployment of SLMs}
 \label{sec:on-device}
 
-\NewIn{2026.4} On-device deployment has become a primary design target rather than an afterthought. Apple's 2025 foundation models \cite{apple2025afm} include an approximately 3B multilingual and multimodal on-device model optimized for Apple silicon with KV-cache sharing and 2-bit quantization-aware training, exposed to developers through a Swift framework with guided generation. Meta's MobileLLM line has moved from architecture to reasoning and agents: MobileLLM-Pro \cite{huber2025mobilellmpro} is a 1B model with a 128K-token context that outperforms Gemma 3-1B and Llama 3.2-1B on 11 benchmarks with only minor regressions at 4-bit precision, MobileLLM-Flash \cite{huang2026mobilellmflash} uses hardware-in-the-loop architecture search under mobile latency constraints to produce 350M to 1.4B models that run on standard runtimes without custom kernels, and MobileLLM-R2 \cite{zhao2026mobilellmr2} reports that agentic ability is largely determined during pretraining, with a 2.5B model trained on 1.2T tokens leading models up to 7.3B on AIME'24 and LiveCodeBench. Gemma 3n reports memory footprints as low as 2GB (E2B) and 3GB (E4B) \cite{google2025gemma3n}, and LFM2 and MiniCPM4 (Section~\ref{sec:tsslm}) were designed with hardware-in-the-loop search and end-device inference systems respectively.
+\NewIn{2026.4} On-device deployment has become a primary design target rather than an afterthought. Apple's 2025 foundation models \cite{apple2025afm} include an approximately 3B multilingual and multimodal on-device model optimized for Apple silicon with KV-cache sharing and 2-bit quantization-aware training, exposed to developers through a Swift framework with guided generation. Meta's MobileLLM line has moved from architecture to reasoning and agents: MobileLLM-Pro \cite{huber2025mobilellmpro} is a 1B model with a 128K-token context that outperforms Gemma 3-1B and Llama 3.2-1B on 11 benchmarks with only minor regressions at 4-bit precision, MobileLLM-Flash \cite{huang2026mobilellmflash} uses hardware-in-the-loop architecture search under mobile latency constraints to produce 350M to 1.4B models that run on standard runtimes without custom kernels, and MobileLLM-R2 \cite{zhao2026mobilellmr2} reports that agentic ability is largely determined during pretraining, with a 2.5B model trained on 1.2T tokens leading models up to 7.3B on AIME'24 and LiveCodeBench. Gemma 3n reports memory footprints as low as 2GB (E2B) and 3GB (E4B) \cite{google2025gemma3n}, and LFM2 and MiniCPM4 (Section~\ref{sec:ondevice-fam}) were designed with hardware-in-the-loop search and end-device inference systems respectively. The releases of the second half of 2026 (Apple Foundation Models~3, LFM3 and MiniCPM5-2B, Section~\ref{sec:ondevice-fam}) continue this line at 1.7B to 3B, and Apple's adds a sparse 20B model that loads its experts from flash storage on demand. At the same time, 4-bit floating-point weights (MXFP4 for gpt-oss-20b, NVFP4 for Inkling~2~Mini) bring 20B to 26B small-active MoE models within the memory of a single 16GB to 24GB accelerator, so that the on-device boundary is set by memory rather than by parameter count.
 
 \NewIn{2026.4} Measurement studies indicate that hardware behavior, rather than model quality, now limits many deployments. Benchmarking a 4-bit Qwen2.5-1.5B across a Raspberry Pi 5 with an NPU, two flagship phones and a laptop GPU shows that thermal management is the binding constraint on phones, with the iPhone 16 Pro losing nearly half its throughput within two iterations \cite{tummalapalli2026edge}. Mobile NPUs are also not uniformly faster: a stage-level analysis finds that CPUs outperform NPUs in prefill by up to 1.6$\times$, that NPUs give only 1.05 to 1.2$\times$ in decode, and that more NPU offloading can raise energy use by up to 51\% \cite{li2026npunotfaster}, while a cross-framework study attributes up to 10$\times$ efficiency gaps on NPUs to the inference framework \cite{cai2026npuready}. In contrast, underused NPU matrix units can be applied to parallel test-time scaling, with up to 19.0$\times$ faster mixed-precision GEMM and small models matching larger ones at lower cost \cite{hao2025npututs}. These results suggest that SLM evaluations intended for on-device use should report sustained (thermally limited) throughput and energy, not only accuracy and peak tokens per second.
 
@@ -272,7 +270,7 @@ Inference on alternative hardware and CPUs are still being explored, but are pro
 \section{Limitations and Open Challenges}
 \label{sec:limitations}
  
-This survey has several limitations that readers should consider. Although we surveyed 302 works (148 carried over from earlier editions and 154 added in this edition, Figure~\ref{fig:atlas}), our selection was not conducted under a formal systematic review protocol (e.g., PRISMA), and the rapid pace of SLM research means that notable models released after early 2026 may be absent. In particular, the OLMo model family~\cite{olmo2024} from AI2, which emphasizes fully open training data and reproducibility, is not covered. Many performance claims originate from technical reports published by the organizations that developed the models, and we have not independently verified these results. As discussed in Section~\ref{sec:caveats}, benchmark contamination, metric sensitivity, and the fragility of mathematical reasoning scores all affect the reliability of comparisons presented here. Additionally, most benchmarks evaluate English-language performance; the multilingual capabilities of SLMs remain insufficiently evaluated. This survey also does not include a systematic evaluation of frontier LLMs (e.g., GPT-4o, Claude 3.5 Sonnet, Llama 3.1 405B) on the same benchmarks under controlled conditions, so claims that SLMs ``rival'' larger models are based on cross-paper comparisons rather than head-to-head evaluation. Open challenges where SLMs have not yet demonstrated competitive performance include long-context reasoning beyond 32K tokens, complex multi-step planning, and robustness to adversarial inputs. Safety evaluation of SLMs, including hallucination rates, bias, and harmful content generation, also remains underdeveloped.
+This survey has several limitations that readers should consider. Although we surveyed 302 works (148 carried over from earlier editions and 154 added in this edition, Figure~\ref{fig:atlas}), our selection was not conducted under a formal systematic review protocol (e.g., PRISMA), and the rapid pace of SLM research means that notable models released after the 5 December 2026 cutoff of this edition, or missed by our searches, may be absent. The OLMo models~\cite{olmo2024} from AI2, which earlier editions did not cover, are now discussed with the other fully open families (Section~\ref{sec:agnostic}), but, as for every model here, only through their reported results. Many performance claims originate from technical reports published by the organizations that developed the models, and we have not independently verified these results. As discussed in Section~\ref{sec:caveats}, benchmark contamination, metric sensitivity, and the fragility of mathematical reasoning scores all affect the reliability of comparisons presented here. Additionally, most benchmarks evaluate English-language performance; the multilingual capabilities of SLMs remain insufficiently evaluated. This survey also does not include a systematic evaluation of frontier LLMs (e.g., GPT-4o, Claude 3.5 Sonnet and Llama 3.1 405B in earlier editions, or GPT-5.6 and Claude Opus 5.5 in this one) on the same benchmarks under controlled conditions, so claims that SLMs ``rival'' larger models are based on cross-paper comparisons rather than head-to-head evaluation. Open challenges where SLMs have not yet demonstrated competitive performance include long-context reasoning (many recent SLMs accept 128K to 1M tokens, but few report reasoning results at those lengths), complex multi-step planning, and robustness to adversarial inputs. Safety evaluation of SLMs, including hallucination rates, bias, and harmful content generation, also remains underdeveloped.
  
 Looking ahead, several promising avenues exist for SLM research. A key area is leveraging SLMs' unique properties and constraints during training, building on successes like knowledge distillation and low-bit quantization to develop customized approaches that can capture reasoning capabilities of larger models in compact SLM architectures. Training separate capabilities, and then merging SLMs also seems promising (see Mergekit here - \url{https://github.com/arcee-ai/mergekit}). Crucially, SLMs must be evaluated across a wide range of benchmarks beyond language tasks, like multimodal understanding, safety considerations, and highly specialized tasks where SOTA LLMs struggle, such as using LLMs as judges. From a practical view, optimizing SLM deployment on specialized hardware like mobile and neuromorphic chips could enable new edge and IoT use cases. Moreover, investigating computationally efficient continual updating of SLMs could allow their use in dynamic environments with evolving data/knowledge, where it is impractical to use LLMs.
 \vspace{-0.1cm}
@@ -322,7 +320,7 @@ Palm 7 & 7 & Beats the original Palm 1 & 540 & TriviaQA, Natural Questions, Hell
 \label{app:2}
 
 While the focus of this survey is SLMs, related methods like Parameter Efficient Fine Tuning (PEFT), adapters, and mixture of experts are gaining traction due to similar benefits; they use fewer resources for training and inference, even with comparable total size to LLMs. PEFT methods add or reparameterize the base model to fine-tune performance. One popular PEFT model is Low-Rank Adaptation (LoRA) \cite{hu2021lora}, where trainable rank decomposition matrices are injected into each Transformer layer, reducing active parameters and memory footprint. S-LoRA \footnote{https://arxiv.org/abs/2311.03285} is a scalable LoRA serving system enabling thousands of LoRA adapters on single/multi-GPUs.
-Other PEFT methods include MultiLoRA \footnote{https://arxiv.org/abs/2311.11501}, SAID \cite{Aghajanyan2020IntrinsicDE},  prompt tuning \cite{Li2021PrefixTuningOC}, LeTS \cite{Fu2021LearntoShareAH}, and adapter architectures like AdapterHub \footnote{https://github.com/a2aproject/A2A}. Hybrid methods combine multiple PEFT approaches, e.g., MAM, Compactor\cite{Davison2021CompacterEL,he2021towards}.
+Other PEFT methods include MultiLoRA \footnote{https://arxiv.org/abs/2311.11501}, SAID \cite{Aghajanyan2020IntrinsicDE},  prompt tuning \cite{Li2021PrefixTuningOC}, LeTS \cite{Fu2021LearntoShareAH}, and adapter architectures like AdapterHub \footnote{https://adapterhub.ml}. Hybrid methods combine multiple PEFT approaches, e.g., MAM, Compacter~\cite{Davison2021CompacterEL,he2021towards}.
 Weight-Decomposed Low-Rank Adaptation (DoRA) \cite{liu2024dora} closes the gap between full fine-tuning and LoRA by decomposing pre-trained weights into magnitude and direction components. AdaMix \footnote{https://arxiv.org/abs/2205.12410} takes inspiration from mixture of experts models to introduce multiple PEFT modules per Transformer layer, routing inputs stochastically.
 Alternative architectures like Mamba \footnote{https://arxiv.org/abs/2312.00752} use structured state space sequence models without attention or MLP blocks, outperforming transformers on various benchmarks. BitNet b1.58 \footnote{https://arxiv.org/abs/2402.17764} is a 1.58-bit SLM variant with ternary parameter values, offering superior latency, memory efficiency, throughput, and energy savings over FP16 LLMs. OpenELM \footnote{https://arxiv.org/abs/2404.14619} leverages layer-wise scaling and instruction tuning to outperform existing open LLMs while using fewer pre-training tokens. LM-Guided CoT \cite{lee2024small} uses a lightweight LM to guide a larger LM for reasoning tasks, improving performance through reinforcement learning and knowledge distillation.
 
@@ -338,6 +336,8 @@ comparisons are limited by best-case benchmark selection and should
 not be interpreted as general capability equivalence. This 
 nonetheless suggests the need for revised scaling frameworks that 
 account for factors like data quality.
+
+\NewIn{2026.4} The 2025 and 2026 literature adds four observations. First, reinforcement learning with verifiable rewards and distillation from open reasoning models have made 1.5B to 8B reasoners inexpensive to build, although contamination of AIME and MATH-500 means that many of the reported gains should be confirmed on post-release competitions (Sections~\ref{sec:rl-small} and~\ref{sec:caveats}). Second, the attention-only transformer is no longer the default: most new SLM families use hybrid layers (linear attention, state space models or short convolutions) or small-active MoE designs (Table~\ref{tab:hybrid2026}, Figure~\ref{fig:timeline2026}), and looped models such as Inkling~2~Mini separate stored, active and computed parameters. Third, SLMs are increasingly deployed as parts of systems, as drafters, routers, agents and System-1 decision models, where the relevant comparison is cost at a given task reliability rather than model size (Section~\ref{sec:systems}). Fourth, restricted to references of known size, the median Punch Index has risen from $\PunchEarly\times$ to $\PunchLate\times$ (Figure~\ref{fig:punch}), while factual knowledge capacity still tracks parameter count \cite{li2026ikp}, which suggests that the gains of small models are concentrated in reasoning and narrow tasks rather than in knowledge.
 
 
 
@@ -366,7 +366,7 @@ Optimizations & cross-layer KV & in global & parameter & parallel scan \\
 Performance- & Balanced with & Lower memory & Sparse activation & Linear complexity \\
 Memory & meta-tokens and & from shared & via MoE & from pure SSM \\
 Tradeoff & KV sharing & attention & & \\
-Model Scale/ & 1.5B & 7B & 7B base with & Up to 3B \\
+Model Scale/ & 1.5B & 7B & 12B active, & Up to 3B \\
 Complexity & parameters & parameters & 52B total via MoE & parameters tested \\
 \bottomrule
 \end{tabular}
@@ -391,7 +391,7 @@ GPT Neo & 125M &
   \textbf{\textit{The diagonals of a rectangle}}  are represented by a set of diagonals, each of which is represented by a set of diagonals. & \cite{gao2020pile}
    \\
 GPT2 &
-  137M &
+  124M &
   \textbf{\textit{The diagonals of a rectangle}}  of three is the square-joint which you wish to point toward the face of the object. & OpenAI Blog
    \\
 Bloom &
@@ -404,7 +404,7 @@ GPT Neo        & 1.37B                      & \textbf{\textit{The diagonals of a
 
 Stable LM      & 1.6B                      & \textbf{\textit{The diagonals of a rectangle}}  are congruent. If the length of the rectangle is 16 cm, what is the perimeter of the rectangle, in centimeters?                &       StableLM technical report             \\
 
-Phi 2      & 2B                       & \textbf{\textit{The diagonals of a rectangle}}  are the line segments that connect opposite corners of the rectangle. &   Microsoft Research Technical Report                 \\
+Phi 2      & 2.7B                       & \textbf{\textit{The diagonals of a rectangle}}  are the line segments that connect opposite corners of the rectangle. &   Microsoft Research Technical Report                 \\
 GPT Neo        & 2.7 B                      & \textbf{\textit{The diagonals of a rectangle}} are drawn in two shades of blue or green.                   &         \cite{gao2020pile}           \\
 Stable LM      & 3B                      & \textbf{\textit{The diagonals of a rectangle}}  are drawn from one corner of the rectangle to the opposite corner, creating a right angle at each endpoint.                &       StableLM technical report            \\
 Mistral        & 7B                         & \textbf{\textit{The diagonals of a rectangle}} are equal.                                                 & \footnote{https://arxiv.org/abs/2310.06825}\\       
@@ -420,33 +420,6 @@ Zephyr        & 7B                         & \textbf{\textit{The diagonals of a 
 \end{table*}
 
 \clearpage
-\label{app:taxonomy}
-
-
-
-
-\forestset{
-    root style/.style={draw, thick, rounded corners, fill=gray!30},
-    child style/.style={draw, rounded corners, fill=blue!20},
-    grandchild style/.style={draw, fill=green!20},
-    greatgrandchild style/.style={draw, fill=yellow!20},
-    leaf style/.style={draw, fill=red!20},
-}
-\tikzset{
-  my-box/.style={
-    rectangle, draw=gray!60, rounded corners, minimum height=1.5em,
-    minimum width=40em, inner sep=2pt, align=center, line width=0.8pt,
-  },
-  leaf/.style={
-    my-box, minimum height=1.5em, text=black, align=center,
-    font=\normalsize, inner xsep=2pt, inner ysep=4pt, line width=0.8pt,
-  }
-}
-
-
-
-
-
 \input{changelog}
 
 \clearpage

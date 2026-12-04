@@ -1,0 +1,30 @@
+% Architecture parameters of 2025-2026 SLMs, from each model's Hugging Face config.json (text decoder for multimodal models).
+% Sources: huggingface.co/{Qwen/Qwen3-4B, Qwen/Qwen3.5-9B, google/gemma-3-4b-pt, google/gemma-4-E4B-it, microsoft/Phi-4-mini-instruct,
+% HuggingFaceTB/SmolLM3-3B, allenai/Olmo-3-1025-7B, ibm-granite/granite-4.0-micro, LiquidAI/LFM2-2.6B, mistralai/Ministral-3-8B-Base-2512,
+% nvidia/NVIDIA-Nemotron-Nano-9B-v2, openbmb/MiniCPM4-8B, openai/gpt-oss-20b}
+\begin{table*}[t]
+\centering
+\caption{\NewIn{2026.4} Architecture parameters of task-agnostic SLMs released in 2025 and 2026, from each model's released configuration (the text decoder, for multimodal models); columns as in Table~\ref{tab:2}. Unlike the uniform stacks of Table~\ref{tab:2}, 7 of these 13 models interleave different layer types (local and global attention, linear attention, short convolutions or Mamba-2), and contexts of 128K tokens or more and vocabularies above 128K tokens are now common.}
+\label{tab:arch2026}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrrrp{4.4cm}@{}}
+\toprule
+Model & dim & layers & head dim & FFN & heads & kv heads & window & context & vocab & Layer mix \\
+\midrule
+Qwen3-4B & 2560 & 36 & 128 & 9728 & 32 & 8 & - & 40960 & 151936 & uniform attention \\
+Qwen3.5-9B & 4096 & 32 & 256 & 12288 & 16 & 4 & - & 262144 & 248320 & 24 Gated DeltaNet + 8 attention \\
+Gemma 3 4B & 2560 & 34 & 256 & 10240 & 8 & 4 & 1024 & 131072 & 262208 & 5 local : 1 global attention \\
+Gemma 4 E4B & 2560 & 42 & 256 & 10240 & 8 & 2 & 512 & 131072 & 262144 & 35 local + 7 global (global head dim 512) \\
+Phi-4-mini & 3072 & 32 & 128 & 8192 & 24 & 8 & - & 131072 & 200064 & uniform attention \\
+SmolLM3-3B & 2048 & 36 & 128 & 11008 & 16 & 4 & - & 65536 & 128256 & attention; no positional encoding in every 4th layer \\
+Olmo 3 7B & 4096 & 32 & 128 & 11008 & 32 & 32 & 4096 & 65536 & 100278 & 24 local + 8 global attention \\
+Granite 4.0 Micro & 2560 & 40 & 64 & 8192 & 40 & 8 & - & 131072 & 100352 & uniform attention (dense variant) \\
+LFM2-2.6B & 2048 & 30 & 64 & 10752 & 32 & 8 & - & 128000 & 65536 & 22 short convolution + 8 attention \\
+Ministral 3 8B & 4096 & 34 & 128 & 14336 & 32 & 8 & - & 262144 & 131072 & uniform attention \\
+Nemotron Nano 9B v2 & 4480 & 56 & 128 & 15680 & 40 & 8 & - & 131072 & 131072 & 27 Mamba-2 + 4 attention + 25 MLP \\
+MiniCPM4-8B & 4096 & 32 & 128 & 16384 & 32 & 2 & - & 32768 & 73448 & trainable sparse attention (InfLLM v2) \\
+gpt-oss-20b & 2880 & 24 & 64 & 2880 & 64 & 8 & 128 & 131072 & 201088 & 12 local + 12 global; MoE, 32 experts, top-4 (FFN per expert) \\
+\bottomrule
+\end{tabular}
+\end{table*}
