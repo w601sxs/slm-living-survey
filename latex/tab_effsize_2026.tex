@@ -14,7 +14,7 @@ DeepSeek-R1-0528-Qwen3-8B\footnote{https://huggingface.co/deepseek-ai/DeepSeek-R
 R1-Distill-Qwen-7B \cite{deepseek2025r1} & 7 & Exceeds QwQ-32B-Preview (55.5 vs. 44.0 AIME 2024) & 32 & AIME 2024, MATH-500 \\ \hline
 Phi-4-mini-reasoning \cite{xu2025phi4minireasoning} & 3.8 & Exceeds R1-Distill-Llama-8B (94.6 vs. 86.9 MATH-500) & 8 & MATH-500, AIME \\ \hline
 VibeThinker-1.5B \cite{xu2025vibethinker} & 1.5 & Exceeds DeepSeek-R1 on AIME24 (80.3 vs. 79.8), AIME25 and HMMT25 & 671 (MoE) & AIME24, AIME25, HMMT25 \\ \hline
-Goedel-Prover-V2-8B \cite{lin2025goedelproverv2} & 8 & Exceeds DeepSeek-Prover-V2-671B (84.6\% pass@32) & 671 (MoE) & MiniF2F \\ \hline
+Goedel-Prover-V2-8B \cite{lin2025goedelproverv2} & 8 & Exceeds DeepSeek-Prover-V2-671B (84.6\% vs. 82.4\% pass@32) & 671 (MoE) & MiniF2F \\ \hline
 GLM-4.1V-9B-Thinking \cite{glmv2025glm41v} & 9 & Exceeds Qwen2.5-VL-72B on 29 of 42 benchmarks & 72 & 42 multimodal benchmarks \\ \hline
 MiniCPM-V 4.5 \cite{yu2025minicpmv45} & 8 & Exceeds Qwen2.5-VL-72B and GPT-4o-latest & 72 & OpenCompass \\ \hline
 SmolVLM-256M \cite{marafioti2025smolvlm} & 0.256 & Exceeds Idefics-80B & 80 & Multimodal benchmarks \\ \hline
@@ -26,6 +26,6 @@ MiniCPM5-2B \cite{openbmb2026minicpm5} & 2.5 & Exceeds Qwen3.5-4B on average (53
 LFM3-1.7B \cite{liquid2026lfm3} & 1.7 & Exceeds Qwen3.5-9B on average (49.37 vs. 47.24) and BFCL v4 (71.39 vs. 62.83) & 9 & General benchmarks, BFCL v4 \\ \hline
 Inkling 2 Mini \cite{tml2026inkling2mini} & 26.4 (3.4 active) & Exceeds Nemotron 3.5 Super VL on DeepSWE v1.1 (48.2 vs. 24.7) and Qwen3.8-27B on DeepSWE (48.2 vs. 42.2) and SWE-bench Verified (79.2 vs. 77.8) & 124.5 (MoE) & DeepSWE, SWE-bench, Vals Index \\ \hline
 MiniCPM5-15B-A2.5B \cite{openbmb2026minicpm5} & 15 (2.5 active) & Exceeds dense Qwen3.5-27B on average (64.4 vs. 63.2) & 27 & General, math and coding benchmarks \\ \hline
-1B policy + TTS \cite{liu2025can1b} & 1 & Exceeds a 405B model with compute-optimal test-time scaling & 405 & MATH-500 \\ \hline
+1B policy + TTS \cite{liu2025can1b} & 1 & With compute-optimal test-time scaling at a budget of 512, exceeds Llama-3.1-405B on MATH-500 (72.2 vs. 71.4) but not on AIME24; a 3B policy exceeds it on both & 405 & MATH-500, AIME24 \\ \hline
 \end{tabular}
 \end{table*}

@@ -7,16 +7,14 @@ import math, os
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "latex", "figdata")
 # model, release (YYYY-MM), size B, equivalent size B, edition (1 = 2026 ed., 2 = 2026.4), ref (1 dense, 2 MoE total, 3 TTS)
 ROWS = """TinyLlama|2024-01|1.1|1.3|1|1
-Mistral 7B|2023-09|7|38|1|1
-Zephyr|2023-10|7|38|1|1
+Mistral 7B|2023-09|7|34|1|1
+Zephyr|2023-10|7|70|1|1
 Phi-1|2023-06|1.3|175|1|1
-Phi-1.5|2023-09|1.3|13|1|1
+Phi-1.5|2023-09|1.3|7|1|1
 Phi-2|2023-12|2.7|70|1|1
 Orca|2023-06|13|176|1|1
 Orca 2|2023-11|13|70|1|1
-Gemini Nano-1|2023-12|1.8|405|1|1
-Gemini Nano-2|2023-12|3.25|450|1|1
-Eagle 7B|2024-01|7|38|1|1
+Eagle 7B|2024-01|7|7|1|1
 WizardMath 7B|2023-08|7|40|1|1
 WizardMath 13B|2023-08|13|70|1|1
 WizardCoder|2023-06|15|400|1|1
@@ -25,12 +23,10 @@ Stable Code 3B|2024-01|3|7|1|1
 SLaDe|2023-05|0.2|400|1|1
 ALMA-13B-R|2024-01|13|640|1|1
 FLAME|2023-01|0.06|175|1|1
-BioGPT|2022-10|0.335|640|1|1
+BioGPT-Large|2023-05|1.6|640|1|1
 ChatLaw|2023-06|13|640|1|1
-TinyGSM|2023-12|1.3|400|1|1
+TinyGSM|2023-12|2.6|400|1|1
 Prometheus|2023-10|7|400|1|1
-PaLM 2 (3.8B)|2023-05|3.8|540|1|1
-PaLM 2 (7B)|2023-05|7|540|1|1
 Qwen3.5-9B|2026-03|9|117|2|2
 Qwen3.5-4B|2026-03|4|80|2|2
 Qwen3-4B-Thinking|2025-08|4|30.5|2|2
@@ -51,10 +47,13 @@ MiniCPM5-2B|2026-09|2.5|4|2|1
 LFM3-1.7B|2026-10|1.7|9|2|1
 Inkling 2 Mini|2026-11|26.4|124.5|2|2
 MiniCPM5-15B-A2.5B|2026-12|15|27|2|1"""
-# Rows whose reference model has an undisclosed size (GPT-3.5, GPT-4, Codex, Claude, Bard, Gemini Pro,
-# ChatGPT, or PaLM 2 itself), so the 2026 edition estimated the equivalent size.
-EST = {"Phi-1", "Orca", "Gemini Nano-1", "Gemini Nano-2", "WizardCoder", "SLaDe", "ALMA-13B-R", "FLAME",
-       "BioGPT", "ChatLaw", "TinyGSM", "Prometheus", "PaLM 2 (3.8B)", "PaLM 2 (7B)"}
+# Rows whose reference model has an undisclosed size (GPT-3.5, GPT-4, Codex, Claude, Bard, ChatGPT),
+# so the 2026 edition estimated the equivalent size.
+EST = {"Phi-1", "Orca", "WizardCoder", "SLaDe", "ALMA-13B-R", "FLAME", "BioGPT-Large", "ChatLaw", "TinyGSM", "Prometheus"}
+# 2026.4 source check: every claim was traced to its source (scripts/punch_sources.json). Corrected: Mistral 7B (34B, Llama 1 34B),
+# Zephyr (70B, Llama2-Chat-70B on MT-Bench), Phi-1.5 (7B), Eagle 7B (7B, Mistral 7B on multilingual tasks), BioGPT-Large (1.6B, the model
+# the cited source fine-tunes), TinyGSM (2.6B: 1.3B generator + 1.3B verifier). Removed: Gemini Nano-1/2 (no match claim in the source)
+# and PaLM 2 (the report does not disclose its model sizes).
 pts = []
 for line in ROWS.splitlines():
     m, d, s, e, ed, ref = line.split("|")
@@ -130,9 +129,9 @@ leg = ("\\tikz[baseline=-0.6ex]\\draw[slmblue, line width=1.35pt, -{Stealth[leng
 out.append(f"\\node[font=\\scriptsize, text=slmtext] at (8.2,{y - 0.38:.3f}) {{{leg}}};")
 out += ["\\end{tikzpicture}",
         "\\caption{\\NewIn{2026.4} The Punch Index: for each of the " + str(len(pts)) + " effective-size claims in Tables~\\ref{tab:model-specs} and~\\ref{tab:model-specs-2026} "
-        "(Mixtral and the Llama~2 baseline excluded), an arrow runs from the model's own size to the size of the model it is reported to match, and the number at the right "
+        "(Mixtral and the Llama~2 baseline excluded, together with the Gemini Nano and PaLM~2 rows, Section~\\ref{sec:effective-size}), an arrow runs from the model's own size to the size of the model it is reported to match, and the number at the right "
         "is the ratio of the two. Rows are ranked within each period. Gray dashed arrows compare against models of undisclosed size whose size the 2026 edition estimated "
-        "(GPT-3.5, GPT-4, Codex, Gemini Pro, PaLM~2); they account for every ratio above 300$\\times$ in 2023--2024, with a median of $\\PunchEst\\times$ ($n{=}\\PunchEstN$). "
+        "(GPT-3.5, GPT-4, Codex, Claude, Bard); they account for every ratio above 300$\\times$ in 2023--2024, with a median of $\\PunchEst\\times$ ($n{=}\\PunchEstN$). "
         "Restricted to references of known size, the median rises from $\\PunchEarly\\times$ in 2023--2024 to $\\PunchLate\\times$ in 2025--2026, and the largest known-size "
         "claims (VibeThinker-1.5B and a 1B policy with test-time scaling against 671B and 405B models) are recent. Sample sizes are small and claims are best-case and "
         "benchmark-specific (Section~\\ref{sec:caveats}); the Densing Law \\cite{xiao2025densing} measures the same quantity under a single protocol.}",

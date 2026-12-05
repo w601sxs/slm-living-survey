@@ -174,10 +174,10 @@ def claim_text():
             if len(cells) < 5:
                 continue
             raw = cells[0]
-            key = (re.findall(r"\\cite\{([^}]*)\}", raw) or [""])[0]
+            key = (re.findall(r"\\cite\{([^}]*)\}", raw) or re.findall(r"\\cite\{([^}]*)\}", cells[2]) or [""])[0]
             name = re.sub(r"\\(cite|footnote)\{[^}]*\}", "", raw).strip()
             name = CLAIM_ALIAS.get(name, name)
-            out[name] = {"claim": latex_plain(cells[2]), "eval_datasets": latex_plain(cells[4]), "cite": key}
+            out[name] = {"claim": latex_plain(re.sub(r"\s*\\cite\{[^}]*\}", "", cells[2])), "eval_datasets": latex_plain(cells[4]), "cite": key}
     return out
 
 
@@ -199,7 +199,7 @@ def claims():
                     "claim": t.get("claim", ""), "eval_datasets": t.get("eval_datasets", ""), "survey_ref": t.get("cite", ""),
                     "paper": p.get("paper"), "model_card": p.get("model_card"), "reference_model": p.get("reference"),
                     "evidence": p.get("evidence", []), "benchmarks": p.get("benchmarks", []), "note": p.get("note", ""),
-                    "source_support": p.get("support", "")})
+                    "source_support": p.get("support", ""), "correction": p.get("correction", "")})
     return sorted(out, key=lambda r: r["date"])
 
 
@@ -553,6 +553,7 @@ def claim_card(c):
     if c.get("survey_ref"):
         links.append(a("references.html#ref-" + slugify(c["survey_ref"]), "In the survey's references", "chip"))
     caveat = []
+    corr = f'<p class="corr">{E(c["correction"])}</p>' if c.get("correction") else ""
     if est:
         caveat.append("The reference model's size was never disclosed; the 2026 edition estimated it, so this ratio is an upper bound.")
     if c.get("note"):
@@ -563,6 +564,7 @@ def claim_card(c):
 <p class="chain"><span class="node">{small}<em>{num(c['size_b'])}B</em></span><span class="arr" data-kind="{E(c['reference'])}{' est' if est else ''}">matches</span><span class="node">{refl}<em>{num(c['equivalent_b'])}B{' (estimated)' if est else ''}</em></span></p>
 {f'<p class="sub refsize">{E(rm["size_note"])}</p>' if rm.get("size_note") else ''}
 <blockquote>{E(c['claim'])}</blockquote>
+{corr}
 {evid}
 {f'<div class="bm"><span class="sub">Benchmarks</span><ul>{chips}</ul></div>' if chips else ''}
 {src}<div class="links">{" ".join(links)}</div>
@@ -642,6 +644,9 @@ def build():
     # ---- punch index page: chart + one traceable card per claim
     from collections import Counter
     sup = Counter(c["source_support"] for c in CLA)
+    PROV = json.load(open(os.path.join(R, "scripts", "punch_sources.json")))
+    removed = [p for p in PROV if p.get("status") == "removed"]
+    ncorr = sum(1 for c in CLA if c.get("correction"))
     nev = sum(1 for c in CLA if c["evidence"]); nmc = sum(1 for c in CLA if c["model_card"])
     nds = len({b.get("dataset") for c in CLA for b in c["benchmarks"] if b.get("dataset")})
     cards = "\n".join(claim_card(c) for c in sorted(CLA, key=lambda c: -c["punch"]))
@@ -653,7 +658,7 @@ def build():
 <ol class="howto"><li><b>A published claim.</b> A paper or model card reports that the small model matches or beats a larger model on named benchmarks.</li>
 <li><b>The reference size.</b> The larger model's parameter count, from its own configuration (total parameters for mixture-of-experts models). If the size was never disclosed, the 2026 edition estimated it, and the claim is drawn gray and dashed.</li>
 <li><b>The ratio.</b> Punch Index = reference size ÷ the small model's size. A 1.5B model matching a 671B model scores 447×.</li>
-<li><b>The source check.</b> For this site each claim was traced back to its source. The source fully supports {sup['supported']} claims, partly supports {sup['partly supported']} (for example, the source wins only on some benchmarks, or the equivalent size is an extrapolation) and does not support {sup['not supported']}. The reason is given on each card.</li></ol>
+<li><b>The source check.</b> In {EDITION} every claim was traced back to its source. {ncorr} claims were corrected or reworded to match what the source shows and {len(removed)} were removed (listed below); each card says what changed. Of the {len(CLA)} that remain, the source fully supports {sup['supported']}{f" and partly supports {sup['partly supported']}" if sup['partly supported'] else ""}.</li></ol>
 <p class="note">{len(CLA)} claims; {nev} with per-benchmark scores, {nmc} with a model card, {nds} distinct benchmark datasets on Hugging Face. Claims are best-case and benchmark-specific, as reported by each source, and have not been reproduced. Found an error or a missing claim? <a href="{ISSUE}">Open an issue</a>.</p></section>
 <section id="claims-list"><h2>Every claim, with its sources</h2>
 <div class="filters claimfilters"><label class="grow">Search <input type="search" placeholder="Model, benchmark, reference" data-csearch></label>
@@ -662,6 +667,8 @@ def build():
 <label>Source check <select data-cf="support"><option value="">All</option><option>supported</option><option>partly supported</option><option>not supported</option></select></label>
 <label class="chk"><input type="checkbox" data-cnew> New in {EDITION} only</label><span class="count" aria-live="polite"></span></div>
 <div class="claims">{cards}</div></section>
+<section id="removed"><h2>Removed in {EDITION}</h2><p>Claims from the 2026 edition that the source check could not support. They remain in the paper's table without an equivalent size.</p>
+<ul class="removed">{"".join(f'<li><b>{E(p["model"])}</b>: {E(p["correction"].replace("Removed from the Punch Index in " + EDITION + ". ", ""))}' + (f' <a href="{E(p["paper"]["url"])}">Source</a>' if p.get("paper") else "") + "</li>" for p in removed)}</ul></section>
 <script type="application/json" id="figdata">{json.dumps({"edition": EDITION, "claims": [{k: v for k, v in c.items() if not (k.endswith("_html") or k.startswith("_sort_"))} for c in CLA]}, ensure_ascii=False).replace("</", "<\\/")}</script>"""
     open(os.path.join(OUT, "punch.html"), "w").write(page("punch.html", "The Punch Index · SLM living survey", body,
                                                           "Every effective-size claim behind the Punch Index for small language models, traced to its paper, Hugging Face model cards, benchmark datasets and scores."))

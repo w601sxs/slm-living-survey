@@ -46,7 +46,7 @@ with ThreadPoolExecutor(12) as ex:
     res = list(ex.map(lambda c: (*c, status(c[2])), checks))
 bad = [r for r in res if r[3] != 200]
 missing = [m for m in models if m not in {p["model"] for p in SRC}]
-extra = [p["model"] for p in SRC if p["model"] not in models]
+extra = [p["model"] for p in SRC if p["model"] not in models and p.get("status") != "removed"]
 for m, kind, url, st in bad:
     print(f"BROKEN  {m:24s} {kind:28s} {st}  {url}")
 for m in missing:
