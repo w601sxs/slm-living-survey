@@ -7,7 +7,7 @@ A survey of small language models (mostly 1–14B parameters, plus mixture-of-ex
 
 **Website: https://w601sxs.github.io/slm-living-survey/** (Punch Index, model explorer, interactive figures, searchable references). For agents: [llms.txt](https://w601sxs.github.io/slm-living-survey/llms.txt), [full text in Markdown](https://w601sxs.github.io/slm-living-survey/llms-full.txt), [data](https://w601sxs.github.io/slm-living-survey/data/). Missing a paper? [Suggest it](https://github.com/w601sxs/slm-living-survey/issues/new?template=paper-suggestion.yml).
 
-**Latest edition: Fall 2026 (2026.4), arXiv v3.** [Read on arXiv](https://arxiv.org/abs/2501.05465) · [PDF](https://arxiv.org/pdf/2501.05465)
+**Latest edition: Fall 2026 (2026.4), arXiv v3.** [Read on arXiv](https://arxiv.org/abs/2501.05465) · [PDF](https://arxiv.org/pdf/2501.05465) · [2-minute video overview](https://www.youtube.com/watch?v=p1a-_ZxrfFs)
 
 ## Editions
 

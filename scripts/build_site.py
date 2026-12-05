@@ -27,6 +27,7 @@ REPO = "w601sxs/slm-living-survey"
 SITE = "https://w601sxs.github.io/slm-living-survey/"
 GH = f"https://github.com/{REPO}"
 ISSUE = f"{GH}/issues/new?template=paper-suggestion.yml"
+VIDEO = "https://www.youtube.com/watch?v=p1a-_ZxrfFs"  # 2026.4 launch video
 E = lambda s: html.escape(str(s), quote=True)
 
 
@@ -615,7 +616,7 @@ def build():
     body = f"""<section class="hero"><p class="kicker">A living survey, updated quarterly · arXiv:2501.05465</p>
 <h1>Small Language Models (SLMs) Can Still Pack a Punch</h1>
 <p class="lede short">A survey of about 300 papers on small language models, mostly from 1 to 14 billion parameters together with mixture-of-experts models that activate a few billion parameters per token: which models exist, how they are built, how they are used, and how far their reported results reach.</p>
-<p class="actions"><a class="btn" href="{PDF}">Read the PDF ({SEASON})</a><a class="btn ghost" href="https://arxiv.org/abs/2501.05465">arXiv</a><a class="btn ghost" href="{ISSUE}">Suggest a paper</a></p></section>
+<p class="actions"><a class="btn" href="{PDF}">Read the PDF ({SEASON})</a><a class="btn ghost" href="https://arxiv.org/abs/2501.05465">arXiv</a><a class="btn ghost" href="{VIDEO}">Watch the 2-minute overview</a><a class="btn ghost" href="{ISSUE}">Suggest a paper</a></p></section>
 <section id="punch" class="headline"><h2>The Punch Index</h2>
 <p class="lede">How much bigger a model each small model is reported to match. Every row is a published claim: the dot is the model's own size, the arrow ends at the size of the model it matches, and the number is the ratio. Restricted to references of known size, the median has risen from <b>{stats.get('PunchEarly')}×</b> in 2023–24 to <b>{stats.get('PunchLate')}×</b> in 2025–26; the giant ratios of 2023 (up to 2,917×) all compare against models whose size was never disclosed, and are hidden until you include them.</p>
 <div class="bigstats"><div><span class="n">{stats.get('PunchEarly')}×</span><span class="cap">2023–24 median (n={stats.get('PunchEarlyN')})</span></div><span class="arrow">→</span><div><span class="n">{stats.get('PunchLate')}×</span><span class="cap">2025–26 median (n={stats.get('PunchLateN')})</span></div></div>
@@ -819,6 +820,10 @@ Notes for agents:
 - [Training recipes]({SITE}data/recipes.json): techniques reported by {len(REC)} families, each cell with its source (also .csv)
 - [Distillation lineage]({SITE}data/lineage.json): teacher-to-student edges with method and evidence (also .csv)
 - [All model tables (Markdown)]({SITE}models.md)
+
+## Video
+
+- [SLMs can still pack a punch : v3]({VIDEO}): 2-minute overview of the Fall 2026 edition (YouTube)
 
 ## Contribute
 
