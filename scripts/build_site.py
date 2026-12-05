@@ -151,18 +151,55 @@ def architectures():
 
 
 # ---------------------------------------------------------------- effective-size claims (Punch Index)
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+CLAIM_ALIAS = {"Tiny Llama": "TinyLlama", "Mistral": "Mistral 7B", "Code Llama": "Code Llama 7B", "Palm 3.8": "PaLM 2 (3.8B)",
+               "Palm 7": "PaLM 2 (7B)", "Qwen3-4B-Thinking-2507": "Qwen3-4B-Thinking", "DeepSeek-R1-0528-Qwen3-8B": "R1-0528-Qwen3-8B",
+               "GLM-4.1V-9B-Thinking": "GLM-4.1V-9B", "1B policy + TTS": "1B + TTS"}
+
+
+def claim_text():
+    """Claim sentence, eval datasets and survey citation key for each model, from Tables tab:model-specs and tab:model-specs-2026."""
+    out = {}
+    for f, lab in (("latex/main_paper.tex", "tab:model-specs"), ("latex/tab_effsize_2026.tex", "tab:model-specs-2026")):
+        src = read(f)
+        i = src.index("\\label{" + lab + "}")
+        a = src.rfind("\\begin{table", 0, i); b = src.index("\\end{table", i)
+        body = src[a:b]
+        body = body[body.index("\\midrule") + 8:] if "\\midrule" in body else body.split("\\hline", 2)[2]
+        for row in re.split(r"\\\\\s*(?:\\hline)?", body):
+            cells = [c.strip() for c in row.split("&")]
+            if len(cells) < 5:
+                continue
+            raw = cells[0]
+            key = (re.findall(r"\\cite\{([^}]*)\}", raw) or [""])[0]
+            name = re.sub(r"\\(cite|footnote)\{[^}]*\}", "", raw).strip()
+            name = CLAIM_ALIAS.get(name, name)
+            out[name] = {"claim": latex_plain(cells[2]), "eval_datasets": latex_plain(cells[4]), "cite": key}
+    return out
+
+
 def claims():
     src = read("scripts/punch_index.py")
     rows = re.search(r'ROWS = """(.*?)"""', src, re.S).group(1)
     est = ast.literal_eval(re.search(r"EST = (\{.*?\})", src, re.S).group(1))
     REF = {1: "dense reference", 2: "MoE reference (total params)", 3: "with test-time scaling"}
+    prov = {p["model"]: p for p in json.load(open(os.path.join(R, "scripts", "punch_sources.json")))}
+    txt = claim_text()
     out = []
     for line in rows.strip().splitlines():
         m, d, s, e, ed, ref = line.split("|")
         s, e = float(s), float(e)
-        out.append({"model": m, "date": d, "size_b": s, "equivalent_b": e, "punch": round(e / s, 2),
+        p, t = prov.get(m, {}), txt.get(m, {})
+        out.append({"model": m, "slug": slugify(m), "date": d, "size_b": s, "equivalent_b": e, "punch": round(e / s, 2),
                     "reference": REF[int(ref)], "reference_size_estimated": m in est,
-                    "new_in": "2026" if ed == "1" else edition_of(line.split("|")[0] + "|", "scripts/punch_index.py", in_text)})
+                    "new_in": "2026" if ed == "1" else edition_of(line.split("|")[0] + "|", "scripts/punch_index.py", in_text),
+                    "claim": t.get("claim", ""), "eval_datasets": t.get("eval_datasets", ""), "survey_ref": t.get("cite", ""),
+                    "paper": p.get("paper"), "model_card": p.get("model_card"), "reference_model": p.get("reference"),
+                    "evidence": p.get("evidence", []), "benchmarks": p.get("benchmarks", []), "note": p.get("note", ""),
+                    "source_support": p.get("support", "")})
     return sorted(out, key=lambda r: r["date"])
 
 
@@ -419,10 +456,10 @@ def table_md(env, caption):
 
 # ---------------------------------------------------------------- HTML
 def page(name, title, body, desc, extra_head=""):
-    nav = [("index.html", "Overview"), ("models.html", "Model explorer"), ("figures.html", "Interactive figures"),
+    nav = [("index.html", "Overview"), ("punch.html", "Punch Index"), ("models.html", "Model explorer"), ("figures.html", "Interactive figures"),
            ("references.html", "References")]
     links = "".join(f'<a href="{h}"{" aria-current=page" if h == name else ""}>{t}</a>' for h, t in nav)
-    md = {"index.html": "llms.txt", "models.html": "models.md", "references.html": "references.md", "figures.html": "models.md"}[name]
+    md = {"index.html": "llms.txt", "punch.html": "punch.md", "models.html": "models.md", "references.html": "references.md", "figures.html": "models.md"}[name]
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
@@ -453,7 +490,8 @@ def html_table(tid, cols, rows, facets=(), caption=""):
             sv = r.get("_sort_" + k, v if kind != "html" else re.sub("<[^>]+>", "", str(v)))
             tds.append(f'<td data-v="{E(sv)}">{cell}</td>')
         attrs = " ".join(f'data-{f}="{E(r.get(f, ""))}"' for f in facets)
-        body.append(f'<tr data-new="{1 if r.get("new_in") == EDITION else 0}" {attrs}>' + "".join(tds) + "</tr>")
+        rid = f' id="{E(r["_id"])}"' if r.get("_id") else ""
+        body.append(f'<tr{rid} data-new="{1 if r.get("new_in") == EDITION else 0}" {attrs}>' + "".join(tds) + "</tr>")
     filt = "".join(f'<label>{E(f.replace("_", " ").title())} <select data-facet="{f}"><option value="">All</option>' +
                    "".join(f'<option>{E(o)}</option>' for o in sorted({str(r.get(f, "")) for r in rows if r.get(f, "")})) +
                    "</select></label>" for f in facets)
@@ -463,6 +501,82 @@ def html_table(tid, cols, rows, facets=(), caption=""):
 <div class="scroll"><table id="{tid}" class="data">{f"<caption>{caption}</caption>" if caption else ""}<thead><tr>{head}</tr></thead><tbody>
 {chr(10).join(body)}
 </tbody></table></div></div>"""
+
+
+HF = "https://huggingface.co/"
+
+
+def hf_model(i):
+    return HF + i if i else ""
+
+
+def hf_data(b):
+    return (HF + "datasets/" + b["dataset"]) if b.get("dataset") else (b.get("url") or "")
+
+
+def num(v):
+    return ("%g" % v) if isinstance(v, (int, float)) else ("–" if v in (None, "") else E(str(v)))
+
+
+def claim_card(c):
+    """Static HTML card with the full trace for one Punch Index claim."""
+    rm = c.get("reference_model") or {}
+    a = lambda href, text, cls="": f'<a href="{E(href)}"{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}>{text}</a>' if href else text
+    small = a(hf_model(c.get("model_card")), E(c["model"]))
+    refn = E(rm.get("name") or "reference model")
+    refl = a(hf_model(rm.get("card")), refn)
+    est = c["reference_size_estimated"]
+    ev = []
+    for x in c.get("evidence", []):
+        sm, rf = x.get("small"), x.get("ref")
+        bar = ""
+        if isinstance(sm, (int, float)) and isinstance(rf, (int, float)):
+            top = max(sm, rf, 1e-9) if max(sm, rf) > 100 else 100.0
+            bar = (f'<span class="bars"><span class="b s" style="width:{100*sm/top:.1f}%"></span>'
+                   f'<span class="b r" style="width:{100*rf/top:.1f}%"></span></span>')
+        bmk = next((b for b in c.get("benchmarks", []) if b.get("name", "").lower() == str(x.get("benchmark", "")).lower()), None)
+        bname = a(hf_data(bmk), E(x.get("benchmark", ""))) if bmk else E(x.get("benchmark", ""))
+        ev.append(f'<tr><td>{bname}<div class="sub"{f' title="Source location: {E(x["where"])}"' if x.get("where") else ""}>{E(x.get("metric", ""))}{" · " + E(x["where"][:38] + ("…" if len(x["where"]) > 38 else "")) if x.get("where") else ""}</div></td>'
+                  f'<td class="v s">{num(sm)}</td><td class="v r">{num(rf)}<div class="sub" title="{E(x.get("ref_model", ""))}">{E(short(x.get("ref_model", ""), 26))}</div></td><td class="barc">{bar}</td></tr>')
+    evid = (f'<table class="ev"><thead><tr><th>Benchmark</th><th class="v">{E(c["model"])}</th><th class="v">Reference</th><th></th></tr></thead><tbody>{"".join(ev)}</tbody></table>'
+            if ev else '<p class="sub">No per-benchmark scores are recorded for this claim; see the source.</p>')
+    chips = "".join(f'<li>{a(hf_data(b), E(b.get("name", "")))}{"<span class=hf>HF</span>" if b.get("dataset") else ""}</li>' for b in c.get("benchmarks", []))
+    links = []
+    src = ""
+    if c.get("paper"):
+        src = f'<p class="src"><span class="sub">Source</span> {a(c["paper"].get("url"), E(c["paper"].get("title") or c["paper"].get("url")))}</p>'
+        links.append(a(c["paper"].get("url"), "Paper", "chip"))
+    if c.get("model_card"):
+        links.append(a(hf_model(c["model_card"]), "Model card", "chip"))
+    if rm.get("card"):
+        links.append(a(hf_model(rm["card"]), "Reference model card", "chip"))
+    if c.get("survey_ref"):
+        links.append(a("references.html#ref-" + slugify(c["survey_ref"]), "In the survey's references", "chip"))
+    caveat = []
+    if est:
+        caveat.append("The reference model's size was never disclosed; the 2026 edition estimated it, so this ratio is an upper bound.")
+    if c.get("note"):
+        caveat.append(E(c["note"]))
+    return f"""<article class="claim{' est' if est else ''}" id="c-{c['slug']}" data-period="{'early' if c['date'] < '2025' else 'late'}" data-ref="{E(c['reference'])}" data-known="{0 if est else 1}" data-new="{1 if c['new_in'] == EDITION else 0}" data-support="{E(c.get('source_support', ''))}">
+<header><div><h3>{small} {badge(c['new_in'])}</h3><div class="sub">{E(c['date'])} · {num(c['size_b'])}B parameters</div></div>
+<div class="ratio{' muted' if est else ''}"><b>{fmt_ratio(c['punch'])}×</b><span>Punch Index</span>{f'<i class="sup {slugify(c["source_support"])}" title="Does the cited source support the survey&#39;s claim and equivalent size?">{E(c["source_support"])}</i>' if c.get("source_support") else ''}</div></header>
+<p class="chain"><span class="node">{small}<em>{num(c['size_b'])}B</em></span><span class="arr" data-kind="{E(c['reference'])}{' est' if est else ''}">matches</span><span class="node">{refl}<em>{num(c['equivalent_b'])}B{' (estimated)' if est else ''}</em></span></p>
+{f'<p class="sub refsize">{E(rm["size_note"])}</p>' if rm.get("size_note") else ''}
+<blockquote>{E(c['claim'])}</blockquote>
+{evid}
+{f'<div class="bm"><span class="sub">Benchmarks</span><ul>{chips}</ul></div>' if chips else ''}
+{src}<div class="links">{" ".join(links)}</div>
+{''.join(f'<p class="caveat">{x}</p>' for x in caveat)}
+</article>"""
+
+
+def short(t, n):
+    t = str(t or "")
+    return t if len(t) <= n else t[:n - 1] + "…"
+
+
+def fmt_ratio(r):
+    return f"{r:.1f}" if r < 10 else f"{r:,.0f}"
 
 
 def build():
@@ -503,9 +617,9 @@ def build():
 <section id="punch" class="headline"><h2>The Punch Index</h2>
 <p class="lede">How much bigger a model each small model is reported to match. Every row is a published claim: the dot is the model's own size, the arrow ends at the size of the model it matches, and the number is the ratio. Restricted to references of known size, the median has risen from <b>{stats.get('PunchEarly')}×</b> in 2023–24 to <b>{stats.get('PunchLate')}×</b> in 2025–26; the giant ratios of 2023 (up to 2,917×) all compare against models whose size was never disclosed, and are hidden until you include them.</p>
 <div class="bigstats"><div><span class="n">{stats.get('PunchEarly')}×</span><span class="cap">2023–24 median (n={stats.get('PunchEarlyN')})</span></div><span class="arrow">→</span><div><span class="n">{stats.get('PunchLate')}×</span><span class="cap">2025–26 median (n={stats.get('PunchLateN')})</span></div></div>
-<div class="fig" data-fig="punch" data-known="1"></div>
-<p class="note">Claims are best-case and benchmark-specific, as reported by each paper. Data: <a href="data/claims.json">claims.json</a> · <a href="models.html#claims">table view</a>.</p></section>
-<script type="application/json" id="figdata">{json.dumps({"edition": EDITION, "claims": [{k: v for k, v in c.items() if k != "model_html"} for c in CLA]}, ensure_ascii=False).replace("</", "<\\/")}</script>
+<div class="fig" data-fig="punch" data-known="1" data-href="punch.html"></div>
+<p class="note">Claims are best-case and benchmark-specific, as reported by each paper. Click any row to see where its number comes from: the paper, the model cards, the benchmarks and the scores. <a href="punch.html">All {len(CLA)} claims with sources →</a> · <a href="data/claims.json">claims.json</a></p></section>
+<script type="application/json" id="figdata">{json.dumps({"edition": EDITION, "claims": CLA}, ensure_ascii=False).replace("</", "<\\/")}</script>
 <section class="stats"><div><b>{len(REF)}</b><span>works cited</span></div><div><b>{n_new_refs}</b><span>added in {EDITION}</span></div>
 <div><b>{len(REL)}</b><span>model releases on the timelines</span></div><div><b>{stats.get('PunchLate', '?')}×</b><span>median Punch Index, 2025–26 (known references)</span></div></section>
 <section><h2>New in {EDITION}</h2><p>{len(new_models)} releases from 2025 and 2026 on the timeline, {sum(r['new_in']==EDITION for r in ARC)} new architecture rows, {sum(c['new_in']==EDITION for c in CLA)} new effective-size claims, {len(REC)} recipe families and {n_new_refs} new references. Rows added in this edition carry a <span class="new">new in {EDITION}</span> tag in every table.</p>
@@ -525,6 +639,33 @@ def build():
     open(os.path.join(OUT, "index.html"), "w").write(page("index.html", "Small Language Models Can Still Pack a Punch: A Living Survey", body,
                                                           "A living survey of small language models, updated quarterly, with a model explorer, interactive figures and searchable references."))
 
+    # ---- punch index page: chart + one traceable card per claim
+    from collections import Counter
+    sup = Counter(c["source_support"] for c in CLA)
+    nev = sum(1 for c in CLA if c["evidence"]); nmc = sum(1 for c in CLA if c["model_card"])
+    nds = len({b.get("dataset") for c in CLA for b in c["benchmarks"] if b.get("dataset")})
+    cards = "\n".join(claim_card(c) for c in sorted(CLA, key=lambda c: -c["punch"]))
+    body = f"""<h1>The Punch Index</h1>
+<p class="lede">How much bigger a model each small model is reported to match, and exactly where each number comes from. Click a row of the chart to jump to its claim: the paper, the model cards on Hugging Face, the benchmark datasets and the scores that put the arrowhead where it is.</p>
+<div class="bigstats"><div><span class="n">{stats.get('PunchEarly')}×</span><span class="cap">2023–24 median (n={stats.get('PunchEarlyN')})</span></div><span class="arrow">→</span><div><span class="n">{stats.get('PunchLate')}×</span><span class="cap">2025–26 median (n={stats.get('PunchLateN')})</span></div><div class="aside">known-size references only; {stats.get('PunchEst')}× median over the {stats.get('PunchEstN')} estimated ones</div></div>
+<div class="fig" data-fig="punch" data-known="0" data-href=""></div>
+<section id="how"><h2>How a claim becomes a number</h2>
+<ol class="howto"><li><b>A published claim.</b> A paper or model card reports that the small model matches or beats a larger model on named benchmarks.</li>
+<li><b>The reference size.</b> The larger model's parameter count, from its own configuration (total parameters for mixture-of-experts models). If the size was never disclosed, the 2026 edition estimated it, and the claim is drawn gray and dashed.</li>
+<li><b>The ratio.</b> Punch Index = reference size ÷ the small model's size. A 1.5B model matching a 671B model scores 447×.</li>
+<li><b>The source check.</b> For this site each claim was traced back to its source. The source fully supports {sup['supported']} claims, partly supports {sup['partly supported']} (for example, the source wins only on some benchmarks, or the equivalent size is an extrapolation) and does not support {sup['not supported']}. The reason is given on each card.</li></ol>
+<p class="note">{len(CLA)} claims; {nev} with per-benchmark scores, {nmc} with a model card, {nds} distinct benchmark datasets on Hugging Face. Claims are best-case and benchmark-specific, as reported by each source, and have not been reproduced. Found an error or a missing claim? <a href="{ISSUE}">Open an issue</a>.</p></section>
+<section id="claims-list"><h2>Every claim, with its sources</h2>
+<div class="filters claimfilters"><label class="grow">Search <input type="search" placeholder="Model, benchmark, reference" data-csearch></label>
+<label>Period <select data-cf="period"><option value="">All</option><option value="early">2023–2024</option><option value="late">2025–2026</option></select></label>
+<label>Reference <select data-cf="known"><option value="">All</option><option value="1">size known</option><option value="0">size estimated</option></select></label>
+<label>Source check <select data-cf="support"><option value="">All</option><option>supported</option><option>partly supported</option><option>not supported</option></select></label>
+<label class="chk"><input type="checkbox" data-cnew> New in {EDITION} only</label><span class="count" aria-live="polite"></span></div>
+<div class="claims">{cards}</div></section>
+<script type="application/json" id="figdata">{json.dumps({"edition": EDITION, "claims": [{k: v for k, v in c.items() if not (k.endswith("_html") or k.startswith("_sort_"))} for c in CLA]}, ensure_ascii=False).replace("</", "<\\/")}</script>"""
+    open(os.path.join(OUT, "punch.html"), "w").write(page("punch.html", "The Punch Index · SLM living survey", body,
+                                                          "Every effective-size claim behind the Punch Index for small language models, traced to its paper, Hugging Face model cards, benchmark datasets and scores."))
+
     # ---- models
     for r in REL:
         r["model_html"] = E(r["model"]) + " " + badge(r["new_in"])
@@ -537,11 +678,19 @@ def build():
     arc_t = html_table("architectures", [("model_html", "Model", "html")] + [(k, lbl, "num") for k, lbl in zip(COLS_ARCH, ["dim", "layers", "head dim", "FFN", "heads", "KV heads", "window", "context", "vocab"])]
                        + [("layer_mix", "Layer mix", "text"), ("source_table", "Table", "text")], ARC, facets=("source_table",))
     for r in CLA:
-        r["model_html"] = E(r["model"]) + " " + badge(r["new_in"])
+        nm = f'<a href="{HF + r["model_card"]}">{E(r["model"])}</a>' if r.get("model_card") else E(r["model"])
+        r["model_html"] = nm + " " + badge(r["new_in"])
+        r["_sort_model_html"] = r["model"]
         r["reference_size"] = "estimated" if r["reference_size_estimated"] else "known"
+        rm = r.get("reference_model") or {}
+        r["ref_html"] = (f'<a href="{HF + rm["card"]}">{E(rm.get("name", ""))}</a>' if rm.get("card") else E(rm.get("name", ""))) or "–"
+        r["_sort_ref_html"] = rm.get("name", "")
+        r["trace_html"] = f'<a href="punch.html#c-{r["slug"]}">sources →</a>'
+        r["_sort_trace_html"] = r["slug"]
     cla_t = html_table("claims", [("model_html", "Model", "html"), ("date", "Date", "text"), ("size_b", "Size (B)", "num"),
                                   ("equivalent_b", "Matches size (B)", "num"), ("punch", "Punch Index", "num"),
-                                  ("reference", "Reference", "text"), ("reference_size", "Reference size", "text")], CLA, facets=("reference_size", "reference"))
+                                  ("ref_html", "Matches", "html"), ("reference", "Reference type", "text"), ("reference_size", "Reference size", "text"),
+                                  ("trace_html", "Trace", "html")], CLA, facets=("reference_size", "reference"))
     sym = {"Y": '<span class="y" title="reported">●</span>', "N": '<span class="n" title="not reported">·</span>', "?": '<span class="q" title="unclear">?</span>'}
     rrows = []
     for r in REC:
@@ -567,10 +716,11 @@ def build():
     fig_data = {"edition": EDITION, "releases": REL, "claims": CLA, "lineage": LIN,
                 "atlas": {"rows": [n for n, _ in atlas_rows()], "refs": [{k: r[k] for k in ("key", "title", "year", "area", "new_in")} for r in REF]}}
     for r in fig_data["releases"] + fig_data["claims"]:
-        r.pop("model_html", None)
+        for k in [k for k in r if k.endswith("_html") or k.startswith("_sort_")]:
+            r.pop(k)
     body = f"""<h1>Interactive figures</h1><p class="lede">The survey's data figures, redrawn from the same data. Hover or tap a mark for details; every figure has a table view in the <a href="models.html">model explorer</a> or on the <a href="references.html">references page</a>.</p>
 <section id="timeline"><h2>Release timeline, 2023–2026</h2><p>Each mark is a release, by developer and date of its technical report. Shape and color give the architecture class.</p><div class="fig" data-fig="timeline"></div></section>
-<section id="punch"><h2>Punch Index</h2><p>The ratio of the size a model is reported to match to its own size, on a log scale. Each row runs from a model's own size to the size it is reported to match; gray dashed arrows compare against references of undisclosed (estimated) size. Medians for references of known size: {stats.get('PunchEarly')}× in 2023–24 (n={stats.get('PunchEarlyN')}) and {stats.get('PunchLate')}× in 2025–26 (n={stats.get('PunchLateN')}).</p><div class="fig" data-fig="punch"></div></section>
+<section id="punch"><h2>Punch Index</h2><p>The ratio of the size a model is reported to match to its own size, on a log scale. Each row runs from a model's own size to the size it is reported to match; gray dashed arrows compare against references of undisclosed (estimated) size. Medians for references of known size: {stats.get('PunchEarly')}× in 2023–24 (n={stats.get('PunchEarlyN')}) and {stats.get('PunchLate')}× in 2025–26 (n={stats.get('PunchLateN')}).</p><div class="fig" data-fig="punch" data-href="punch.html"></div></section>
 <section id="lineage"><h2>Who taught whom</h2><p>Documented teacher-to-student distillation. Hover a teacher or student to highlight its links; line style gives the method.</p><div class="fig" data-fig="lineage"></div></section>
 <section id="atlas"><h2>SLM Atlas</h2><p>Each dot is a cited work, placed by the area where the survey first discusses it and its year. Orange dots were added in {EDITION}.</p><div class="fig" data-fig="atlas"></div></section>
 <script type="application/json" id="figdata">{json.dumps(fig_data, ensure_ascii=False).replace("</", "<\\/")}</script>"""
@@ -583,6 +733,7 @@ def build():
         r["title_html"] = (f'<a href="{E(r["url"])}">{t}</a>' if r["url"] else t) + " " + badge(r["new_in"]) + \
             f'<div class="sub">{E(r["authors"])}{" · " + E(r["venue"]) if r["venue"] else ""}</div>'
         r["_sort_title_html"] = r["title"]
+        r["_id"] = "ref-" + slugify(r["key"])
     ref_t = html_table("refs", [("title_html", "Work", "html"), ("year", "Year", "num"), ("area", "Area", "text"), ("new_in", "Added", "text")],
                        REF, facets=("area", "year", "new_in"))
     body = f"""<h1>References</h1><p class="lede">All {len(REF)} works cited in the {SEASON} edition, with the area of the survey where each is first discussed. {n_new_refs} were added in {EDITION}. Missing something? <a href="{ISSUE}">Suggest a paper</a>.</p>{ref_t}"""
@@ -613,6 +764,29 @@ def build():
           "\nSources for every recipe cell are in data/recipes.json.\n",
           "\n## Distillation edges\n", mdtab(LIN["edges"], [("Teacher", "teacher"), ("Student", "student"), ("Date", "date"), ("Method", "method"), ("Source", "source_url")])]
     open(os.path.join(OUT, "models.md"), "w").write("\n".join(mm) + "\n")
+    # punch.md: the full trace of every claim, for agents
+    pm = [f"# Punch Index claims with sources, edition {EDITION}\n",
+          "Punch Index = size of the reference model a small model is reported to match ÷ the small model's size. "
+          "Each entry gives the claim as written in the survey, the source, Hugging Face model and dataset cards, and the scores. "
+          "Reference sizes marked estimated were never disclosed and were estimated in the 2026 edition. Results are as reported, not reproduced.\n"]
+    for c in sorted(CLA, key=lambda c: -c["punch"]):
+        rm = c.get("reference_model") or {}
+        pm.append(f'<a id="c-{c["slug"]}"></a>\n## {c["model"]}: {fmt_ratio(c["punch"])}×\n')
+        pm.append(f'- {c["size_b"]:g}B, {c["date"]}; matches {rm.get("name") or "a reference model"} at {c["equivalent_b"]:g}B'
+                  f'{" (estimated size)" if c["reference_size_estimated"] else ""}; {c["reference"]}')
+        if rm.get("size_note"): pm.append(f'- Reference size: {rm["size_note"]}')
+        pm.append(f'- Claim in the survey: {c["claim"]}')
+        if c.get("paper"): pm.append(f'- Source: [{c["paper"].get("title") or c["paper"].get("url")}]({c["paper"].get("url")})')
+        if c.get("model_card"): pm.append(f'- Model card: {HF}{c["model_card"]}')
+        if rm.get("card"): pm.append(f'- Reference model card: {HF}{rm["card"]}')
+        for x in c.get("evidence", []):
+            pm.append(f'- Score: {x.get("benchmark")} ({x.get("metric", "")}): {x.get("small")} vs. {x.get("ref")} for {x.get("ref_model", "the reference")}'
+                      f'{" [" + x["where"] + "]" if x.get("where") else ""}')
+        bl = [f'[{b["name"]}]({hf_data(b)})' if hf_data(b) else b["name"] for b in c.get("benchmarks", [])]
+        if bl: pm.append("- Benchmarks: " + ", ".join(bl))
+        if c.get("note"): pm.append(f'- Caveat: {c["note"]}')
+        pm.append("")
+    open(os.path.join(OUT, "punch.md"), "w").write("\n".join(pm) + "\n")
 
     llms = f"""# Small Language Models (SLMs) Can Still Pack a Punch: A Living Survey
 
@@ -633,7 +807,8 @@ Notes for agents:
 
 - [Releases]({SITE}data/releases.json): {len(REL)} SLM releases, 2023-2026, with developer, date and architecture class (also .csv)
 - [Architectures]({SITE}data/architectures.json): layer counts, widths, heads, context and vocabulary from released configurations (also .csv)
-- [Effective-size claims]({SITE}data/claims.json): the {len(CLA)} claims behind the Punch Index (also .csv)
+- [Punch Index claims with sources (Markdown)]({SITE}punch.md): every effective-size claim with its paper, Hugging Face model and dataset cards, and the scores behind it
+- [Effective-size claims]({SITE}data/claims.json): the {len(CLA)} claims behind the Punch Index, with the same provenance fields (also .csv)
 - [Training recipes]({SITE}data/recipes.json): techniques reported by {len(REC)} families, each cell with its source (also .csv)
 - [Distillation lineage]({SITE}data/lineage.json): teacher-to-student edges with method and evidence (also .csv)
 - [All model tables (Markdown)]({SITE}models.md)
@@ -649,7 +824,7 @@ Notes for agents:
 """
     open(os.path.join(OUT, "llms.txt"), "w").write(llms)
     open(os.path.join(OUT, "llms-full.txt"), "w").write(survey)
-    urls = ["", "models.html", "figures.html", "references.html", "survey.md", "models.md", "references.md", "llms.txt"]
+    urls = ["", "punch.html", "punch.md", "models.html", "figures.html", "references.html", "survey.md", "models.md", "references.md", "llms.txt"]
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
                                                       "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in urls) + "</urlset>\n")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")

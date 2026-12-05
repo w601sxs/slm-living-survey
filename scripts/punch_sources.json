@@ -1,0 +1,2329 @@
+[
+ {
+  "model": "TinyLlama",
+  "paper": {
+   "title": "TinyLlama: An Open-Source Small Language Model",
+   "url": "https://arxiv.org/abs/2401.02385"
+  },
+  "model_card": "TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T",
+  "reference": {
+   "name": "OPT-1.3B (also Pythia-1.4B)",
+   "card": "facebook/opt-1.3b",
+   "size_note": "OPT-1.3B, open weights, 1.3B parameters"
+  },
+  "evidence": [
+   {
+    "benchmark": "Commonsense avg (HellaSwag, OBQA, WinoGrande, ARC-c, ARC-e, BoolQ, PIQA)",
+    "metric": "zero-shot acc avg",
+    "small": 52.99,
+    "ref": 51.44,
+    "ref_model": "OPT-1.3B",
+    "where": "Table 3 (TinyLlama v1.0)"
+   },
+   {
+    "benchmark": "HellaSwag",
+    "metric": "zero-shot acc",
+    "small": 59.2,
+    "ref": 53.65,
+    "ref_model": "OPT-1.3B",
+    "where": "Table 3"
+   },
+   {
+    "benchmark": "MMLU",
+    "metric": "5-shot acc",
+    "small": 25.34,
+    "ref": 24.9,
+    "ref_model": "OPT-1.3B",
+    "where": "Table 4 (InstructEval)"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "HellaSwag",
+    "dataset": "Rowan/hellaswag",
+    "url": null
+   },
+   {
+    "name": "OpenBookQA",
+    "dataset": "allenai/openbookqa",
+    "url": null
+   },
+   {
+    "name": "ARC",
+    "dataset": "allenai/ai2_arc",
+    "url": null
+   },
+   {
+    "name": "BoolQ",
+    "dataset": "google/boolq",
+    "url": null
+   },
+   {
+    "name": "PIQA",
+    "dataset": "ybisk/piqa",
+    "url": null
+   },
+   {
+    "name": "MMLU",
+    "dataset": "cais/mmlu",
+    "url": null
+   }
+  ],
+  "note": "Supported: paper compares against OPT-1.3B, Pythia-1.0B and Pythia-1.4B. Table 3 also includes WinoGrande (not in survey list). TinyLlama v1.0 trails OPT-1.3B on BoolQ (57.83 vs 60.83) and WinoGrande (59.12 vs 59.59).",
+  "support": "supported"
+ },
+ {
+  "model": "Mistral 7B",
+  "paper": {
+   "title": "Mistral 7B",
+   "url": "https://arxiv.org/abs/2310.06825"
+  },
+  "model_card": "mistralai/Mistral-7B-v0.1",
+  "reference": {
+   "name": "Llama 2 13B (Table 2); Llama 1 34B only in Figure 4",
+   "card": "meta-llama/Llama-2-13b-hf",
+   "size_note": "Llama 2 13B, open weights"
+  },
+  "evidence": [
+   {
+    "benchmark": "MMLU",
+    "metric": "acc",
+    "small": 60.1,
+    "ref": 55.6,
+    "ref_model": "Llama 2 13B",
+    "where": "Table 2"
+   },
+   {
+    "benchmark": "GSM8K",
+    "metric": "acc",
+    "small": 52.2,
+    "ref": 34.3,
+    "ref_model": "Llama 2 13B",
+    "where": "Table 2"
+   },
+   {
+    "benchmark": "HumanEval",
+    "metric": "pass@1",
+    "small": 30.5,
+    "ref": 18.9,
+    "ref_model": "Llama 2 13B",
+    "where": "Table 2"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "MMLU",
+    "dataset": "cais/mmlu",
+    "url": null
+   },
+   {
+    "name": "HellaSwag",
+    "dataset": "Rowan/hellaswag",
+    "url": null
+   },
+   {
+    "name": "WinoGrande",
+    "dataset": "allenai/winogrande",
+    "url": null
+   },
+   {
+    "name": "PIQA",
+    "dataset": "ybisk/piqa",
+    "url": null
+   },
+   {
+    "name": "ARC",
+    "dataset": "allenai/ai2_arc",
+    "url": null
+   },
+   {
+    "name": "NaturalQuestions",
+    "dataset": "google-research-datasets/natural_questions",
+    "url": null
+   },
+   {
+    "name": "TriviaQA",
+    "dataset": "mandarjoshi/trivia_qa",
+    "url": null
+   },
+   {
+    "name": "HumanEval",
+    "dataset": "openai/openai_humaneval",
+    "url": null
+   },
+   {
+    "name": "MBPP",
+    "dataset": "google-research-datasets/mbpp",
+    "url": null
+   },
+   {
+    "name": "MATH",
+    "dataset": "EleutherAI/hendrycks_math",
+    "url": null
+   },
+   {
+    "name": "GSM8K",
+    "dataset": "openai/gsm8k",
+    "url": null
+   }
+  ],
+  "note": "The 38B figure is not in the source. Section 3 ('Size and Efficiency', Figure 5) says that on reasoning, comprehension and MMLU, Mistral 7B matches a Llama 2 model 'with more than 3x its size' (so >21B), and on knowledge benchmarks only 1.9x (~13B). The paper outperforms Llama 1 34B on most benchmarks (Figure 4, no table values). 38B looks like an extrapolation or reading of Figure 5, not a stated number. Mistral and Llama 2 13B tie on NQ (28.8 vs 29.0).",
+  "support": "partly supported"
+ },
+ {
+  "model": "Zephyr",
+  "paper": {
+   "title": "Zephyr: Direct Distillation of LM Alignment",
+   "url": "https://arxiv.org/abs/2310.16944"
+  },
+  "model_card": "HuggingFaceH4/zephyr-7b-beta",
+  "reference": {
+   "name": "Llama2-Chat-70B",
+   "card": "meta-llama/Llama-2-70b-chat-hf",
+   "size_note": "Llama 2 70B chat, open weights"
+  },
+  "evidence": [
+   {
+    "benchmark": "MT-Bench",
+    "metric": "score (GPT-4 judge)",
+    "small": 7.34,
+    "ref": 6.86,
+    "ref_model": "Llama2-Chat-70B",
+    "where": "Table 1"
+   },
+   {
+    "benchmark": "MT-Bench",
+    "metric": "score (GPT-4 judge)",
+    "small": 7.34,
+    "ref": 6.84,
+    "ref_model": "Mistral-Instruct v0.1 (7B)",
+    "where": "Table 1"
+   },
+   {
+    "benchmark": "AlpacaEval",
+    "metric": "win rate %",
+    "small": 90.6,
+    "ref": 92.66,
+    "ref_model": "Llama2-Chat-70B",
+    "where": "Table 1"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "MT-Bench",
+    "dataset": "HuggingFaceH4/mt_bench_prompts",
+    "url": "https://github.com/lm-sys/FastChat/tree/main/fastchat/llm_judge"
+   },
+   {
+    "name": "AlpacaEval",
+    "dataset": "tatsu-lab/alpaca_eval",
+    "url": null
+   }
+  ],
+  "note": "The 'outperforms Mistral' claim is supported (MT-Bench 7.34 vs 6.84 for Mistral-Instruct). The 38B equivalent is inherited from the survey's Mistral figure, not from this paper. The paper's own claim is stronger: it beats Llama2-Chat-70B on MT-Bench but is slightly lower on AlpacaEval (90.60 vs 92.66, within two standard deviations), and is below WizardLM-70B on MT-Bench (7.71).",
+  "support": "partly supported"
+ },
+ {
+  "model": "Phi-1",
+  "paper": {
+   "title": "Textbooks Are All You Need",
+   "url": "https://arxiv.org/abs/2306.11644"
+  },
+  "model_card": "microsoft/phi-1",
+  "reference": {
+   "name": "GPT-3.5",
+   "card": null,
+   "size_note": "Undisclosed by OpenAI; the phi-1 paper's Table 1 lists GPT-3.5 as 175B. PaLM-Coder (540B, also in Table 1) is outperformed too."
+  },
+  "evidence": [
+   {
+    "benchmark": "HumanEval",
+    "metric": "pass@1",
+    "small": 50.6,
+    "ref": 47.0,
+    "ref_model": "GPT-3.5",
+    "where": "Table 1"
+   },
+   {
+    "benchmark": "HumanEval",
+    "metric": "pass@1",
+    "small": 50.6,
+    "ref": 35.9,
+    "ref_model": "PaLM-Coder 540B",
+    "where": "Table 1"
+   },
+   {
+    "benchmark": "MBPP",
+    "metric": "pass@1",
+    "small": 55.5,
+    "ref": 47.0,
+    "ref_model": "PaLM-Coder 540B",
+    "where": "Table 1"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "HumanEval",
+    "dataset": "openai/openai_humaneval",
+    "url": null
+   },
+   {
+    "name": "MBPP",
+    "dataset": "google-research-datasets/mbpp",
+    "url": null
+   }
+  ],
+  "note": "Supported for code only. Table 1 also has Codex-12B (28.8 HumanEval) and CodeGen-Mono-16.1B (29.3 / 35.3). Scores are self-reported and collected from the cited papers; there is no GPT-3.5 MBPP score. The 175B for GPT-3.5 comes from the paper's table, but OpenAI has not confirmed it.",
+  "support": "supported"
+ },
+ {
+  "model": "Phi-1.5",
+  "paper": {
+   "title": "Textbooks Are All You Need II: phi-1.5 technical report",
+   "url": "https://arxiv.org/abs/2309.05463"
+  },
+  "model_card": "microsoft/phi-1_5",
+  "reference": {
+   "name": "Vicuna-13B (v1.1)",
+   "card": "lmsys/vicuna-13b-v1.1",
+   "size_note": "Vicuna-13B, open weights (Llama-13B fine-tune)"
+  },
+  "evidence": [
+   {
+    "benchmark": "WinoGrande",
+    "metric": "zero-shot acc",
+    "small": 0.734,
+    "ref": 0.708,
+    "ref_model": "Vicuna-13B (v1.1)",
+    "where": "Table 2"
+   },
+   {
+    "benchmark": "ARC-Challenge",
+    "metric": "zero-shot acc",
+    "small": 0.444,
+    "ref": 0.432,
+    "ref_model": "Vicuna-13B (v1.1)",
+    "where": "Table 2"
+   },
+   {
+    "benchmark": "BoolQ",
+    "metric": "zero-shot acc",
+    "small": 0.758,
+    "ref": 0.835,
+    "ref_model": "Vicuna-13B (v1.1)",
+    "where": "Table 2"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "WinoGrande",
+    "dataset": "allenai/winogrande",
+    "url": null
+   },
+   {
+    "name": "ARC-Easy",
+    "dataset": "allenai/ai2_arc",
+    "url": null
+   },
+   {
+    "name": "ARC-Challenge",
+    "dataset": "allenai/ai2_arc",
+    "url": null
+   },
+   {
+    "name": "BoolQ",
+    "dataset": "google/boolq",
+    "url": null
+   },
+   {
+    "name": "SIQA",
+    "dataset": "allenai/social_i_qa",
+    "url": null
+   }
+  ],
+  "note": "Mostly supported: Section 3 says phi-1.5 'achieves comparable results to Llama2-7B, Falcon-7B and Vicuna-13B on nearly all of the benchmarks'. But it is 'comparable', not 'better', against 13B: it trails Vicuna-13B on BoolQ (0.758 vs 0.835), is about equal on ARC-Easy (0.756 vs 0.754), and trails Llama2-7B on ARC-Easy (0.763). Elsewhere the abstract says 'comparable to models 5x larger', which points to roughly 7B, not 13B.",
+  "support": "partly supported"
+ },
+ {
+  "model": "Phi-2",
+  "paper": {
+   "title": "Phi-2: The surprising power of small language models (Microsoft Research blog)",
+   "url": "https://www.microsoft.com/en-us/research/blog/phi-2-the-surprising-power-of-small-language-models/"
+  },
+  "model_card": "microsoft/phi-2",
+  "reference": {
+   "name": "Llama-2-70B",
+   "card": "meta-llama/Llama-2-70b-hf",
+   "size_note": "Llama 2 70B, open weights"
+  },
+  "evidence": [
+   {
+    "benchmark": "Coding (HumanEval, MBPP avg)",
+    "metric": "avg score",
+    "small": 53.7,
+    "ref": 38.3,
+    "ref_model": "Llama-2-70B",
+    "where": "Blog Table 1"
+   },
+   {
+    "benchmark": "Math (GSM8K)",
+    "metric": "8-shot acc",
+    "small": 61.1,
+    "ref": 64.1,
+    "ref_model": "Llama-2-70B",
+    "where": "Blog Table 1"
+   },
+   {
+    "benchmark": "Commonsense reasoning (PIQA, WinoGrande, ARC-e/c, SIQA avg)",
+    "metric": "avg score",
+    "small": 68.8,
+    "ref": 69.2,
+    "ref_model": "Llama-2-70B",
+    "where": "Blog Table 1"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "BIG-Bench Hard",
+    "dataset": "lukaemon/bbh",
+    "url": null
+   },
+   {
+    "name": "PIQA",
+    "dataset": "ybisk/piqa",
+    "url": null
+   },
+   {
+    "name": "WinoGrande",
+    "dataset": "allenai/winogrande",
+    "url": null
+   },
+   {
+    "name": "ARC",
+    "dataset": "allenai/ai2_arc",
+    "url": null
+   },
+   {
+    "name": "SIQA",
+    "dataset": "allenai/social_i_qa",
+    "url": null
+   },
+   {
+    "name": "HellaSwag",
+    "dataset": "Rowan/hellaswag",
+    "url": null
+   },
+   {
+    "name": "OpenBookQA",
+    "dataset": "allenai/openbookqa",
+    "url": null
+   },
+   {
+    "name": "MMLU",
+    "dataset": "cais/mmlu",
+    "url": null
+   },
+   {
+    "name": "SQuADv2",
+    "dataset": "rajpurkar/squad_v2",
+    "url": null
+   },
+   {
+    "name": "BoolQ",
+    "dataset": "google/boolq",
+    "url": null
+   },
+   {
+    "name": "GSM8K",
+    "dataset": "openai/gsm8k",
+    "url": null
+   },
+   {
+    "name": "HumanEval",
+    "dataset": "openai/openai_humaneval",
+    "url": null
+   },
+   {
+    "name": "MBPP",
+    "dataset": "google-research-datasets/mbpp",
+    "url": null
+   }
+  ],
+  "note": "Partly supported. The blog says Phi-2 beats the 25x larger Llama-2-70B 'on muti-step reasoning tasks, i.e., coding and math', but its own Table 1 shows Phi-2 above 70B only on coding (53.7 vs 38.3). It is below 70B on math (61.1 vs 64.1), BBH (59.2 vs 66.5) and language understanding (62.0 vs 67.6), and about equal on commonsense (68.8 vs 69.2). 'Close to Llama2 70B' holds for commonsense and math, not across the board. No arXiv paper; the source is the blog post.",
+  "support": "partly supported"
+ },
+ {
+  "model": "Orca",
+  "paper": {
+   "title": "Orca: Progressive Learning from Complex Explanation Traces of GPT-4",
+   "url": "https://arxiv.org/abs/2306.02707"
+  },
+  "model_card": null,
+  "reference": {
+   "name": "ChatGPT (GPT-3.5-turbo)",
+   "card": null,
+   "size_note": "Undisclosed by OpenAI; GPT-3.5 is commonly taken as 175B (the survey's 176 is probably a typo for 175)"
+  },
+  "evidence": [
+   {
+    "benchmark": "AGIEval (English MCQ, avg)",
+    "metric": "zero-shot acc",
+    "small": 41.7,
+    "ref": 47.2,
+    "ref_model": "ChatGPT",
+    "where": "Table 8 (caption: 'retaining 88% of ChatGPT quality')"
+   },
+   {
+    "benchmark": "BIG-Bench Hard (avg)",
+    "metric": "zero-shot acc, no CoT",
+    "small": 49.7,
+    "ref": 48.9,
+    "ref_model": "ChatGPT",
+    "where": "Table 11"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "AGIEval",
+    "dataset": null,
+    "url": "https://github.com/ruixiangcui/AGIEval"
+   },
+   {
+    "name": "BIG-Bench Hard",
+    "dataset": "lukaemon/bbh",
+    "url": null
+   }
+  ],
+  "note": "The 88% figure is supported: it is the AGIEval ratio (41.7/47.2). On BBH, Orca is at parity or slightly above ChatGPT. Orca weights were never publicly released (the paper mentions releasing a weight diff pending legal review), so there is no HF model card. ChatGPT's size is not disclosed by OpenAI or by this paper; the 176/175B equivalent is an outside assumption.",
+  "support": "supported"
+ },
+ {
+  "model": "Orca 2",
+  "paper": {
+   "title": "Orca 2: Teaching Small Language Models How to Reason",
+   "url": "https://arxiv.org/abs/2311.11045"
+  },
+  "model_card": "microsoft/Orca-2-13b",
+  "reference": {
+   "name": "LLaMA-2-Chat-70B",
+   "card": "meta-llama/Llama-2-70b-chat-hf",
+   "size_note": "Llama 2 70B chat, open weights"
+  },
+  "evidence": [
+   {
+    "benchmark": "AGIEval",
+    "metric": "zero-shot acc",
+    "small": 49.93,
+    "ref": 46.7,
+    "ref_model": "LLaMA-2-Chat-70B",
+    "where": "Table 1"
+   },
+   {
+    "benchmark": "BIG-Bench Hard",
+    "metric": "zero-shot acc",
+    "small": 50.18,
+    "ref": 44.68,
+    "ref_model": "LLaMA-2-Chat-70B",
+    "where": "Table 1"
+   },
+   {
+    "benchmark": "BIG-Bench Hard",
+    "metric": "zero-shot acc",
+    "small": 50.18,
+    "ref": 51.08,
+    "ref_model": "WizardLM-70B",
+    "where": "Table 1"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "AGIEval",
+    "dataset": null,
+    "url": "https://github.com/ruixiangcui/AGIEval"
+   },
+   {
+    "name": "BIG-Bench Hard",
+    "dataset": "lukaemon/bbh",
+    "url": null
+   },
+   {
+    "name": "DROP",
+    "dataset": "ucinlp/drop",
+    "url": null
+   },
+   {
+    "name": "CRASS",
+    "dataset": null,
+    "url": "https://github.com/apergo-ai/CRASS-data-set"
+   },
+   {
+    "name": "RACE",
+    "dataset": "ehovy/race",
+    "url": null
+   },
+   {
+    "name": "GSM8K",
+    "dataset": "openai/gsm8k",
+    "url": null
+   }
+  ],
+  "note": "Supported against LLaMA-2-Chat-70B: Orca 2-13B beats it on all six reasoning benchmarks in Table 1. Overstated against WizardLM-70B: the paper says Orca 2-13B 'performs comparably to WizardLM-70B'. It is lower than WizardLM-70B on BBH (50.18 vs 51.08), DROP (57.97 vs 59.62) and GSM8K (59.14 vs 73.24), and higher on AGIEval, CRASS and RACE. WizardLM-70B card: WizardLMTeam/WizardLM-70B-V1.0.",
+  "support": "partly supported"
+ },
+ {
+  "model": "Gemini Nano-1",
+  "paper": {
+   "title": "Gemini: A Family of Highly Capable Multimodal Models",
+   "url": "https://arxiv.org/abs/2312.11805"
+  },
+  "model_card": null,
+  "reference": {
+   "name": "Gemini Pro",
+   "card": null,
+   "size_note": "Undisclosed by Google; the 405B figure is the survey's own estimate and does not appear in the Gemini report"
+  },
+  "evidence": [
+   {
+    "benchmark": "TydiQA (GoldP)",
+    "metric": "accuracy normalized by Pro (Pro = 1.0)",
+    "small": 0.85,
+    "ref": 1.0,
+    "ref_model": "Gemini Pro",
+    "where": "Table 3 (Nano-1 raw 68.9)"
+   },
+   {
+    "benchmark": "BoolQ",
+    "metric": "accuracy normalized by Pro (Pro = 1.0)",
+    "small": 0.81,
+    "ref": 1.0,
+    "ref_model": "Gemini Pro",
+    "where": "Table 3 (Nano-1 raw 71.6)"
+   },
+   {
+    "benchmark": "MMLU (5-shot)",
+    "metric": "accuracy normalized by Pro (Pro = 1.0)",
+    "small": 0.64,
+    "ref": 1.0,
+    "ref_model": "Gemini Pro",
+    "where": "Table 3 (Nano-1 raw 45.9)"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "BoolQ",
+    "dataset": "google/boolq",
+    "url": null
+   },
+   {
+    "name": "TydiQA (GoldP)",
+    "dataset": "google-research-datasets/tydiqa",
+    "url": null
+   },
+   {
+    "name": "NaturalQuestions",
+    "dataset": "google-research-datasets/natural_questions",
+    "url": null
+   },
+   {
+    "name": "BIG-Bench Hard",
+    "dataset": "lukaemon/bbh",
+    "url": null
+   },
+   {
+    "name": "MBPP",
+    "dataset": "google-research-datasets/mbpp",
+    "url": null
+   },
+   {
+    "name": "MATH",
+    "dataset": "EleutherAI/hendrycks_math",
+    "url": null
+   },
+   {
+    "name": "MMLU",
+    "dataset": "cais/mmlu",
+    "url": null
+   }
+  ],
+  "note": "Only weakly supported. Table 3 normalizes Nano-1 to Gemini Pro: it reaches 0.81-0.85 of Pro on BoolQ and TydiQA, but only 0.33-0.64 on MBPP, MATH, BBH, NQ closed-book and MMLU. The paper says Nano is strong on 'factuality, i.e. retrieval-related tasks', not that it is close to Pro overall. It is closest on ASR (Table 11, YouTube en-us WER 5.5% vs 4.9%). Gemini Pro's parameter count is not disclosed, so the 405B equivalent is an unsupported estimate. No open weights or HF card for either model.",
+  "support": "partly supported"
+ },
+ {
+  "model": "Gemini Nano-2",
+  "paper": {
+   "title": "Gemini: A Family of Highly Capable Multimodal Models",
+   "url": "https://arxiv.org/abs/2312.11805"
+  },
+  "model_card": null,
+  "reference": {
+   "name": "Gemini Pro",
+   "card": null,
+   "size_note": "Parameter count of Gemini Pro is not disclosed in the report; Nano-2 is stated as 3.25B (Section 2)."
+  },
+  "evidence": [
+   {
+    "benchmark": "MMLU (5-shot)",
+    "metric": "accuracy",
+    "small": 55.8,
+    "ref": 71.8,
+    "ref_model": "Gemini Pro",
+    "where": "Table 3 (Nano-2, 0.78 normalized by Pro); Table 2 (Pro 71.8% 5-shot)"
+   },
+   {
+    "benchmark": "MATH (4-shot)",
+    "metric": "accuracy",
+    "small": 22.8,
+    "ref": 32.6,
+    "ref_model": "Gemini Pro",
+    "where": "Table 3 (Nano-2, 0.70 normalized by Pro); Table 2 (Pro 32.6% 4-shot)"
+   },
+   {
+    "benchmark": "BoolQ",
+    "metric": "accuracy",
+    "small": 79.3,
+    "ref": null,
+    "ref_model": "Gemini Pro",
+    "where": "Table 3 (Nano-2 79.3 = 0.90 of Pro; Pro raw score not given)"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "MMLU",
+    "dataset": "cais/mmlu",
+    "url": null
+   },
+   {
+    "name": "MATH",
+    "dataset": "EleutherAI/hendrycks_math",
+    "url": null
+   },
+   {
+    "name": "BoolQ",
+    "dataset": "google/boolq",
+    "url": null
+   },
+   {
+    "name": "BIG-Bench-Hard",
+    "dataset": "lukaemon/bbh",
+    "url": null
+   },
+   {
+    "name": "MBPP",
+    "dataset": "google-research-datasets/mbpp",
+    "url": null
+   }
+  ],
+  "note": "Source supports only the qualitative claim (Sec. 5.1.3: 'exceptionally strong performance on factuality ... significant performance on reasoning, STEM, coding'). Nano-2 does NOT match Gemini Pro: it reaches 0.45-0.91 of Pro scores (Table 3). Gemini Pro size is undisclosed, so the 450B equivalent size is the survey's estimate, not from the source.",
+  "support": "partly supported"
+ },
+ {
+  "model": "Eagle 7B",
+  "paper": {
+   "title": "Eagle and Finch: RWKV with Matrix-Valued States and Dynamic Recurrence",
+   "url": "https://arxiv.org/abs/2404.05892"
+  },
+  "model_card": "RWKV/v5-Eagle-7B-HF",
+  "reference": {
+   "name": "Mistral-7B-v0.1",
+   "card": "mistralai/Mistral-7B-v0.1",
+   "size_note": "7B-class model (named Mistral 7B); listed among 7B+ models in Table 2 of the paper."
+  },
+  "evidence": [
+   {
+    "benchmark": "Multilingual average (lmb.m, pawsx, xcopa, xnli, xsClz, xwin)",
+    "metric": "accuracy",
+    "small": 58.2,
+    "ref": 55.5,
+    "ref_model": "Mistral-7B-v0.1",
+    "where": "Table 3"
+   },
+   {
+    "benchmark": "XCOPA",
+    "metric": "accuracy",
+    "small": 62.2,
+    "ref": 55.9,
+    "ref_model": "Mistral-7B-v0.1",
+    "where": "Table 3"
+   },
+   {
+    "benchmark": "English-focused average",
+    "metric": "accuracy",
+    "small": 71.5,
+    "ref": 75.8,
+    "ref_model": "Mistral-7B-v0.1",
+    "where": "Table 4 (Eagle trails Mistral on English)"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "LAMBADA multilingual",
+    "dataset": "EleutherAI/lambada_openai",
+    "url": null
+   },
+   {
+    "name": "PAWS-X",
+    "dataset": "google-research-datasets/paws-x",
+    "url": null
+   },
+   {
+    "name": "XCOPA",
+    "dataset": "cambridgeltl/xcopa",
+    "url": null
+   },
+   {
+    "name": "XNLI",
+    "dataset": "facebook/xnli",
+    "url": null
+   },
+   {
+    "name": "XStoryCloze",
+    "dataset": "juletxara/xstory_cloze",
+    "url": null
+   },
+   {
+    "name": "xWinograd",
+    "dataset": "Muennighoff/xwinograd",
+    "url": null
+   }
+  ],
+  "note": "Outperforms Mistral 7B only on multilingual benchmarks (Table 3); it is behind Mistral on English benchmarks (Table 4), and the RWKV launch blog (https://blog.rwkv.com/p/eagle-7b-soaring-past-transformers) says it 'may not have succeeded in passing LLaMA2 and Mistral' in English. The reference is a 7B model, so the 38B equivalent size is not supported by any source.",
+  "support": "partly supported"
+ },
+ {
+  "model": "WizardMath 7B",
+  "paper": {
+   "title": "WizardMath: Empowering Mathematical Reasoning for Large Language Models via Reinforced Evol-Instruct",
+   "url": "https://arxiv.org/abs/2308.09583v1"
+  },
+  "model_card": "WizardLMTeam/WizardMath-7B-V1.0",
+  "reference": {
+   "name": "Falcon-40B",
+   "card": "tiiuae/falcon-40b",
+   "size_note": "40B listed in the Params column of Table 1 (v1)."
+  },
+  "evidence": [
+   {
+    "benchmark": "GSM8K",
+    "metric": "pass@1",
+    "small": 54.9,
+    "ref": 19.6,
+    "ref_model": "Falcon 40B",
+    "where": "Table 1 (arXiv v1)"
+   },
+   {
+    "benchmark": "MATH",
+    "metric": "pass@1",
+    "small": 10.7,
+    "ref": 2.5,
+    "ref_model": "Falcon 40B",
+    "where": "Table 1 (arXiv v1)"
+   },
+   {
+    "benchmark": "GSM8K",
+    "metric": "pass@1",
+    "small": 54.9,
+    "ref": 42.2,
+    "ref_model": "LLaMA 2 34B",
+    "where": "Table 1 (arXiv v1)"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "GSM8K",
+    "dataset": "openai/gsm8k",
+    "url": null
+   },
+   {
+    "name": "MATH",
+    "dataset": "EleutherAI/hendrycks_math",
+    "url": null
+   }
+  ],
+  "note": "Claim wording is in Sec. 3.4 of v1 ('surpasses most open-source models with parameter counts ranging approximately from 7B to 40B'). Numbers are from arXiv v1 (Aug 2023); the current v3 (2025) has a rewritten Table 1 with different models and numbers. It does not beat Llama 2 70B (54.9 vs 56.8 on GSM8K).",
+  "support": "supported"
+ },
+ {
+  "model": "WizardMath 13B",
+  "paper": {
+   "title": "WizardMath: Empowering Mathematical Reasoning for Large Language Models via Reinforced Evol-Instruct",
+   "url": "https://arxiv.org/abs/2308.09583v1"
+  },
+  "model_card": null,
+  "reference": {
+   "name": "Llama 2 70B",
+   "card": "meta-llama/Llama-2-70b-hf",
+   "size_note": "70B listed in the Params column of Table 1 (v1)."
+  },
+  "evidence": [
+   {
+    "benchmark": "GSM8K",
+    "metric": "pass@1",
+    "small": 63.9,
+    "ref": 56.8,
+    "ref_model": "Llama 2 70B",
+    "where": "Table 1 and Sec. 3.4 (arXiv v1)"
+   },
+   {
+    "benchmark": "MATH",
+    "metric": "pass@1",
+    "small": 14.0,
+    "ref": 13.5,
+    "ref_model": "Llama 2 70B",
+    "where": "Table 1 and Sec. 3.4 (arXiv v1)"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "GSM8K",
+    "dataset": "openai/gsm8k",
+    "url": null
+   },
+   {
+    "name": "MATH",
+    "dataset": "EleutherAI/hendrycks_math",
+    "url": null
+   }
+  ],
+  "note": "Claim directly supported by v1. The official HF repos WizardLMTeam/WizardMath-13B-V1.0 and WizardLM/WizardMath-13B-V1.0 return 401 (not publicly accessible), so model_card is null; only third-party quantized mirrors (e.g. TheBloke/WizardMath-13B-V1.0-GPTQ) exist.",
+  "support": "supported"
+ },
+ {
+  "model": "WizardCoder",
+  "paper": {
+   "title": "WizardCoder: Empowering Code Large Language Models with Evol-Instruct",
+   "url": "https://arxiv.org/abs/2306.08568"
+  },
+  "model_card": "WizardLMTeam/WizardCoder-15B-V1.0",
+  "reference": {
+   "name": "Claude-Plus (Anthropic Claude)",
+   "card": null,
+   "size_note": "Closed model; parameter count undisclosed (Table 1 lists closed models' sizes as Unknown)."
+  },
+  "evidence": [
+   {
+    "benchmark": "HumanEval+",
+    "metric": "pass@1 (greedy, EvalPlus)",
+    "small": 59.8,
+    "ref": 53.0,
+    "ref_model": "Claude-Plus",
+    "where": "Figure 2 / Sec. 4.3"
+   },
+   {
+    "benchmark": "HumanEval+",
+    "metric": "pass@1 (greedy, EvalPlus)",
+    "small": 59.8,
+    "ref": 44.5,
+    "ref_model": "Bard",
+    "where": "Figure 2 / Sec. 4.3"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "HumanEval",
+    "dataset": "openai/openai_humaneval",
+    "url": null
+   },
+   {
+    "name": "HumanEval+",
+    "dataset": "evalplus/humanevalplus",
+    "url": null
+   },
+   {
+    "name": "MBPP",
+    "dataset": "google-research-datasets/mbpp",
+    "url": null
+   },
+   {
+    "name": "DS-1000",
+    "dataset": "xlangai/DS-1000",
+    "url": null
+   }
+  ],
+  "note": "Claim supported for HumanEval/HumanEval+ only (abstract). Claude and Bard sizes are undisclosed, so the 400B equivalent is the survey's estimate. WizardCoder 15B's own HumanEval pass@1 in Table 1 is 57.3; the paper text gives Claude/Bard numbers only for HumanEval+.",
+  "support": "partly supported"
+ },
+ {
+  "model": "Code Llama 7B",
+  "paper": {
+   "title": "Code Llama: Open Foundation Models for Code",
+   "url": "https://arxiv.org/abs/2308.12950"
+  },
+  "model_card": "meta-llama/CodeLlama-7b-Python-hf",
+  "reference": {
+   "name": "Llama 2 70B",
+   "card": "meta-llama/Llama-2-70b-hf",
+   "size_note": "70B listed in the Size column of Table 2."
+  },
+  "evidence": [
+   {
+    "benchmark": "HumanEval",
+    "metric": "pass@1",
+    "small": 38.4,
+    "ref": 30.5,
+    "ref_model": "Llama 2 70B",
+    "where": "Table 2 (Code Llama - Python 7B)"
+   },
+   {
+    "benchmark": "MBPP",
+    "metric": "pass@1",
+    "small": 47.6,
+    "ref": 45.4,
+    "ref_model": "Llama 2 70B",
+    "where": "Table 2 (Code Llama - Python 7B)"
+   },
+   {
+    "benchmark": "HumanEval",
+    "metric": "pass@1",
+    "small": 33.5,
+    "ref": 30.5,
+    "ref_model": "Llama 2 70B",
+    "where": "Table 2 (base Code Llama 7B)"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "HumanEval",
+    "dataset": "openai/openai_humaneval",
+    "url": null
+   },
+   {
+    "name": "MBPP",
+    "dataset": "google-research-datasets/mbpp",
+    "url": null
+   }
+  ],
+  "note": "The paper's claim is for Code Llama - Python 7B ('Code Llama - Python 7B outperforms Llama 2 70B on HumanEval and MBPP', Sec. 1). Base Code Llama 7B beats Llama 2 70B on HumanEval (33.5 vs 30.5) but not MBPP (41.4 vs 45.4). Base card meta-llama/CodeLlama-7b-hf also verified (200).",
+  "support": "partly supported"
+ },
+ {
+  "model": "Stable Code 3B",
+  "paper": {
+   "title": "Stable Code Technical Report",
+   "url": "https://arxiv.org/abs/2404.01226"
+  },
+  "model_card": "stabilityai/stable-code-3b",
+  "reference": {
+   "name": "Code Llama 7B",
+   "card": "meta-llama/CodeLlama-7b-hf",
+   "size_note": "7B listed in the Size column of the MultiPL-E table (Sec. 6.1.1)."
+  },
+  "evidence": [
+   {
+    "benchmark": "MultiPL-E (avg of Python, C++, JS, Java, PHP, Rust)",
+    "metric": "pass@1",
+    "small": 29.1,
+    "ref": 29.1,
+    "ref_model": "Code Llama 7B",
+    "where": "Sec. 6.1.1 MultiPL-E table (base models)"
+   },
+   {
+    "benchmark": "MultiPL-E Python",
+    "metric": "pass@1",
+    "small": 32.4,
+    "ref": 30.0,
+    "ref_model": "Code Llama 7B",
+    "where": "Sec. 6.1.1 MultiPL-E table"
+   },
+   {
+    "benchmark": "MultiPL-E Rust",
+    "metric": "pass@1",
+    "small": 23.0,
+    "ref": 26.3,
+    "ref_model": "Code Llama 7B",
+    "where": "Sec. 6.1.1 MultiPL-E table"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "MultiPL-E",
+    "dataset": "nuprl/MultiPL-E",
+    "url": null
+   }
+  ],
+  "note": "Supported: report says Stable Code 'matches their performance on average across programming languages' vs Code Llama 7B and StarCoder 15B (tied 29.1 avg).",
+  "support": "supported"
+ },
+ {
+  "model": "SLaDe",
+  "paper": {
+   "title": "SLaDe: A Portable Small Language Model Decompiler for Optimized Assembly",
+   "url": "https://arxiv.org/abs/2305.12520"
+  },
+  "model_card": null,
+  "reference": {
+   "name": "ChatGPT",
+   "card": null,
+   "size_note": "Closed model, size undisclosed; paper only says SLaDe (200M) has 'three orders of magnitude fewer weights' than ChatGPT (Sec. I-A)."
+  },
+  "evidence": [
+   {
+    "benchmark": "ExeBench x86 -O0",
+    "metric": "IO accuracy",
+    "small": null,
+    "ref": null,
+    "ref_model": "Ghidra / ChatGPT",
+    "where": "Sec. VII-B / Fig. 4: SLaDe 'almost 60%', 17% more than Ghidra and more than double ChatGPT (exact values only in figure)"
+   },
+   {
+    "benchmark": "ExeBench (all ISAs/opt levels)",
+    "metric": "IO accuracy ratio",
+    "small": null,
+    "ref": null,
+    "ref_model": "Ghidra / ChatGPT",
+    "where": "Sec. I-A: up to 6x more accurate than Ghidra, up to 4.2x more accurate than ChatGPT"
+   },
+   {
+    "benchmark": "ExeBench x86 -O0",
+    "metric": "edit similarity",
+    "small": null,
+    "ref": null,
+    "ref_model": "Ghidra / ChatGPT / BTC",
+    "where": "Sec. VII-B: SLaDe over 70% vs 40-44% for other approaches"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "ExeBench",
+    "dataset": "jordiae/exebench",
+    "url": null
+   },
+   {
+    "name": "AnghaBench",
+    "dataset": null,
+    "url": "https://github.com/brenocfg/AnghaBench"
+   }
+  ],
+  "note": "Outperformance over Ghidra, ChatGPT and BTC is supported for ExeBench (AnghaBench is the source methodology for the ExeBench functions, not a separately reported benchmark). Exact accuracies appear only in figures, so numeric fields are null. Exception: on Synth -O0 Ghidra beats SLaDe on IO accuracy by 5% (x86) and 20% (ARM) (Sec. VII-E). No public HF model card found. ChatGPT size is undisclosed, so the 400B equivalent is the survey's estimate.",
+  "support": "partly supported"
+ },
+ {
+  "model": "ALMA-13B-R",
+  "paper": {
+   "title": "Contrastive Preference Optimization: Pushing the Boundaries of LLM Performance in Machine Translation",
+   "url": "https://arxiv.org/abs/2401.08417"
+  },
+  "model_card": "haoranxu/ALMA-13B-R",
+  "reference": {
+   "name": "GPT-4 (gpt-4-1106-preview), zero-shot; also WMT competition winners",
+   "card": null,
+   "size_note": "GPT-4 parameter count is not disclosed by OpenAI; the 640B equivalent is the survey's estimate, not from the paper"
+  },
+  "evidence": [
+   {
+    "benchmark": "WMT'21/'22 en->xx (avg of de, cs, is, zh, ru)",
+    "metric": "KIWI-XXL",
+    "small": 85.74,
+    "ref": 83.83,
+    "ref_model": "GPT-4",
+    "where": "Table 3 (Avg.)"
+   },
+   {
+    "benchmark": "WMT'21/'22 en->xx (avg of de, cs, is, zh, ru)",
+    "metric": "XCOMET",
+    "small": 94.05,
+    "ref": 93.23,
+    "ref_model": "GPT-4",
+    "where": "Table 3 (Avg.)"
+   },
+   {
+    "benchmark": "WMT'21/'22 en->xx (avg of de, cs, is, zh, ru)",
+    "metric": "KIWI-XXL",
+    "small": 85.74,
+    "ref": 84.81,
+    "ref_model": "WMT Winners",
+    "where": "Table 3 (Avg.)"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "WMT'22 test (ALMA author release)",
+    "dataset": "haoranxu/WMT22-Test",
+    "url": "https://huggingface.co/datasets/haoranxu/WMT22-Test"
+   },
+   {
+    "name": "WMT'23 test (ALMA author release)",
+    "dataset": "haoranxu/WMT23-Test",
+    "url": "https://huggingface.co/datasets/haoranxu/WMT23-Test"
+   }
+  ],
+  "note": "Supported: abstract says ALMA-R 'can match or exceed' WMT winners and GPT-4 on WMT'21/'22/'23. Wins are on reference-free metrics (KIWI-XXL, XCOMET); on KIWI-22 avg ALMA-13B-R (83.34) is slightly below WMT Winners (83.41), so 'match or exceed' is more accurate than 'surpasses'. 640B for GPT-4 is an estimate.",
+  "support": "supported"
+ },
+ {
+  "model": "FLAME",
+  "paper": {
+   "title": "FLAME: A small language model for spreadsheet formulas",
+   "url": "https://arxiv.org/abs/2301.13779"
+  },
+  "model_card": null,
+  "reference": {
+   "name": "Codex-Davinci (175B)",
+   "card": null,
+   "size_note": "Stated in the paper's Table 1 as 175 billion parameters (and Codex-Cushman 12B)"
+  },
+  "evidence": [
+   {
+    "benchmark": "Last-mile repair, Forum (zero-shot)",
+    "metric": "Top-1 repair rate",
+    "small": 0.71,
+    "ref": 0.6,
+    "ref_model": "Codex-Davinci (ZS)",
+    "where": "Table 2 (v2)"
+   },
+   {
+    "benchmark": "Formula completion, 0.90 prefix (zero-shot)",
+    "metric": "Exact match @ top-5",
+    "small": 0.7,
+    "ref": 0.64,
+    "ref_model": "Codex-Davinci",
+    "where": "Table 3 (v2)"
+   },
+   {
+    "benchmark": "Formula completion, 0.90 prefix (zero-shot)",
+    "metric": "Sketch match @ top-5",
+    "small": 0.84,
+    "ref": 0.76,
+    "ref_model": "Codex-Davinci",
+    "where": "Table 3 (v2)"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "FLAME formula repair (Forum, Synthetic) and completion benchmarks",
+    "dataset": null,
+    "url": "https://github.com/microsoft/prose-benchmarks/tree/main/FLAME"
+   }
+  ],
+  "note": "'6 out of 10 settings' is the wording of arXiv v1; the current version (v2) says '10 of 14 evaluation settings for the repair and completion tasks'. Count is against Codex-Davinci, Codex-Cushman and CodeT5 combined, not Codex alone; with fine-tuning, Cushman (12B) still beats FLAME on several repair settings. No HF model card found (no released weights on HF).",
+  "support": "supported"
+ },
+ {
+  "model": "BioGPT",
+  "paper": {
+   "title": "BioGPT: Generative Pre-trained Transformer for Biomedical Text Generation and Mining",
+   "url": "https://arxiv.org/abs/2210.10341"
+  },
+  "model_card": "microsoft/biogpt",
+  "reference": {
+   "name": "BioLinkBERT-large (best baseline in the BioGPT paper); GPT-4 only via a separate later paper",
+   "card": "michiyasunaga/BioLinkBERT-large",
+   "size_note": "BioLinkBERT-large is a BERT-large-size model (~340M); GPT-4 size undisclosed (640B is the survey's estimate)"
+  },
+  "evidence": [
+   {
+    "benchmark": "PubMedQA (reasoning-required)",
+    "metric": "accuracy",
+    "small": 78.2,
+    "ref": 72.2,
+    "ref_model": "BioLinkBERT-large",
+    "where": "BioGPT paper, Table 5"
+   },
+   {
+    "benchmark": "PubMedQA (reasoning-required)",
+    "metric": "accuracy",
+    "small": 78.2,
+    "ref": 74.4,
+    "ref_model": "GPT-4 (5-shot), from Nori et al. 2023 arXiv:2303.13375 Table 5",
+    "where": "cross-paper: BioGPT Table 5 vs arXiv:2303.13375 Table 5"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "PubMedQA",
+    "dataset": "qiaojin/PubMedQA",
+    "url": "https://huggingface.co/datasets/qiaojin/PubMedQA"
+   }
+  ],
+  "note": "The BioGPT paper (Oct 2022) predates GPT-4 and never compares with it; its strongest baseline is BioLinkBERT-large. The GPT-4 comparison only holds cross-paper: fine-tuned BioGPT 78.2 vs GPT-4 5-shot 74.40 (0-shot 75.20) in Nori et al. 2023 (arXiv:2303.13375), i.e. different settings. Paper states BioGPT has 347M parameters (survey uses 0.335B).",
+  "support": "not supported"
+ },
+ {
+  "model": "ChatLaw",
+  "paper": {
+   "title": "ChatLaw: Open-Source Legal Large Language Model with Integrated External Knowledge Bases (arXiv v1)",
+   "url": "https://arxiv.org/abs/2306.16092v1"
+  },
+  "model_card": "pandalla/ChatLaw-13B",
+  "reference": {
+   "name": "GPT-4 (also lawyer-llama 13B)",
+   "card": null,
+   "size_note": "GPT-4 size undisclosed; 640B is the survey's estimate. Lawyer-LLaMA is 13B (pkupie/lawyer-llama-13b-beta1.0 exists on HF)"
+  },
+  "evidence": [
+   {
+    "benchmark": "Chinese national judicial exam multiple-choice (2000 questions), Elo arena",
+    "metric": "Elo score",
+    "small": 1733.85,
+    "ref": 1712.03,
+    "ref_model": "GPT-4",
+    "where": "v1 Figure 3 (ELO Ranking)"
+   },
+   {
+    "benchmark": "Chinese national judicial exam multiple-choice (2000 questions), Elo arena",
+    "metric": "Elo score",
+    "small": 1733.85,
+    "ref": 1597.18,
+    "ref_model": "lawyer-llama (13B)",
+    "where": "v1 Figure 3 (ELO Ranking)"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "ChatLaw legal multiple-choice test set (national judicial examination questions)",
+    "dataset": null,
+    "url": "https://github.com/PKU-YuanGroup/ChatLaw"
+   }
+  ],
+  "note": "Claim is supported only by arXiv v1 (ChatLaw-13B, fine-tuned from Ziya-LLaMA-13B), via an Elo ranking on legal multiple-choice questions; the authors attribute the win to training on many multiple-choice questions. Later versions (v2/v3) are a different MoE multi-agent system and report GPT-4 comparisons on LawBench/Unified Qualification Exam, not the 13B model. HF id pandalla/ChatLaw-13B is the official repo (FarReelAILab/ChatLaw-13B redirects to it; card tagged arxiv:2306.16092).",
+  "support": "supported"
+ },
+ {
+  "model": "TinyGSM",
+  "paper": {
+   "title": "TinyGSM: achieving >80% on GSM8k with small language models",
+   "url": "https://arxiv.org/abs/2312.09241"
+  },
+  "model_card": null,
+  "reference": {
+   "name": "GPT-3.5-turbo-0613 (the data-generating teacher)",
+   "card": null,
+   "size_note": "GPT-3.5 size undisclosed by OpenAI; 400B is the survey's estimate"
+  },
+  "evidence": [
+   {
+    "benchmark": "GSM8K",
+    "metric": "accuracy",
+    "small": 81.5,
+    "ref": 77.4,
+    "ref_model": "GPT-3.5-0613",
+    "where": "Table 1"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "GSM8K",
+    "dataset": "openai/gsm8k",
+    "url": "https://huggingface.co/datasets/openai/gsm8k"
+   },
+   {
+    "name": "TinyGSM synthetic training set",
+    "dataset": "TinyGSM/TinyGSM",
+    "url": "https://huggingface.co/datasets/TinyGSM/TinyGSM"
+   }
+  ],
+  "note": "81.5% is a 1.3B generator plus a 1.3B verifier (1.3B+1.3B, verify48@1), so 2.6B total parameters at inference; the 1.3B generator alone scores 68.2. GPT-3.5's 77.4 was measured by the authors. No released model weights found on HF.",
+  "support": "partly supported"
+ },
+ {
+  "model": "Prometheus",
+  "paper": {
+   "title": "Prometheus: Inducing Fine-grained Evaluation Capability in Language Models",
+   "url": "https://arxiv.org/abs/2310.08491"
+  },
+  "model_card": "prometheus-eval/prometheus-7b-v1.0",
+  "reference": {
+   "name": "GPT-3.5-Turbo-0613",
+   "card": null,
+   "size_note": "GPT-3.5 size undisclosed by OpenAI; 400B is the survey's estimate"
+  },
+  "evidence": [
+   {
+    "benchmark": "Feedback Bench (unseen rubrics, GPT-4-generated scores)",
+    "metric": "Pearson correlation",
+    "small": 0.847,
+    "ref": 0.563,
+    "ref_model": "GPT-3.5-Turbo-0613",
+    "where": "Table 3"
+   },
+   {
+    "benchmark": "Vicuna Bench (vs GPT-4-0613 scores)",
+    "metric": "Pearson correlation",
+    "small": 0.457,
+    "ref": 0.27,
+    "ref_model": "GPT-3.5-Turbo-0613",
+    "where": "Table 4"
+   },
+   {
+    "benchmark": "FLASK Eval (vs GPT-4-0613 scores)",
+    "metric": "Pearson correlation",
+    "small": 0.367,
+    "ref": 0.422,
+    "ref_model": "GPT-3.5-Turbo-0613",
+    "where": "Table 4"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "Feedback Bench",
+    "dataset": "prometheus-eval/Feedback-Bench",
+    "url": "https://huggingface.co/datasets/prometheus-eval/Feedback-Bench"
+   },
+   {
+    "name": "Feedback Collection (training set)",
+    "dataset": "prometheus-eval/Feedback-Collection",
+    "url": "https://huggingface.co/datasets/prometheus-eval/Feedback-Collection"
+   },
+   {
+    "name": "Vicuna Bench",
+    "dataset": null,
+    "url": "https://github.com/lm-sys/FastChat/tree/main/fastchat/llm_judge"
+   },
+   {
+    "name": "MT Bench",
+    "dataset": "lmsys/mt_bench_human_judgments",
+    "url": "https://github.com/lm-sys/FastChat/tree/main/fastchat/llm_judge"
+   },
+   {
+    "name": "FLASK Eval",
+    "dataset": null,
+    "url": "https://github.com/kaistAI/FLASK"
+   }
+  ],
+  "note": "The human-evaluation result (Pearson 0.897 vs GPT-4 0.882 vs ChatGPT 0.392, Figure 4/abstract) is for Prometheus-13B, not 7B. For the 7B model the paper only reports correlation with GPT-4-generated scores, where it beats GPT-3.5-Turbo on Feedback Bench, Vicuna Bench and MT Bench (0.293 vs 0.275) but not on FLASK (0.367 vs 0.422). The survey's 'comparable to GPT-3.5 with human evaluation' for 7B is therefore not directly supported; the paper's own headline is parity with GPT-4 (13B).",
+  "support": "not supported"
+ },
+ {
+  "model": "PaLM 2 (3.8B)",
+  "paper": {
+   "title": "PaLM 2 Technical Report",
+   "url": "https://arxiv.org/abs/2305.10403"
+  },
+  "model_card": null,
+  "reference": {
+   "name": "PaLM 540B",
+   "card": null,
+   "size_note": "540B from the original PaLM paper (Chowdhery et al., 2022); PaLM results in Table 2 are copied from that paper"
+  },
+  "evidence": [
+   {
+    "benchmark": "TriviaQA (1-shot)",
+    "metric": "EM",
+    "small": 75.2,
+    "ref": 81.4,
+    "ref_model": "PaLM 540B",
+    "where": "Table 2 (PaLM 2-S)"
+   },
+   {
+    "benchmark": "HellaSwag (1-shot)",
+    "metric": "accuracy",
+    "small": 82.0,
+    "ref": 83.6,
+    "ref_model": "PaLM 540B",
+    "where": "Table 2 (PaLM 2-S)"
+   },
+   {
+    "benchmark": "OpenBookQA (1-shot)",
+    "metric": "accuracy",
+    "small": 57.4,
+    "ref": 53.6,
+    "ref_model": "PaLM 540B",
+    "where": "Table 2 (PaLM 2-S)"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "TriviaQA",
+    "dataset": "mandarjoshi/trivia_qa",
+    "url": "https://huggingface.co/datasets/mandarjoshi/trivia_qa"
+   },
+   {
+    "name": "Natural Questions",
+    "dataset": "google-research-datasets/natural_questions",
+    "url": "https://huggingface.co/datasets/google-research-datasets/natural_questions"
+   },
+   {
+    "name": "HellaSwag",
+    "dataset": "Rowan/hellaswag",
+    "url": "https://huggingface.co/datasets/Rowan/hellaswag"
+   },
+   {
+    "name": "LAMBADA",
+    "dataset": "EleutherAI/lambada_openai",
+    "url": "https://huggingface.co/datasets/EleutherAI/lambada_openai"
+   },
+   {
+    "name": "StoryCloze",
+    "dataset": "LSDSem/story_cloze",
+    "url": "https://huggingface.co/datasets/LSDSem/story_cloze"
+   }
+  ],
+  "note": "The report does not disclose PaLM 2-S/M/L parameter counts. 3.86B (and 7.08B) appear only in Table 1's scaling-law study, which the report says 'do not reflect the model sizes and FLOPs used in PaLM 2 models'. Mapping 3.8B to PaLM 2-S is an assumption. PaLM 2-S loses to PaLM 540B on all five listed datasets (TriviaQA 75.2 vs 81.4, NQ 25.3 vs 29.3, LAMBADA 80.7 vs 81.8, HellaSwag 82.0 vs 83.6, StoryCloze 85.6 vs 86.1); it beats PaLM only on some other Table 2 tasks (e.g. OpenBookQA, RACE-H, ARC-E, ANLI). Paper wording: 'competitive with' PaLM 540B.",
+  "support": "not supported"
+ },
+ {
+  "model": "PaLM 2 (7B)",
+  "paper": {
+   "title": "PaLM 2 Technical Report",
+   "url": "https://arxiv.org/abs/2305.10403"
+  },
+  "model_card": null,
+  "reference": {
+   "name": "PaLM 540B",
+   "card": null,
+   "size_note": "540B from the original PaLM paper (Chowdhery et al., 2022); PaLM results in Table 2 are copied from that paper"
+  },
+  "evidence": [
+   {
+    "benchmark": "TriviaQA (1-shot)",
+    "metric": "EM",
+    "small": 81.7,
+    "ref": 81.4,
+    "ref_model": "PaLM 540B",
+    "where": "Table 2 (PaLM 2-M)"
+   },
+   {
+    "benchmark": "NaturalQuestions (1-shot)",
+    "metric": "EM",
+    "small": 32.0,
+    "ref": 29.3,
+    "ref_model": "PaLM 540B",
+    "where": "Table 2 (PaLM 2-M)"
+   },
+   {
+    "benchmark": "Average of 26 English QA/classification tasks (1-shot)",
+    "metric": "accuracy",
+    "small": 72.0,
+    "ref": 70.4,
+    "ref_model": "PaLM 540B",
+    "where": "Table 2 (PaLM 2-M)"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "TriviaQA",
+    "dataset": "mandarjoshi/trivia_qa",
+    "url": "https://huggingface.co/datasets/mandarjoshi/trivia_qa"
+   },
+   {
+    "name": "Natural Questions",
+    "dataset": "google-research-datasets/natural_questions",
+    "url": "https://huggingface.co/datasets/google-research-datasets/natural_questions"
+   },
+   {
+    "name": "HellaSwag",
+    "dataset": "Rowan/hellaswag",
+    "url": "https://huggingface.co/datasets/Rowan/hellaswag"
+   },
+   {
+    "name": "LAMBADA",
+    "dataset": "EleutherAI/lambada_openai",
+    "url": "https://huggingface.co/datasets/EleutherAI/lambada_openai"
+   },
+   {
+    "name": "StoryCloze",
+    "dataset": "LSDSem/story_cloze",
+    "url": "https://huggingface.co/datasets/LSDSem/story_cloze"
+   }
+  ],
+  "note": "The report does not disclose PaLM 2-M's parameter count; 7.08B appears only in Table 1's scaling-law study, explicitly not a PaLM 2 model, so mapping 7B to PaLM 2-M is an assumption. Comparative claim itself is supported: PaLM 2-M beats PaLM 540B on all five listed datasets (also LAMBADA 83.7 vs 81.8, HellaSwag 84.0 vs 83.6, StoryCloze 86.7 vs 86.1) and the report says 'PaLM 2-M already outperforms PaLM consistently'.",
+  "support": "supported"
+ },
+ {
+  "model": "Qwen3.5-9B",
+  "paper": {
+   "title": "Qwen3.5 release blog (no technical report found)",
+   "url": "https://qwen.ai/blog?id=qwen3.5"
+  },
+  "model_card": "Qwen/Qwen3.5-9B",
+  "reference": {
+   "name": "GPT-OSS-120B",
+   "card": "openai/gpt-oss-120b",
+   "size_note": "116.8B total params (HF safetensors); 5.1B active per OpenAI card"
+  },
+  "evidence": [
+   {
+    "benchmark": "GPQA Diamond",
+    "metric": "accuracy",
+    "small": 81.7,
+    "ref": 80.1,
+    "ref_model": "GPT-OSS-120B",
+    "where": "Qwen3.5-9B model card, language benchmark table"
+   },
+   {
+    "benchmark": "MMLU-Pro",
+    "metric": "accuracy",
+    "small": 82.5,
+    "ref": 80.8,
+    "ref_model": "GPT-OSS-120B",
+    "where": "Qwen3.5-9B model card, language benchmark table"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "GPQA Diamond",
+    "dataset": "Idavidrein/gpqa",
+    "url": "https://github.com/idavidrein/gpqa"
+   },
+   {
+    "name": "MMLU-Pro",
+    "dataset": "TIGER-Lab/MMLU-Pro",
+    "url": "https://github.com/TIGER-AI-Lab/MMLU-Pro"
+   }
+  ],
+  "note": "",
+  "support": "supported"
+ },
+ {
+  "model": "Qwen3.5-4B",
+  "paper": {
+   "title": "Qwen3.5 release blog (no technical report found)",
+   "url": "https://qwen.ai/blog?id=qwen3.5"
+  },
+  "model_card": "Qwen/Qwen3.5-4B",
+  "reference": {
+   "name": "Qwen3-Next-80B-A3B-Thinking",
+   "card": "Qwen/Qwen3-Next-80B-A3B-Thinking",
+   "size_note": "81.3B total (HF safetensors) / ~3B active"
+  },
+  "evidence": [
+   {
+    "benchmark": "TAU2-Bench",
+    "metric": "accuracy",
+    "small": 79.9,
+    "ref": 57.4,
+    "ref_model": "Qwen3-Next-80B-A3B-Thinking",
+    "where": "Qwen3.5-4B model card, agent benchmark table"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "TAU2-Bench",
+    "dataset": null,
+    "url": "https://github.com/sierra-research/tau2-bench"
+   }
+  ],
+  "note": "Card footnote: airline domain evaluated with fixes from the Claude Opus 4.5 system card, so not identical to vanilla tau2 setup. Qwen3.5-9B scores 79.1 on same row (4B is higher). No official HF dataset; HuggingFaceH4/tau2-bench-data exists but is not the official release.",
+  "support": "supported"
+ },
+ {
+  "model": "Qwen3-4B-Thinking",
+  "paper": {
+   "title": "Qwen3 Technical Report",
+   "url": "https://arxiv.org/abs/2505.09388"
+  },
+  "model_card": "Qwen/Qwen3-4B-Thinking-2507",
+  "reference": {
+   "name": "Qwen3-30B-A3B (thinking mode)",
+   "card": "Qwen/Qwen3-30B-A3B",
+   "size_note": "30.5B total (HF safetensors) / 3.3B active"
+  },
+  "evidence": [
+   {
+    "benchmark": "AIME25",
+    "metric": "accuracy",
+    "small": 81.3,
+    "ref": 70.9,
+    "ref_model": "Qwen3-30B-A3B Thinking",
+    "where": "Qwen3-4B-Thinking-2507 model card table"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "AIME 2025",
+    "dataset": "math-ai/aime25",
+    "url": null
+   }
+  ],
+  "note": "Small model is the 2507 update (Qwen3-4B-Thinking-2507); its numbers come from the model card, not the Qwen3 tech report (which predates 2507).",
+  "support": "supported"
+ },
+ {
+  "model": "R1-0528-Qwen3-8B",
+  "paper": {
+   "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+   "url": "https://arxiv.org/abs/2501.12948"
+  },
+  "model_card": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+  "reference": {
+   "name": "Qwen3-235B-A22B (thinking)",
+   "card": "Qwen/Qwen3-235B-A22B",
+   "size_note": "235.1B total (HF safetensors) / 22B active"
+  },
+  "evidence": [
+   {
+    "benchmark": "AIME 2024",
+    "metric": "pass@1",
+    "small": 86.0,
+    "ref": 85.7,
+    "ref_model": "Qwen3-235B-A22B",
+    "where": "DeepSeek-R1-0528-Qwen3-8B model card table"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "AIME 2024",
+    "dataset": "HuggingFaceH4/aime_2024",
+    "url": null
+   }
+  ],
+  "note": "Numbers only in model card; the R1 paper predates the 0528 release. Card text says it matches Qwen3-235B-thinking. On AIME 2025 it trails (76.3 vs 81.5).",
+  "support": "supported"
+ },
+ {
+  "model": "R1-Distill-Qwen-7B",
+  "paper": {
+   "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+   "url": "https://arxiv.org/abs/2501.12948"
+  },
+  "model_card": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+  "reference": {
+   "name": "QwQ-32B-Preview",
+   "card": "Qwen/QwQ-32B-Preview",
+   "size_note": "32.8B dense (HF safetensors)"
+  },
+  "evidence": [
+   {
+    "benchmark": "AIME 2024",
+    "metric": "pass@1",
+    "small": 55.5,
+    "ref": 44.0,
+    "ref_model": "QwQ-32B-Preview",
+    "where": "DeepSeek-R1-Distill-Qwen-7B model card / R1 paper distillation table"
+   },
+   {
+    "benchmark": "MATH-500",
+    "metric": "pass@1",
+    "small": 92.8,
+    "ref": 90.6,
+    "ref_model": "QwQ-32B-Preview",
+    "where": "DeepSeek-R1-Distill-Qwen-7B model card / R1 paper distillation table"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "AIME 2024",
+    "dataset": "HuggingFaceH4/aime_2024",
+    "url": null
+   },
+   {
+    "name": "MATH-500",
+    "dataset": "HuggingFaceH4/MATH-500",
+    "url": null
+   }
+  ],
+  "note": "MATH-500 numbers (92.8 vs 90.6) added from the same table.",
+  "support": "supported"
+ },
+ {
+  "model": "Phi-4-mini-reasoning",
+  "paper": {
+   "title": "Phi-4-Mini-Reasoning: Exploring the Limits of Small Reasoning Language Models in Math",
+   "url": "https://arxiv.org/abs/2504.21233"
+  },
+  "model_card": "microsoft/Phi-4-mini-reasoning",
+  "reference": {
+   "name": "DeepSeek-R1-Distill-Llama-8B",
+   "card": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+   "size_note": "8.0B dense (HF safetensors); small model is 3.8B"
+  },
+  "evidence": [
+   {
+    "benchmark": "MATH-500",
+    "metric": "accuracy",
+    "small": 94.6,
+    "ref": 86.9,
+    "ref_model": "DeepSeek-R1-Distill-Llama-8B",
+    "where": "Phi-4-mini-reasoning model card table; paper abstract (+7.7 pts)"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "MATH-500",
+    "dataset": "HuggingFaceH4/MATH-500",
+    "url": null
+   }
+  ],
+  "note": "Reference is only ~2x larger. Phi card lists R1-Distill-Llama-8B at 86.9 (Microsoft's own eval), not DeepSeek's reported figure.",
+  "support": "supported"
+ },
+ {
+  "model": "VibeThinker-1.5B",
+  "paper": {
+   "title": "Tiny Model, Big Logic: Diversity-Driven Optimization Elicits Large-Model Reasoning Ability in VibeThinker-1.5B",
+   "url": "https://arxiv.org/abs/2511.06221"
+  },
+  "model_card": "WeiboAI/VibeThinker-1.5B",
+  "reference": {
+   "name": "DeepSeek-R1 (original, Jan 2025)",
+   "card": "deepseek-ai/DeepSeek-R1",
+   "size_note": "671B total / 37B active (HF safetensors reports 684.5B incl. MTP)"
+  },
+  "evidence": [
+   {
+    "benchmark": "AIME24",
+    "metric": "accuracy",
+    "small": 80.3,
+    "ref": 79.8,
+    "ref_model": "DeepSeek-R1",
+    "where": "paper abstract and model card"
+   },
+   {
+    "benchmark": "AIME25",
+    "metric": "accuracy",
+    "small": 74.4,
+    "ref": 70.0,
+    "ref_model": "DeepSeek-R1",
+    "where": "paper abstract and model card"
+   },
+   {
+    "benchmark": "HMMT25",
+    "metric": "accuracy",
+    "small": 50.4,
+    "ref": 41.7,
+    "ref_model": "DeepSeek-R1",
+    "where": "paper abstract and model card"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "AIME 2024",
+    "dataset": "HuggingFaceH4/aime_2024",
+    "url": null
+   },
+   {
+    "name": "AIME 2025",
+    "dataset": "math-ai/aime25",
+    "url": null
+   },
+   {
+    "name": "HMMT Feb 2025",
+    "dataset": "MathArena/hmmt_feb_2025",
+    "url": null
+   }
+  ],
+  "note": "Comparison is to the original R1, not R1-0528.",
+  "support": "supported"
+ },
+ {
+  "model": "Goedel-Prover-V2-8B",
+  "paper": {
+   "title": "Goedel-Prover-V2: Scaling Formal Theorem Proving with Scaffolded Data Synthesis and Self-Correction",
+   "url": "https://arxiv.org/abs/2508.03613"
+  },
+  "model_card": "Goedel-LM/Goedel-Prover-V2-8B",
+  "reference": {
+   "name": "DeepSeek-Prover-V2-671B",
+   "card": "deepseek-ai/DeepSeek-Prover-V2-671B",
+   "size_note": "671B total / 37B active (HF safetensors 684.5B)"
+  },
+  "evidence": [
+   {
+    "benchmark": "MiniF2F (test)",
+    "metric": "pass@32",
+    "small": 84.6,
+    "ref": 82.4,
+    "ref_model": "DeepSeek-Prover-V2-671B",
+    "where": "paper abstract and Table (pass@32, standard mode)"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "MiniF2F",
+    "dataset": "cat-searcher/minif2f-lean4",
+    "url": "https://github.com/openai/miniF2F"
+   }
+  ],
+  "note": "Paper gives 84.6% vs 82.4% pass@32. The HF model card text says 83.0% pass@32 and only 'matches' 671B, so card and paper disagree; cite the paper. Dataset id is a community Lean4 port, not the official release.",
+  "support": "supported"
+ },
+ {
+  "model": "GLM-4.1V-9B",
+  "paper": {
+   "title": "GLM-4.5V and GLM-4.1V-Thinking: Towards Versatile Multimodal Reasoning with Scalable Reinforcement Learning",
+   "url": "https://arxiv.org/abs/2507.01006"
+  },
+  "model_card": "zai-org/GLM-4.1V-9B-Thinking",
+  "reference": {
+   "name": "Qwen2.5-VL-72B",
+   "card": "Qwen/Qwen2.5-VL-72B-Instruct",
+   "size_note": "73.4B (HF safetensors)"
+  },
+  "evidence": [
+   {
+    "benchmark": "42-benchmark multimodal suite",
+    "metric": "benchmarks won",
+    "small": 29,
+    "ref": null,
+    "ref_model": "Qwen2.5-VL-72B",
+    "where": "arXiv abstract v6"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "MMMU (one of 42)",
+    "dataset": "MMMU/MMMU",
+    "url": "https://mmmu-benchmark.github.io"
+   }
+  ],
+  "note": "Current abstract (v6) says superior on 29 benchmarks in a 42-benchmark evaluation. The HF model card and earlier paper versions say 18 tasks. Small model is GLM-4.1V-9B-Thinking.",
+  "support": "supported"
+ },
+ {
+  "model": "MiniCPM-V 4.5",
+  "paper": {
+   "title": "MiniCPM-V 4.5: Cooking Efficient MLLMs via Architecture, Data, and Training Recipe",
+   "url": "https://arxiv.org/abs/2509.18154"
+  },
+  "model_card": "openbmb/MiniCPM-V-4_5",
+  "reference": {
+   "name": "Qwen2.5-VL-72B",
+   "card": "Qwen/Qwen2.5-VL-72B-Instruct",
+   "size_note": "73.4B (HF safetensors); small model is 8B"
+  },
+  "evidence": [
+   {
+    "benchmark": "OpenCompass (avg of 8 benchmarks)",
+    "metric": "average score",
+    "small": 77.0,
+    "ref": null,
+    "ref_model": "Qwen2.5-VL-72B",
+    "where": "model card text and paper abstract"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "OpenCompass multimodal",
+    "dataset": null,
+    "url": "https://rank.opencompass.org.cn/leaderboard-multimodal"
+   }
+  ],
+  "note": "Card states 77.0 for MiniCPM-V 4.5; the Qwen2.5-VL-72B score is shown only in an image, so the ref value is not verified in text.",
+  "support": "supported"
+ },
+ {
+  "model": "SmolVLM-256M",
+  "paper": {
+   "title": "SmolVLM: Redefining small and efficient multimodal models",
+   "url": "https://arxiv.org/abs/2504.05299"
+  },
+  "model_card": "HuggingFaceTB/SmolVLM-256M-Instruct",
+  "reference": {
+   "name": "Idefics-80B",
+   "card": "HuggingFaceM4/idefics-80b",
+   "size_note": "80.0B (HF safetensors); ~300x larger"
+  },
+  "evidence": [
+   {
+    "benchmark": "multimodal suite",
+    "metric": "n/a",
+    "small": null,
+    "ref": null,
+    "ref_model": "Idefics-80B",
+    "where": "paper abstract (qualitative)"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "Multimodal benchmarks (paper suite)",
+    "dataset": null,
+    "url": "https://arxiv.org/abs/2504.05299"
+   }
+  ],
+  "note": "Abstract claim only; no specific scores checked. Instruct reference card is HuggingFaceM4/idefics-80b-instruct (also exists).",
+  "support": "supported"
+ },
+ {
+  "model": "MedPsy-4B",
+  "paper": {
+   "title": "MedPsy: State-of-the-Art Small Medical Language Models for Efficient Edge Deployment",
+   "url": "https://arxiv.org/abs/2611.02011"
+  },
+  "model_card": "qvac/MedPsy-4B",
+  "reference": {
+   "name": "MedGemma-27B (text-it)",
+   "card": "google/medgemma-27b-text-it",
+   "size_note": "27.0B (HF safetensors)"
+  },
+  "evidence": [
+   {
+    "benchmark": "7 closed-ended medical benchmarks (avg)",
+    "metric": "accuracy",
+    "small": 70.54,
+    "ref": 69.95,
+    "ref_model": "MedGemma-27B-text-it",
+    "where": "MedPsy-4B model card table"
+   },
+   {
+    "benchmark": "HealthBench",
+    "metric": "accuracy",
+    "small": 74.0,
+    "ref": 65.0,
+    "ref_model": "MedGemma-27B",
+    "where": "MedPsy-4B model card"
+   },
+   {
+    "benchmark": "HealthBench Hard",
+    "metric": "accuracy",
+    "small": 58.0,
+    "ref": 42.67,
+    "ref_model": "MedGemma-27B",
+    "where": "MedPsy-4B model card"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "MedQA (USMLE)",
+    "dataset": "GBaker/MedQA-USMLE-4-options",
+    "url": null
+   },
+   {
+    "name": "MedMCQA",
+    "dataset": "openlifescienceai/medmcqa",
+    "url": null
+   },
+   {
+    "name": "PubMedQA",
+    "dataset": "qiaojin/PubMedQA",
+    "url": null
+   },
+   {
+    "name": "MMLU (Health subsets)",
+    "dataset": "cais/mmlu",
+    "url": null
+   },
+   {
+    "name": "MMLU-Pro Health",
+    "dataset": "TIGER-Lab/MMLU-Pro",
+    "url": null
+   },
+   {
+    "name": "HealthBench",
+    "dataset": "openai/healthbench",
+    "url": null
+   }
+  ],
+  "note": "Paper says 'matches'; card shows a slight edge (70.54 vs 69.95), with MedGemma ahead on several individual benchmarks (e.g. MMLU-Pro Health 72.94 vs 70.45).",
+  "support": "partly supported"
+ },
+ {
+  "model": "Tower+ 9B",
+  "paper": {
+   "title": "Tower+: Bridging Generality and Translation Specialization in Multilingual LLMs",
+   "url": "https://arxiv.org/abs/2506.17080"
+  },
+  "model_card": "Unbabel/Tower-Plus-9B",
+  "reference": {
+   "name": "Llama 3.3 70B",
+   "card": "meta-llama/Llama-3.3-70B-Instruct",
+   "size_note": "70.6B (HF safetensors)"
+  },
+  "evidence": [
+   {
+    "benchmark": "WMT24++ / IF-MT",
+    "metric": "n/a",
+    "small": null,
+    "ref": null,
+    "ref_model": "Llama 3.3 70B",
+    "where": "paper abstract (qualitative: 'often outperform')"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "WMT24++",
+    "dataset": "google/wmt24pp",
+    "url": null
+   },
+   {
+    "name": "IF-MT",
+    "dataset": null,
+    "url": "https://arxiv.org/abs/2506.17080"
+   }
+  ],
+  "note": "Abstract claim is about the smaller Tower+ models collectively; no specific scores checked. IF-MT is introduced in the paper; no HF dataset found.",
+  "support": "supported"
+ },
+ {
+  "model": "Falcon-H1-1.5B-Deep",
+  "paper": {
+   "title": "Falcon-H1: A Family of Hybrid-Head Language Models Redefining Efficiency and Performance",
+   "url": "https://arxiv.org/abs/2507.22448"
+  },
+  "model_card": "tiiuae/Falcon-H1-1.5B-Deep-Instruct",
+  "reference": {
+   "name": "7B-10B class (e.g. Qwen2.5-7B-Instruct)",
+   "card": "Qwen/Qwen2.5-7B-Instruct",
+   "size_note": "7.6B (HF safetensors); reference size taken as 7B"
+  },
+  "evidence": [
+   {
+    "benchmark": "general suite",
+    "metric": "n/a",
+    "small": null,
+    "ref": null,
+    "ref_model": "7B-10B models",
+    "where": "paper abstract (qualitative: 'rivals current leading 7B-10B models')"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "General LLM suite (MMLU etc.)",
+    "dataset": "cais/mmlu",
+    "url": "https://falcon-lm.github.io/blog/falcon-h1/"
+   }
+  ],
+  "note": "Qualitative claim; the HF card only compares against 1-2B models (Qwen3-1.7B, Qwen2.5-1.5B etc.), not 7B. Qwen2.5-7B is the survey's example, not named in the abstract.",
+  "support": "partly supported"
+ },
+ {
+  "model": "Foundation-Sec-8B",
+  "paper": {
+   "title": "Llama-3.1-FoundationAI-SecurityLLM-Base-8B Technical Report",
+   "url": "https://arxiv.org/abs/2504.21039"
+  },
+  "model_card": "fdtn-ai/Foundation-Sec-8B",
+  "reference": {
+   "name": "Llama 3.1-70B",
+   "card": "meta-llama/Llama-3.1-70B",
+   "size_note": "70.6B (HF safetensors)"
+  },
+  "evidence": [
+   {
+    "benchmark": "CTI-MCQA (CTIBench)",
+    "metric": "accuracy",
+    "small": 67.39,
+    "ref": 68.23,
+    "ref_model": "Llama 3.1 70B",
+    "where": "Foundation-Sec-8B model card table"
+   },
+   {
+    "benchmark": "CTI-RCM (CTIBench)",
+    "metric": "accuracy",
+    "small": 75.26,
+    "ref": 72.66,
+    "ref_model": "Llama 3.1 70B",
+    "where": "Foundation-Sec-8B model card table"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "CTIBench",
+    "dataset": "AI4Sec/cti-bench",
+    "url": "https://github.com/xashru/cti-bench"
+   },
+   {
+    "name": "CyberMetric",
+    "dataset": "tihanyin/CyberMetric",
+    "url": "https://github.com/cybermetric/CyberMetric"
+   }
+  ],
+  "note": "Base model; matches/beats 70B on CTI-RCM, slightly trails on CTI-MCQA. Scores not in survey; taken from card.",
+  "support": "partly supported"
+ },
+ {
+  "model": "1B + TTS",
+  "paper": {
+   "title": "Can 1B LLM Surpass 405B LLM? Rethinking Compute-Optimal Test-Time Scaling",
+   "url": "https://arxiv.org/abs/2502.06703"
+  },
+  "model_card": "meta-llama/Llama-3.2-1B-Instruct",
+  "reference": {
+   "name": "Llama-3.1-405B-Instruct (CoT)",
+   "card": "meta-llama/Llama-3.1-405B-Instruct",
+   "size_note": "405.9B (HF safetensors)"
+  },
+  "evidence": [
+   {
+    "benchmark": "MATH-500",
+    "metric": "accuracy",
+    "small": null,
+    "ref": 71.4,
+    "ref_model": "Llama-3.1-405B-Instruct",
+    "where": "paper Table 3 (405B CoT) and Sec. 5 text"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "MATH-500",
+    "dataset": "HuggingFaceH4/MATH-500",
+    "url": null
+   },
+   {
+    "name": "AIME 2024",
+    "dataset": "HuggingFaceH4/aime_2024",
+    "url": null
+   }
+  ],
+  "note": "Table 3 shows Llama-3.2-1B-Instruct with compute-optimal TTS at 66.2 (below 405B's 71.4); the paper text says it beats 405B on MATH-500 only at budget N=512 (score not given in that table) and still trails on AIME24. The headline 'surpasses 405B on both tasks' result is for the 3B model.",
+  "support": "not supported"
+ },
+ {
+  "model": "MiniCPM5-2B",
+  "paper": {
+   "title": "MiniCPM5-2B model card (no MiniCPM5 paper found; card cites MiniCPM4 arXiv 2506.07900 and UltraData arXiv 2602.09003)",
+   "url": "https://huggingface.co/openbmb/MiniCPM5-2B"
+  },
+  "model_card": "openbmb/MiniCPM5-2B",
+  "reference": {
+   "name": "Qwen3.5-4B",
+   "card": "Qwen/Qwen3.5-4B",
+   "size_note": "4.66B (HF safetensors); small model 2.52B"
+  },
+  "evidence": [
+   {
+    "benchmark": "Average (card suite)",
+    "metric": "accuracy",
+    "small": 53.9,
+    "ref": 51.1,
+    "ref_model": "Qwen3.5-4B",
+    "where": "MiniCPM5-2B model card evaluation table"
+   },
+   {
+    "benchmark": "AIME 2025",
+    "metric": "accuracy",
+    "small": 86.5,
+    "ref": 78.8,
+    "ref_model": "Qwen3.5-4B",
+    "where": "MiniCPM5-2B model card evaluation table"
+   },
+   {
+    "benchmark": "SWE-bench Verified",
+    "metric": "resolved %",
+    "small": 46.4,
+    "ref": 33.6,
+    "ref_model": "Qwen3.5-4B",
+    "where": "MiniCPM5-2B model card evaluation table"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "AIME 2025",
+    "dataset": "math-ai/aime25",
+    "url": null
+   },
+   {
+    "name": "SWE-bench Verified",
+    "dataset": "princeton-nlp/SWE-bench_Verified",
+    "url": "https://www.swebench.com"
+   }
+  ],
+  "note": "Vendor eval. Same table shows Qwen3.5-4B ahead on SWE-bench Pro (28.2 vs 14.4). LFM3's card evaluates MiniCPM5-2B at only 39.19 avg on its own suite.",
+  "support": "supported"
+ },
+ {
+  "model": "LFM3-1.7B",
+  "paper": {
+   "title": "LFM3 Technical Report",
+   "url": "https://arxiv.org/abs/2612.00514"
+  },
+  "model_card": "LiquidAI/LFM3-1.7B",
+  "reference": {
+   "name": "Qwen3.5-9B",
+   "card": "Qwen/Qwen3.5-9B",
+   "size_note": "9.65B (HF safetensors); small model 1.73B"
+  },
+  "evidence": [
+   {
+    "benchmark": "Average (29 scores)",
+    "metric": "accuracy",
+    "small": 49.37,
+    "ref": 47.24,
+    "ref_model": "Qwen3.5-9B",
+    "where": "LFM3-1.7B model card table; arXiv abstract (49.4 vs 47.2)"
+   },
+   {
+    "benchmark": "BFCL v4",
+    "metric": "accuracy",
+    "small": 71.39,
+    "ref": 62.83,
+    "ref_model": "Qwen3.5-9B",
+    "where": "LFM3-1.7B model card table"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "BFCL v4",
+    "dataset": "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+    "url": "https://gorilla.cs.berkeley.edu/leaderboard.html"
+   }
+  ],
+  "note": "Vendor eval (vLLM BF16, temp 0.6). Blog: https://www.liquid.ai/blog/lfm3",
+  "support": "supported"
+ },
+ {
+  "model": "Inkling 2 Mini",
+  "paper": {
+   "title": "Inkling 2 Mini model card / HF blog (no paper found)",
+   "url": "https://huggingface.co/blog/inkling2mini"
+  },
+  "model_card": "thinkingmachines/Inkling-2-Mini",
+  "reference": {
+   "name": "Nemotron 3.5 Super VL; Qwen3.8-27B",
+   "card": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+   "size_note": "Nemotron: 124.5B total / 12B active (Inkling card table; HF safetensors 124.45B). Qwen3.8-27B (Qwen/Qwen3.8-27B): 27.8B dense"
+  },
+  "evidence": [
+   {
+    "benchmark": "DeepSWE v1.1 (mini-swe-agent)",
+    "metric": "resolved %",
+    "small": 48.2,
+    "ref": 24.7,
+    "ref_model": "Nemotron 3.5 Super VL",
+    "where": "Inkling-2-Mini model card evaluation table"
+   },
+   {
+    "benchmark": "SWE-bench Verified (bash only)",
+    "metric": "resolved %",
+    "small": 79.2,
+    "ref": 77.8,
+    "ref_model": "Qwen3.8-27B",
+    "where": "Inkling-2-Mini model card evaluation table"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "DeepSWE",
+    "dataset": "datacurve/deep-swe",
+    "url": null
+   },
+   {
+    "name": "SWE-bench Verified",
+    "dataset": "princeton-nlp/SWE-bench_Verified",
+    "url": "https://www.swebench.com"
+   }
+  ],
+  "note": "Inkling 2 Mini is 26.4B total / 3.4B active (5.4B effective with 3 loop passes), about the same total size as Qwen3.8-27B, so the 'small' framing rests on active params. Nemotron 124.5B confirmed. DeepSWE dataset id is a likely match (gated, 113 tasks) but its version vs v1.1 is not confirmed.",
+  "support": "partly supported"
+ },
+ {
+  "model": "MiniCPM5-15B-A2.5B",
+  "paper": {
+   "title": "MiniCPM5-15B-A2.5B model card (no MiniCPM5 paper found)",
+   "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+  },
+  "model_card": "openbmb/MiniCPM5-15B-A2.5B",
+  "reference": {
+   "name": "Qwen3.5-27B",
+   "card": "Qwen/Qwen3.5-27B",
+   "size_note": "27.8B dense (HF safetensors); small model 15B total / 2.5B active"
+  },
+  "evidence": [
+   {
+    "benchmark": "Average (card suite)",
+    "metric": "accuracy",
+    "small": 64.4,
+    "ref": 63.2,
+    "ref_model": "Qwen3.5-27B",
+    "where": "MiniCPM5-15B-A2.5B model card evaluation table"
+   }
+  ],
+  "benchmarks": [
+   {
+    "name": "AIME 2025",
+    "dataset": "math-ai/aime25",
+    "url": null
+   },
+   {
+    "name": "SWE-bench Verified",
+    "dataset": "princeton-nlp/SWE-bench_Verified",
+    "url": "https://www.swebench.com"
+   },
+   {
+    "name": "BFCL v4",
+    "dataset": "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+    "url": "https://gorilla.cs.berkeley.edu/leaderboard.html"
+   }
+  ],
+  "note": "Vendor eval. Same table lists Qwen3.6-27B at 63.0 and Muse-Glimmer-30B at 61.5. Benchmarks listed are a subset of the card suite.",
+  "support": "supported"
+ }
+]

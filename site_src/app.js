@@ -148,21 +148,30 @@
         el("text", { x: X(10 ** d), y: top + rows.length * RH + 16, "text-anchor": "middle" }, svg, ["0.1B", "1B", "10B", "100B", "1000B"][d + 1]);
       }
       rows.forEach((r, i) => {
-        const yy = top + i * RH + RH / 2, g = el("g", {}, svg);
+        const yy = top + i * RH + RH / 2;
+        const link = box.dataset.href !== undefined;
+        const g = link ? el("a", { href: (box.dataset.href || "") + "#c-" + r.slug, class: "prow", "aria-label": `${r.model}, ${fmt(r.punch)}×: sources` }, svg) : el("g", {}, svg);
+        if (link) {
+          const go = e => { e.preventDefault(); const h = (box.dataset.href || "") + "#c-" + r.slug; if (box.dataset.href) location.href = h; else { history.pushState(null, "", h); dispatchEvent(new HashChangeEvent("hashchange")); } };
+          g.addEventListener("click", go); g.addEventListener("keydown", e => { if (e.key === "Enter") go(e); });
+        }
         el("rect", { x: 0, y: yy - RH / 2, width: W, height: RH, fill: i % 2 === 0 ? css("--panel") : "transparent", opacity: 0.75 }, g);
         const est = r.reference_size_estimated, col = est ? css("--muted") : css(RC[r.reference] || "--c1");
-        el("text", { x: LW, y: yy + 4, "text-anchor": "end", class: "lab", "font-size": narrow ? 11 : 12.5 }, g, r.model);
+        el("text", { x: LW, y: yy + 4, "text-anchor": "end", class: "lab", "font-size": narrow ? 11 : 12.5 }, g, r.model + (r.source_support === "not supported" ? " †" : r.source_support === "partly supported" ? " *" : ""));
         const x0 = X(r.size_b), x1 = X(r.equivalent_b);
         el("line", { x1: x0, x2: Math.max(x0, x1 - 7), y1: yy, y2: yy, stroke: col, "stroke-width": 2.6, "stroke-dasharray": est ? "5 3" : null, "stroke-linecap": "round" }, g);
         el("path", { d: `M${x1 - 9},${yy - 5}L${x1},${yy}L${x1 - 9},${yy + 5}Z`, fill: col }, g);
         el("circle", { cx: x0, cy: yy, r: 3.6, fill: css("--text"), stroke: css("--surface"), "stroke-width": 1.5 }, g);
         el("text", { x: W - 4, y: yy + 4, "text-anchor": "end", "font-weight": est ? 400 : 700, "font-size": 12.5, fill: est ? css("--muted") : css("--text") }, g, fmt(r.punch) + "×");
-        hover(g, `<b>${esc(r.model)}</b>${newTag(r)}<br>${esc(r.date)} · ${r.size_b}B reported to match a ${r.equivalent_b}B model<br>Punch Index <b>${fmt(r.punch)}×</b> · ${esc(r.reference)}${est ? "<br>reference size undisclosed; estimated in the 2026 edition" : ""}`);
+        const rm = r.reference_model || {}, ev = (r.evidence || [])[0];
+        hover(g, `<b>${esc(r.model)}</b>${newTag(r)} · ${esc(r.date)}<br>${r.size_b}B matches <b>${esc(rm.name || "a " + r.equivalent_b + "B model")}</b> (${r.equivalent_b}B${est ? ", estimated" : ""})` +
+          (ev ? `<br>${esc(ev.benchmark)}: <b>${esc(ev.small)}</b> vs. ${esc(ev.ref)}` : (r.claim ? `<br>${esc(r.claim)}` : "")) +
+          `<br>Punch Index <b>${fmt(r.punch)}×</b>${r.source_support ? " · source check: " + esc(r.source_support) : ""}${link ? '<br><span style="opacity:.75">Click for paper, model cards and benchmarks</span>' : ""}`);
       });
     });
     legend(box, [[sw("circle", css("--text")), "model's own size"], [sw("arrow", css("--c1")), "dense reference of known size"],
       [sw("arrow", css("--c2")), "MoE reference (total parameters)"], [sw("arrow", css("--c4")), "with test-time scaling"],
-      [sw("arrow", css("--muted"), true), "reference size undisclosed (estimated)"]]);
+      [sw("arrow", css("--muted"), true), "reference size undisclosed (estimated)"], ["*", "source partly supports the claim"], ["†", "source does not support it"]]);
   }
 
   // ---- release timeline
@@ -271,4 +280,29 @@
   let w = innerWidth, t;
   addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { if (innerWidth !== w) { w = innerWidth; boxes.forEach(render); } }, 150); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => boxes.forEach(render));
+
+  // ---------------------------------------------------------------- Punch Index claim cards
+  const cbox = document.querySelector(".claims");
+  if (cbox) {
+    const cards = Array.from(cbox.querySelectorAll(".claim")), f = document.querySelector(".claimfilters");
+    const q = f.querySelector("[data-csearch]"), per = f.querySelector("[data-cf=period]"), kn = f.querySelector("[data-cf=known]"), su = f.querySelector("[data-cf=support]"),
+      nw = f.querySelector("[data-cnew]"), cnt = f.querySelector(".count"), txt = cards.map(c => c.textContent.toLowerCase());
+    const apply = () => {
+      const s = q.value.toLowerCase().trim(); let n = 0;
+      cards.forEach((c, i) => {
+        const ok = (!s || txt[i].includes(s)) && (!per.value || c.dataset.period === per.value) && (!kn.value || c.dataset.known === kn.value) && (!su.value || c.dataset.support === su.value) && (!nw.checked || c.dataset.new === "1");
+        c.hidden = !ok; n += ok;
+      });
+      cnt.textContent = `${n} of ${cards.length} claims`;
+    };
+    [q, per, kn, su, nw].forEach(x => x.addEventListener("input", apply)); apply();
+    const flash = () => {
+      const id = decodeURIComponent(location.hash.slice(1)), c = id && document.getElementById(id);
+      if (!c || !c.classList.contains("claim")) return;
+      if (c.hidden) { q.value = ""; per.value = ""; kn.value = ""; su.value = ""; nw.checked = false; apply(); }
+      c.scrollIntoView({ block: "center", behavior: "smooth" });
+      c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash");
+    };
+    addEventListener("hashchange", flash); setTimeout(flash, 60);
+  }
 })();
